@@ -7,7 +7,7 @@ import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Tekwar.Config;
 import ru.m210projects.Tekwar.Main;
 
-public class TekwarEntry extends GameEntry {
+public abstract class TekwarEntry extends GameEntry {
 
 	public boolean release = true;
 
@@ -81,7 +81,7 @@ public class TekwarEntry extends GameEntry {
 	}
 
 	@Override
-	public BuildGame getGame(BuildConfig cfg) {
-		return new Main(cfg, appname, sversion, release);
+	public BuildGame getGame() {
+		return new Main(getConfig(), appname, sversion, release);
 	}
 }

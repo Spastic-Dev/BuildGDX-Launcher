@@ -1,32 +1,87 @@
 package ru.m210projects.Launcher.desktop.Components;
 
+import static ru.m210projects.Build.FileHandle.Compat.FilePath;
+
+import java.awt.EventQueue;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.File;
+
 import javax.swing.JButton;
 import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
+import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Build.desktop.Launcher.DirectoryBrowser;
+import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
-public class TekwarPanel extends FramePanel {
+public class TekwarPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
+	private JTextField pathTW;
+	private JButton launchTW;
 	
-	public TekwarPanel() {
-		super(false);
+	public TekwarPanel(GameEntry entry) {
+		super(entry);
 	}
-	
+
 	public void init()
 	{
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
-		JTextField pathTW = new JTextField();
+		pathTW = new JTextField();
 		pathTW.setToolTipText("Path to TekWar files");
 		pathTW.setEditable(false);
-		this.add(pathTW, "cell 0 0,grow");
+		add(pathTW, "cell 0 0,grow");
 		pathTW.setColumns(10);
 
 		JButton browseTW = new JButton("...");
-		this.add(browseTW, "cell 1 0,grow");
+		browseTW.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				File f = DirectoryBrowser.showDirectoryChooser(null, path, entry.getResourceName(), entry.getIcon32());
+				if(f != null)
+					path = f.getAbsolutePath() + File.separator;
+				pathTW.setText(path);  
+					
+				startButtonStatus(checkResources(path));
+			}
+		});
+		add(browseTW, "cell 1 0,grow");
 
-		JButton launchTW = new JButton("Launch");
-		this.add(launchTW, "cell 0 2 2 1,grow");
+		launchTW = new JButton();
+		launchTW.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				launchTW.setText("Loading...");
+				launchTW.setEnabled(false);
+				
+				EventQueue.invokeLater(new Runnable() {
+					public void run() {
+						FilePath = path;
+						entry.startGame();
+					}
+				});
+			}
+		});
+		add(launchTW, "cell 0 2 2 1,grow");
+	}
+
+	@Override
+	public void update() {
+		BuildConfig cfg = entry.getConfig();
+		path = cfg.isExist() ? cfg.path : FilePath;
+
+		pathTW.setText(path);
+		startButtonStatus(checkResources(path));
+	}
+	
+	public void startButtonStatus(boolean access)
+	{
+		launchTW.setEnabled(access);
+		if(access) {
+			
+			launchTW.setText("Play " + entry.appname);
+			launchTW.requestFocus();
+		}
+		else launchTW.setText(entry.getResourceName() + " resources not found!");
 	}
 }

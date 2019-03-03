@@ -1,5 +1,6 @@
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
 
 import java.io.File;
@@ -14,7 +15,6 @@ public abstract class GameEntry {
 	public final String appname;
 	public final String sversion;
 	
-	protected String userHomePath;
 	protected BuildConfig currentConfig;
 	
 	public GameEntry(String appname, String sversion)
@@ -38,15 +38,15 @@ public abstract class GameEntry {
 	public abstract String[] getIcons();
 
 	public String getHomePath() {
-		if(userHomePath != null)
-			return userHomePath;
+		if(FileUserdir != null)
+			return FileUserdir;
 		
-		userHomePath = System.getProperty("user.home") + File.separator + "M210Projects" + File.separator + appname + File.separator;
-		File f = new File(userHomePath);
+		FileUserdir = System.getProperty("user.home") + File.separator + "M210Projects" + File.separator + appname + File.separator;
+		File f = new File(FileUserdir);
         if(!f.exists() && !f.mkdirs() && !f.isDirectory()) 
-        	Console.Println("Can't create path \"" + userHomePath + '"', OSDTEXT_RED);
+        	Console.Println("Can't create path \"" + FileUserdir + '"', OSDTEXT_RED);
             
-        return userHomePath;
+        return FileUserdir;
     }
 	
 	public BuildConfig getConfig()
@@ -61,6 +61,8 @@ public abstract class GameEntry {
 	
 	public abstract BuildConfig buildConfig(String path);
 	
-	public abstract BuildGame getGame(BuildConfig cfg);
+	public abstract BuildGame getGame();
+	
+	public abstract void startGame();
 
 }

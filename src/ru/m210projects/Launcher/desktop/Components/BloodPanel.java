@@ -33,4 +33,8 @@ public class BloodPanel extends FramePanel {
 		this.add(launchBloodCP, "cell 0 3 2 1,grow");
 	}
 
+	@Override
+	public void update() {
+		
+	}
 }

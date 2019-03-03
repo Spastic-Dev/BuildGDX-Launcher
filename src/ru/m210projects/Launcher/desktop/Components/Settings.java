@@ -1,46 +1,81 @@
 package ru.m210projects.Launcher.desktop.Components;
 
+import static ru.m210projects.Build.Render.VideoMode.getmodeindex;
+import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
+import static ru.m210projects.Build.Render.VideoMode.strvmodes;
+import static ru.m210projects.Build.Render.VideoMode.validmodes;
+
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
+
 import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 
+import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
+
 import net.miginfocom.swing.MigLayout;
+import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class Settings extends FramePanel {
 	
 	private static final long serialVersionUID = 1L;
+	public GameEntry entry;
 	
-	public Settings(int nPanel) {
-		super(nPanel, true);
+	public JComboBox comboSound;
+	public JComboBox comboResolution;
+	public JCheckBox chckbxFullscreen;
+	public JCheckBox chckbxBorderless;
+	
+	public Settings() {
+		super(true);
 	}
 
 	public void init()
 	{
+		initVideoModes(LwjglApplicationConfiguration.getDisplayModes(), LwjglApplicationConfiguration.getDesktopDisplayMode());
+		
 		this.setLayout(new MigLayout("", "[left][grow]", "[][][][][][][][]"));
 		JLabel lblResolution = new JLabel("Resolution:");
 		this.add(lblResolution, "cell 0 0");
 
-		JComboBox comboResolution = new JComboBox();
+		comboResolution = new JComboBox();
+		for(int i = 0; i < validmodes.size(); i++)
+			comboResolution.addItem(strvmodes[i]);
 		this.add(comboResolution, "cell 1 0,growx");
 
 		JLabel lblRenderer = new JLabel("Renderer:");
 		this.add(lblRenderer, "cell 0 1");
 
 		JComboBox comboRenderer = new JComboBox();
+		comboRenderer.addItem("Polymost");
+		comboRenderer.setEnabled(false);
 		this.add(comboRenderer, "cell 1 1,growx");
 		
-		JCheckBox chckbxFullscreen = new JCheckBox("Fullscreen");
+		chckbxFullscreen = new JCheckBox("Fullscreen");
 		this.add(chckbxFullscreen, "flowx,cell 1 2,alignx right");
 
-		JCheckBox chckbxBorderless = new JCheckBox("Borderless");
+		chckbxBorderless = new JCheckBox("Borderless");
 		this.add(chckbxBorderless, "cell 1 2,alignx right");
 
 		JLabel lblSound = new JLabel("Sound:");
 		this.add(lblSound, "cell 0 3");
 
-		JComboBox comboSound = new JComboBox();
+		comboSound = new JComboBox();
+		comboSound.addItem("None");
+		comboSound.addItem("OpenAL Soft 1.15.1");
+		comboSound.addItem("OpenAL Soft 1.18.1");
+		comboSound.addItemListener(new ItemListener(){
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				if(e.getStateChange() == ItemEvent.SELECTED) {
+					entry.getConfig().snddrv = comboSound.getSelectedIndex();
+				}
+			}
+		});
 		this.add(comboSound, "cell 1 3,growx");
 		
 		JLabel lblMidi = new JLabel("Midi:");
@@ -79,6 +114,34 @@ public class Settings extends FramePanel {
 		settingsBox.add(chckbxCheckForUpdates);
 		
 		this.add(settingsBox, "cell 0 7 2 1");
+	}
+	
+	@Override
+	public void update() {
+		BuildConfig cfg = entry.getConfig();
+		
+		int xdim = cfg.ScreenWidth;
+		int ydim = cfg.ScreenHeight;
+		int index = getmodeindex(xdim, ydim);
+		if(index == -1) {
+			comboResolution.setEditable(true);
+			try { 
+				chckbxFullscreen.setEnabled(false);
+				comboResolution.setSelectedItem(xdim + " x " + ydim + " 32bpp"); 
+			} catch(Exception e) {}
+			comboResolution.setEditable(false);
+		} else {
+			comboResolution.setSelectedIndex(index);
+			chckbxFullscreen.setEnabled(true);
+		}
+		
+		
+		comboSound.setSelectedIndex(entry.getConfig().snddrv);
+	}
+	
+	public void setEntry(GameEntry entry)
+	{
+		this.entry = entry;
 	}
 
 }

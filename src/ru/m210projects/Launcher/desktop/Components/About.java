@@ -5,6 +5,7 @@ import java.awt.Font;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URI;
 import java.net.URL;
 
 import javax.swing.ImageIcon;
@@ -17,8 +18,8 @@ public class About extends FramePanel {
 
 	private static final long serialVersionUID = 1L;
 
-	public About(int nPanel) {
-		super(nPanel, false);
+	public About() {
+		super(false);
 	}
 	
 	public void init()
@@ -40,8 +41,8 @@ public class About extends FramePanel {
 		buttonDuke4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
-					Desktop.getDesktop().browse(new URL("https://forums.duke4.net/forum/42-buildgdx/").toURI());
-				} catch (Exception e1) {
+					openWebpage(new URL("https://forums.duke4.net/forum/42-buildgdx/").toURI());
+					} catch (Exception e1) {
 				}
 			}
 		});
@@ -52,8 +53,8 @@ public class About extends FramePanel {
 		buttonDiscord.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
-					Desktop.getDesktop().browse(new URL("https://discord.gg/9TvSm5u").toURI());
-				} catch (Exception e1) {
+					openWebpage(new URL("https://discord.gg/9TvSm5u").toURI());
+					} catch (Exception e1) {
 				}
 			}
 		});
@@ -64,10 +65,8 @@ public class About extends FramePanel {
 		buttonDonate.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
-					Desktop.getDesktop().browse(new URL(
-							"https://www.paypal.com/uk/cgi-bin/webscr?cmd=_flow&SESSION=0cHZTp638_YMRb17HLoxFIWfBOk5B4CKxv-Fqd1REcScD2bZ5ru4uz7kBsW&dispatch=5885d80a13c0db1f8e263663d3faee8db8175432b4df92754f4b4adb5a123d61&rapidsState=Donation__DonationFlow___StateDonationLogin&rapidsStateSignature=b0ed852f5c71ef877ae8ceb2a855a42c62b13587")
-									.toURI());
-				} catch (Exception e1) {
+					openWebpage(new URL("https://www.paypal.com/cgi-bin/webscr?cmd=_donations&business=axeleratorm210%40gmail%2ecom&lc=GB&item_name=M210%20Projects%20%28BuildGdx%29&currency_code=USD&bn=PP%2dDonationsBF%3abtn_donateCC_LG%2egif%3aNonHosted").toURI());
+					} catch (Exception e1) {
 				}
 			}
 		});
@@ -78,11 +77,21 @@ public class About extends FramePanel {
 		buttonM210.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
-					Desktop.getDesktop().browse(new URL("https://m210.duke4.net/").toURI());
-				} catch (Exception e1) {
+					openWebpage(new URL("https://m210.duke4.net/").toURI());
+					} catch (Exception e1) {
 				}
 			}
 		});
+	}
+	
+	private void openWebpage(URI uri) throws Exception {
+	    Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
+	    if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE))
+	         desktop.browse(uri);
+	}
 
+	@Override
+	public void update() {
+		
 	}
 }

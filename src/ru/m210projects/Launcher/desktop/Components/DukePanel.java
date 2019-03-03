@@ -56,4 +56,9 @@ public class DukePanel extends FramePanel {
 		JButton launchDuke = new JButton("Launch");
 		this.add(launchDuke, "cell 0 2 2 1,grow");
 	}
+	
+	@Override
+	public void update() {
+		
+	}
 }

@@ -10,9 +10,9 @@ import javax.swing.border.EmptyBorder;
 import javax.swing.border.EtchedBorder;
 
 import net.miginfocom.swing.MigLayout;
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Launcher.desktop.Components.About;
 import ru.m210projects.Launcher.desktop.Components.BloodPanel;
+import ru.m210projects.Launcher.desktop.Components.FrameComponent;
 import ru.m210projects.Launcher.desktop.Components.FramePanel;
 import ru.m210projects.Launcher.desktop.Components.ImagePanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
@@ -31,11 +31,12 @@ public class JLauncher extends JFrame {
 	private CardLayout cl_HeaderLogo;
 	private CardLayout cl_RightPanel;
 	private JPanel RightPanel, HeaderLogo;
+	public Settings settingsPanel;
 	public SettingsButton settings;
 	public FrameButton about;
 	
 	public GameEntry[] entries;
-	private Box buttons;
+	public FrameComponent[] gameList;
 
 	public JLauncher(String title, GameEntry... entry) {
 
@@ -45,6 +46,7 @@ public class JLauncher extends JFrame {
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 	
 		this.entries = entry;
+		gameList = new FrameComponent[entry.length];
 		
 		// Logos
 		
@@ -67,38 +69,34 @@ public class JLauncher extends JFrame {
 		RightPanel.setBorder(new EtchedBorder(EtchedBorder.LOWERED, null, null));
 		RightPanel.setLayout(cl_RightPanel);
 		
-		buttons = Box.createVerticalBox();
+		Box buttons = Box.createVerticalBox();
 		buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
 		
 		for(int i = 0; i < entry.length; i++) {
-			RightPanel.add(buildPanel(entry[i]), "panel " + i);
-			buttons.add(new GameButton(this, i));
+			FramePanel p = buildPanel(entry[i]);
+			GameButton b = new GameButton(this, i);
+			RightPanel.add(p, "panel " + i);
+			buttons.add(b);
+			gameList[i] = new FrameComponent(b, p);
 			if(entry.length > 4 && i != entry.length - 1)
 				buttons.add(Box.createVerticalGlue());
 		}
 
-		int nPanel = entry.length;
-		
-		RightPanel.add(new Settings(nPanel++), "Settings");
+		RightPanel.add(settingsPanel = new Settings(), "Settings");
 		add(settings = new SettingsButton(this, "logoBuild", "Settings"), "cell 0 2,grow");
 		
-		RightPanel.add(new About(nPanel++), "About");
+		RightPanel.add(new About(), "About");
 		add(about = new AboutButton(this, "logoBuild", "About"), "cell 1 2,alignx right,growy");
 		
 		add(RightPanel, "cell 1 1,grow");
 
-		// Games buttons
-
-		
-		
-		
 		add(buttons, "cell 0 1,grow");
 	}
 	
 	public FramePanel buildPanel(GameEntry entry)
 	{
-		if(entry.getClass().equals(TekwarEntry.class))
-			return new TekwarPanel();
+		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
+			return new TekwarPanel(entry);
 		
 		return new BloodPanel();
 	}
@@ -106,7 +104,8 @@ public class JLauncher extends JFrame {
 	public void showPanel(FrameButton button)
 	{
 		button.requestFocus();
-		settings.setEnabled(false);
+		if(button != settings)
+			settings.setEnabled(false);
 		
 		cl_RightPanel.show(RightPanel, button.panelName);
 		cl_HeaderLogo.show(HeaderLogo, button.logoName);
@@ -116,23 +115,14 @@ public class JLauncher extends JFrame {
 	{
 		if(entry >= entries.length)
 			return;
-		
-		if(entries.length < 5)
-			buttons.getComponent(entry).requestFocus();
-		else buttons.getComponent(2 * entry).requestFocus();
 
 		settings.setEnabled(true);
-		settings.logoName = "logo " + entry;
-		
-		System.err.println(RightPanel.getComponent(1));
-		
-		
-		cl_RightPanel.show(RightPanel, "panel " + entry);
-		cl_HeaderLogo.show(HeaderLogo, settings.logoName);
-		
-		BuildConfig cfg = entries[entry].getConfig();
-		
-		System.err.println(cfg.path);
+		settingsPanel.setEntry(entries[entry]);
+		settings.logoName = gameList[entry].button.logoName;
+	
+		gameList[entry].button.requestFocus();
+		cl_RightPanel.show(RightPanel, gameList[entry].button.panelName);
+		cl_HeaderLogo.show(HeaderLogo, gameList[entry].button.logoName);
 	}
 	
 	public void start()
