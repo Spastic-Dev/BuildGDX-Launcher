@@ -1,5 +1,6 @@
 package ru.m210projects.Launcher.desktop.Components;
 
+import static ru.m210projects.Build.Render.VideoMode.getmode;
 import static ru.m210projects.Build.Render.VideoMode.getmodeindex;
 import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
 import static ru.m210projects.Build.Render.VideoMode.strvmodes;
@@ -14,6 +15,7 @@ import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 
+import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import net.miginfocom.swing.MigLayout;
@@ -45,6 +47,18 @@ public class Settings extends FramePanel {
 		comboResolution = new JComboBox();
 		for(int i = 0; i < validmodes.size(); i++)
 			comboResolution.addItem(strvmodes[i]);
+		comboResolution.addItemListener(new ItemListener(){
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				if(e.getStateChange() == ItemEvent.SELECTED)
+				{
+					DisplayMode mode = getmode(comboResolution.getSelectedIndex());
+					entry.getConfig().ScreenWidth = mode.width;
+					entry.getConfig().ScreenHeight = mode.height;
+					chckbxFullscreen.setEnabled(true);
+				}
+			}
+		});
 		this.add(comboResolution, "cell 1 0,growx");
 
 		JLabel lblRenderer = new JLabel("Renderer:");
