@@ -53,9 +53,12 @@ public class Main {
 		});
 	} 
 	
+	//Always show at startup с непортабле режимом - выключить
+	//SoundFont init portable mode
 	//Сделать Check update 
 	//Сделать borderless
 	//Сделать проверку на demo или полный
+	//Версию BuildGdx и иконку
 
 	private static long getChecksum(File file) {
 		try {
@@ -116,6 +119,7 @@ public class Main {
 
 		new BuildApplicationImpl(entry.getGame(), new DesktopMessage(entry.getIcon32(), cfg), lwjglConfig);	
 		
-		fr.dispose();
+		if(fr != null)
+			fr.dispose();
 	}
 }

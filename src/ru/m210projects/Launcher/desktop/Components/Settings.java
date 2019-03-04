@@ -295,12 +295,18 @@ public class Settings extends FramePanel {
 		if(cfg.middrv != 0 && cfg.midiSynth != 0)
 			comboMidi.setSelectedIndex(cfg.midiSynth);
 		else comboMidi.setSelectedIndex(0);
+		
 		chckbxEnableAutoloadFolder.setSelected(cfg.autoloadFolder);
 		chckbxCheckForUpdates.setSelected(cfg.checkVersion);
-		chckbxUseHomeFolder.setEnabled(portableEntry != null && portableEntry == entry);
-		chckbxUseHomeFolder.setSelected(portableConfig == null || !cfg.userfolder);
-		btnOpenFolder.setEnabled(portableConfig == null || !cfg.userfolder);
-		if(portableConfig != null && !cfg.userfolder) 
+		
+		boolean canUseHomeFolder = portableEntry != null && portableEntry == entry;
+
+		chckbxUseHomeFolder.setEnabled(canUseHomeFolder);
+		chckbxUseHomeFolder.setSelected(portableEntry == null || (canUseHomeFolder && portableConfig.userfolder));
+
+		btnOpenFolder.setEnabled(portableEntry == null || (canUseHomeFolder && portableConfig.userfolder));
+		
+		if(!btnOpenFolder.isEnabled()) 
     		btnOpenFolder.setText("Portable mode");
     	else 
     		btnOpenFolder.setText("Open folder...");
