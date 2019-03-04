@@ -53,11 +53,9 @@ public class Main {
 		});
 	} 
 	
-	//поумолчанию запускается с портабле конфига
 	//Сделать Check update 
 	//Сделать borderless
 	//Сделать проверку на demo или полный
-	//Если не найден конфиг, filepath там где найден jar
 
 	private static long getChecksum(File file) {
 		try {

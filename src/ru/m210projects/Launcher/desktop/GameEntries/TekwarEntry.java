@@ -2,6 +2,8 @@ package ru.m210projects.Launcher.desktop.GameEntries;
 
 import java.net.URL;
 
+import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
+
 import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Tekwar.Config;
@@ -74,8 +76,9 @@ public abstract class TekwarEntry extends GameEntry {
 	@Override
 	public BuildConfig getConfig()
 	{
-		if(currentConfig == null)
-			buildConfig(getHomePath());
+		if(currentConfig == null) {
+			buildConfig(FileUserdir = getHomePath());
+		}
 		
 		return currentConfig;
 	}

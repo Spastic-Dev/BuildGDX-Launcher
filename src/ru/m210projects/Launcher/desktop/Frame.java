@@ -64,6 +64,8 @@ public class Frame {
 			}
 		} 
 		
+		FilePath = currentPath;
+		
 		return false;
 	}
 	

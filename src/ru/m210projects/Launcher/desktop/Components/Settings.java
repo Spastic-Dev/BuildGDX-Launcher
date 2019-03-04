@@ -298,9 +298,9 @@ public class Settings extends FramePanel {
 		chckbxEnableAutoloadFolder.setSelected(cfg.autoloadFolder);
 		chckbxCheckForUpdates.setSelected(cfg.checkVersion);
 		chckbxUseHomeFolder.setEnabled(portableEntry != null && portableEntry == entry);
-		chckbxUseHomeFolder.setSelected(cfg.userfolder);
-		btnOpenFolder.setEnabled(cfg.userfolder);
-		if(!cfg.userfolder) 
+		chckbxUseHomeFolder.setSelected(portableConfig == null || !cfg.userfolder);
+		btnOpenFolder.setEnabled(portableConfig == null || !cfg.userfolder);
+		if(portableConfig != null && !cfg.userfolder) 
     		btnOpenFolder.setText("Portable mode");
     	else 
     		btnOpenFolder.setText("Open folder...");
