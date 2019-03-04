@@ -23,10 +23,10 @@ public class Frame {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 		} catch (Exception e) {}
 		
-		frame = new JLauncher("BuildGdx", entry);
+		frame = new JLauncher("BuildGdx", currentEntry, entry);
 		frame.start();
 		
-		if(currentEntry != -1)
+		if(currentEntry != -1) 
 			frame.showEntry(currentEntry);
 	}
 	

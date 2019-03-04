@@ -1,53 +1,82 @@
 package ru.m210projects.Launcher.desktop.Components;
 
+import static ru.m210projects.Build.FileHandle.Compat.FilePath;
+import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
+import static ru.m210projects.Build.FileHandle.Compat.cache;
 import static ru.m210projects.Build.Render.VideoMode.getmode;
 import static ru.m210projects.Build.Render.VideoMode.getmodeindex;
 import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
 import static ru.m210projects.Build.Render.VideoMode.strvmodes;
 import static ru.m210projects.Build.Render.VideoMode.validmodes;
 
+import java.awt.Desktop;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
+import java.io.File;
+import java.util.List;
 
+import javax.sound.midi.MidiDevice;
 import javax.swing.Box;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JFileChooser;
 import javax.swing.JLabel;
+import javax.swing.JTextField;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class Settings extends FramePanel {
 	
 	private static final long serialVersionUID = 1L;
 	public GameEntry entry;
+	public GameEntry portableEntry;
+	public BuildConfig portableConfig;
 	
-	public JComboBox comboSound;
-	public JComboBox comboResolution;
+	public JComboBox<String> comboSound;
+	public JComboBox<String> comboResolution;
+	public JComboBox<String> comboMidi;
+	
 	public JCheckBox chckbxFullscreen;
 	public JCheckBox chckbxBorderless;
+	public JCheckBox chckbxEnableAutoloadFolder;
+	public JCheckBox chckbxCheckForUpdates;
+	public JCheckBox chckbxUseHomeFolder;
+	public JCheckBox chckbxAlwaysShowThis;
+	public JButton btnOpenFolder;
 	
-	public Settings() {
+	public Settings(GameEntry portableEntry) {
 		super(true);
+		this.portableEntry = portableEntry;
+		
+		if(portableEntry != null) {
+			this.entry = portableEntry;
+			portableConfig = portableEntry.getConfig();
+			if(portableConfig.userfolder) checkConfig(true);
+		}
 	}
 
 	public void init()
 	{
 		initVideoModes(LwjglApplicationConfiguration.getDisplayModes(), LwjglApplicationConfiguration.getDesktopDisplayMode());
-		
-		this.setLayout(new MigLayout("", "[left][grow]", "[][][][][][][][]"));
-		JLabel lblResolution = new JLabel("Resolution:");
-		this.add(lblResolution, "cell 0 0");
 
-		comboResolution = new JComboBox();
+		this.setLayout(new MigLayout("", "[left][grow]", "[][][][][][][][]"));
+
+		this.add(new JLabel("Resolution:"), "cell 0 0");
+
+		comboResolution = new JComboBox<String>();
 		for(int i = 0; i < validmodes.size(); i++)
 			comboResolution.addItem(strvmodes[i]);
-		comboResolution.addItemListener(new ItemListener(){
+		comboResolution.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
 				if(e.getStateChange() == ItemEvent.SELECTED)
@@ -61,24 +90,36 @@ public class Settings extends FramePanel {
 		});
 		this.add(comboResolution, "cell 1 0,growx");
 
-		JLabel lblRenderer = new JLabel("Renderer:");
-		this.add(lblRenderer, "cell 0 1");
+		this.add(new JLabel("Renderer:"), "cell 0 1");
 
-		JComboBox comboRenderer = new JComboBox();
+		JComboBox<String> comboRenderer = new JComboBox<String>();
 		comboRenderer.addItem("Polymost");
 		comboRenderer.setEnabled(false);
 		this.add(comboRenderer, "cell 1 1,growx");
 		
 		chckbxFullscreen = new JCheckBox("Fullscreen");
+		chckbxFullscreen.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	if(e.getStateChange() == 1)
+		    		entry.getConfig().fullscreen = 1;
+		    	else entry.getConfig().fullscreen = 0;
+		    }
+		});
 		this.add(chckbxFullscreen, "flowx,cell 1 2,alignx right");
 
 		chckbxBorderless = new JCheckBox("Borderless");
+		chckbxBorderless.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	if(e.getStateChange() == 1)
+		    		entry.getConfig().borderless = true;
+		    	else entry.getConfig().borderless = false;
+		    }
+		});
 		this.add(chckbxBorderless, "cell 1 2,alignx right");
 
-		JLabel lblSound = new JLabel("Sound:");
-		this.add(lblSound, "cell 0 3");
+		this.add(new JLabel("Sound:"), "cell 0 3");
 
-		comboSound = new JComboBox();
+		comboSound = new JComboBox<String>();
 		comboSound.addItem("None");
 		comboSound.addItem("OpenAL Soft 1.15.1");
 		comboSound.addItem("OpenAL Soft 1.18.1");
@@ -92,48 +133,148 @@ public class Settings extends FramePanel {
 		});
 		this.add(comboSound, "cell 1 3,growx");
 		
-		JLabel lblMidi = new JLabel("Midi:");
-		this.add(lblMidi, "cell 0 4");
+		this.add(new JLabel("Midi:"), "cell 0 4");
 
-		JComboBox comboMidi = new JComboBox();
+		comboMidi = new JComboBox<String>();
+		comboMidi.addItem("None");
+		List<MidiDevice> devices = MidiMusicModule.getDevices();
+		for(int i = 0; i < devices.size(); i++) {
+			String name = devices.get(i).getDeviceInfo().getName();
+			comboMidi.addItem(name);
+		}
+		
+		comboMidi.addItemListener(new ItemListener(){
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				if(e.getStateChange() == ItemEvent.SELECTED) {
+					int midiDevice = comboMidi.getSelectedIndex();
+					entry.getConfig().midiSynth = midiDevice;
+					if(midiDevice != 0)
+						entry.getConfig().middrv = 1;
+					else entry.getConfig().middrv = 0;
+				}
+			}
+		});
 		this.add(comboMidi, "cell 1 4,growx");
 
-		JLabel lblSoundfont = new JLabel("SoundFont:");
-		this.add(lblSoundfont, "cell 0 5");
+		this.add(new JLabel("SoundFont:"), "cell 0 5");
 
-		JComboBox comboSoundbox = new JComboBox();
-		this.add(comboSoundbox, "flowx,cell 1 5,growx");
+		final JTextField Soundbox = new JTextField();
+		Soundbox.setToolTipText("Path to soundbank file");
+		Soundbox.setEditable(false);
+		this.add(Soundbox, "flowx,cell 1 5,growx");
 
 		JButton browseSoundbox = new JButton("...");
+		browseSoundbox.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				JFileChooser fileChooser = new JFileChooser();
+				fileChooser.setAcceptAllFileFilterUsed(false);
+				fileChooser.setCurrentDirectory(new File(FilePath));
+				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("Midi soundfont (*.sf2)", "sf2"));
+				
+				int returnVal = fileChooser.showOpenDialog(null);
+				if (returnVal == JFileChooser.APPROVE_OPTION) {
+					File file = fileChooser.getSelectedFile();
+					if(file != null) {
+						Soundbox.setText(file.getAbsolutePath());  
+						entry.getConfig().soundBank = file;
+					}
+				}
+			}
+		});
 		this.add(browseSoundbox, "cell 1 5");
 
 		JButton clearSoundbox = new JButton("x");
+		browseSoundbox.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				Soundbox.setText(null);
+				entry.getConfig().soundBank = null;
+			}
+		});
 		this.add(clearSoundbox, "cell 1 5");
 
-		JButton btnOpenFolder = new JButton("Open folder...");
+		btnOpenFolder = new JButton("Open folder...");
+		btnOpenFolder.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				try {
+					File file = new File (FileUserdir);
+					Desktop desktop = Desktop.getDesktop();
+					desktop.open(file);
+					} catch (Exception e) { e.printStackTrace();
+				}
+			}
+		});
 		this.add(btnOpenFolder, "flowx,cell 0 6 2 1,alignx left");
 
-		JCheckBox chckbxUseHomeFolder = new JCheckBox("Use home directory");
+		chckbxUseHomeFolder = new JCheckBox("Use \"home\" directory");
+		chckbxUseHomeFolder.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	checkConfig(e.getStateChange() == 1);
+		    	update();
+		    }
+		});
 		this.add(chckbxUseHomeFolder, "cell 0 6 2 1");
 
 		Box settingsBox = Box.createVerticalBox();
 
-		JCheckBox chckbxEnableAutoloadFolder = new JCheckBox("Enable autoload folder");
+		chckbxEnableAutoloadFolder = new JCheckBox("Enable \"autoload\" folder");
+		chckbxEnableAutoloadFolder.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	entry.getConfig().autoloadFolder = e.getStateChange() == 1;
+		    }
+		});
 		settingsBox.add(chckbxEnableAutoloadFolder);
 
-		JCheckBox chckbxUseSteam = new JCheckBox("Use Steam or GOG installs by default");
-		settingsBox.add(chckbxUseSteam);
+//		JCheckBox chckbxUseSteam = new JCheckBox("Use Steam or GOG installs by default");
+//		settingsBox.add(chckbxUseSteam);
+		
+		chckbxAlwaysShowThis = new JCheckBox("Always show this window at startup");
+		chckbxAlwaysShowThis.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	entry.getConfig().startup = e.getStateChange() == 1;
+		    }
+		});
+		settingsBox.add(chckbxAlwaysShowThis);
 
-		JCheckBox chckbxCheckForUpdates = new JCheckBox("Check for updates on startup");
+		chckbxCheckForUpdates = new JCheckBox("Check for updates on startup");
+		chckbxCheckForUpdates.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	entry.getConfig().checkVersion = e.getStateChange() == 1;
+		    }
+		});
 		settingsBox.add(chckbxCheckForUpdates);
 		
 		this.add(settingsBox, "cell 0 7 2 1");
 	}
 	
+	public void checkConfig(boolean userHome)
+	{
+		if(portableEntry != null && portableEntry == entry) {
+    		if(portableConfig.userfolder != (userHome)) { //иначе происходит запись конфига при инициализации
+	    		portableConfig.userfolder = userHome;
+	    		if(!portableConfig.isInited)
+	    			portableConfig.isInited = portableConfig.InitConfig(!portableConfig.isExist());
+	    		FileUserdir = portableConfig.path;
+	    		portableConfig.saveConfig(portableConfig.path);
+	    		cache = null; //reinit usercache
+    		}
+    		
+    		if(userHome) {
+        		FileUserdir = portableEntry.getHomePath();
+        		BuildConfig cfg = portableEntry.buildConfig(FileUserdir);
+        		cfg.userfolder = true;
+        	}
+        	else {
+        		FileUserdir = portableConfig.path;
+        		portableEntry.setConfig(portableConfig);
+        	}
+    	}
+	}
+	
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
-		
+
 		int xdim = cfg.ScreenWidth;
 		int ydim = cfg.ScreenHeight;
 		int index = getmodeindex(xdim, ydim);
@@ -149,8 +290,22 @@ public class Settings extends FramePanel {
 			chckbxFullscreen.setEnabled(true);
 		}
 		
+		chckbxFullscreen.setSelected(cfg.fullscreen == 1);
+		comboSound.setSelectedIndex(cfg.snddrv);
+		if(cfg.middrv != 0 && cfg.midiSynth != 0)
+			comboMidi.setSelectedIndex(cfg.midiSynth);
+		else comboMidi.setSelectedIndex(0);
+		chckbxEnableAutoloadFolder.setSelected(cfg.autoloadFolder);
+		chckbxCheckForUpdates.setSelected(cfg.checkVersion);
+		chckbxUseHomeFolder.setEnabled(portableEntry != null && portableEntry == entry);
+		chckbxUseHomeFolder.setSelected(cfg.userfolder);
+		btnOpenFolder.setEnabled(cfg.userfolder);
+		if(!cfg.userfolder) 
+    		btnOpenFolder.setText("Portable mode");
+    	else 
+    		btnOpenFolder.setText("Open folder...");
 		
-		comboSound.setSelectedIndex(entry.getConfig().snddrv);
+		chckbxAlwaysShowThis.setSelected(cfg.startup);
 	}
 	
 	public void setEntry(GameEntry entry)

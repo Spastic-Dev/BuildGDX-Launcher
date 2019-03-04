@@ -38,7 +38,7 @@ public class JLauncher extends JFrame {
 	public GameEntry[] entries;
 	public FrameComponent[] gameList;
 
-	public JLauncher(String title, GameEntry... entry) {
+	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
 		setTitle(title);
 		setResizable(false);
@@ -82,7 +82,7 @@ public class JLauncher extends JFrame {
 				buttons.add(Box.createVerticalGlue());
 		}
 
-		RightPanel.add(settingsPanel = new Settings(), "Settings");
+		RightPanel.add(settingsPanel = new Settings(portableEntry != -1 ? entries[portableEntry] : null), "Settings");
 		add(settings = new SettingsButton(this, "logoBuild", "Settings"), "cell 0 2,grow");
 		
 		RightPanel.add(new About(), "About");

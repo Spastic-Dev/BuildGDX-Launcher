@@ -68,7 +68,9 @@ public class TekwarPanel extends GamePanel {
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
-		path = cfg.isExist() ? cfg.path : FilePath;
+		path = cfg.path != null ? cfg.path : FilePath;
+		
+		System.err.println(path);
 
 		pathTW.setText(path);
 		startButtonStatus(checkResources(path));
