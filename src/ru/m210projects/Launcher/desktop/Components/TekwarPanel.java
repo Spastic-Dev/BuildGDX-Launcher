@@ -12,8 +12,9 @@ import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
-import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
+import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 
 public class TekwarPanel extends GamePanel {
@@ -21,9 +22,11 @@ public class TekwarPanel extends GamePanel {
 	private static final long serialVersionUID = 1L;
 	private JTextField pathTW;
 	private JButton launchTW;
+	private JLauncher main;
 	
-	public TekwarPanel(TekwarEntry entry) {
+	public TekwarPanel(JLauncher main, TekwarEntry entry) {
 		super(entry);
+		this.main = main;
 	}
 
 	public void init()
@@ -64,6 +67,8 @@ public class TekwarPanel extends GamePanel {
 			}
 		});
 		add(launchTW, "cell 0 2 2 1,grow");
+		
+		add(new SettingsButton(main, null, "Settings"), "cell 0 2,alignx right,growy");
 	}
 
 	@Override

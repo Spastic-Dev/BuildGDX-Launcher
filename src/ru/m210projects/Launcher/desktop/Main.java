@@ -49,9 +49,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 
 public class Main {
-	
-	//перенести кнопку Settings внутрь панели
-	
+
 	public static String appversion = "v1.00";
 	
 	public static Frame fr;

@@ -104,7 +104,7 @@ public class DirectoryBrowser extends JDialog {
 		int rowHeight = 20;
 		tree = new JTree();
 		tree.setRowHeight(rowHeight);
-		tree.setVisibleRowCount(10);
+		tree.setVisibleRowCount(15);
 
 		DefaultMutableTreeNode root = new DefaultMutableTreeNode("Desktop");
 		File[] ff = File.listRoots();

@@ -21,7 +21,6 @@ import ru.m210projects.Launcher.desktop.Components.TekwarPanel;
 import ru.m210projects.Launcher.desktop.Components.Buttons.AboutButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.GameButton;
-import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 
@@ -33,7 +32,6 @@ public class JLauncher extends JFrame {
 	private CardLayout cl_RightPanel;
 	private JPanel RightPanel, HeaderLogo;
 	public Settings settingsPanel;
-	public SettingsButton settings;
 	public FrameButton about;
 	
 	public GameEntry[] entries;
@@ -85,7 +83,7 @@ public class JLauncher extends JFrame {
 		}
 
 		RightPanel.add(settingsPanel = new Settings(portableEntry != -1 ? entries[portableEntry] : null), "Settings");
-		add(settings = new SettingsButton(this, "logoBuild", "Settings"), "cell 0 2,grow");
+//		add(settings = new SettingsButton(this, "logoBuild", "Settings"), "cell 0 2,grow");
 		
 		RightPanel.add(new About(), "About");
 		add(about = new AboutButton(this, "logoBuild", "About"), "cell 1 2,alignx right,growy");
@@ -98,7 +96,7 @@ public class JLauncher extends JFrame {
 	public FramePanel buildPanel(GameEntry entry)
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
-			return new TekwarPanel((TekwarEntry) entry);
+			return new TekwarPanel(this, (TekwarEntry) entry);
 		
 		return new BloodPanel();
 	}
@@ -106,11 +104,10 @@ public class JLauncher extends JFrame {
 	public void showPanel(FrameButton button)
 	{
 		button.requestFocus();
-		if(button != settings)
-			settings.setEnabled(false);
-		
-		cl_RightPanel.show(RightPanel, button.panelName);
-		cl_HeaderLogo.show(HeaderLogo, button.logoName);
+		if(button.panelName != null)
+			cl_RightPanel.show(RightPanel, button.panelName);
+		if(button.logoName != null)
+			cl_HeaderLogo.show(HeaderLogo, button.logoName);
 	}
 	
 	public void showEntry(int entry)
@@ -118,10 +115,8 @@ public class JLauncher extends JFrame {
 		if(entry >= entries.length)
 			return;
 
-		settings.setEnabled(true);
 		settingsPanel.setEntry(entries[entry]);
-		settings.logoName = gameList[entry].button.logoName;
-	
+
 		gameList[entry].button.requestFocus();
 		cl_RightPanel.show(RightPanel, gameList[entry].button.panelName);
 		cl_HeaderLogo.show(HeaderLogo, gameList[entry].button.logoName);
