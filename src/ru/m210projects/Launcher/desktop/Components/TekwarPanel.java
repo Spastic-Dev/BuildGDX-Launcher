@@ -100,7 +100,7 @@ public class TekwarPanel extends GamePanel {
 		launchTW.setEnabled(access);
 		if(access) {
 			if(((TekwarEntry)entry).isDemo)
-				launchTW.setText("Play " + entry.appname + " " + entry.sversion + "(Demo)");
+				launchTW.setText("Play " + entry.appname + " " + entry.sversion + " Demo");
 			else launchTW.setText("Play " + entry.appname + " " + entry.sversion);
 			launchTW.requestFocus();
 		}
