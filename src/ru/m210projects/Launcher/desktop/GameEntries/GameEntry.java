@@ -1,9 +1,11 @@
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Build.FileHandle.Compat.toLowerCase;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
 
 import java.io.File;
 import java.net.URL;
+import java.util.HashMap;
 
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildConfig;
@@ -48,6 +50,27 @@ public abstract class GameEntry {
             
         return homePath;
     }
+	
+	public boolean checkResources(String path) {
+		File directory = new File(path);
+		
+		File[] fList = directory.listFiles();
+		if(fList == null)
+			return false;
+		
+		HashMap<String, File> filesMap = new HashMap<String, File>();
+		for (File file : fList) 
+			filesMap.put(toLowerCase(file.getName()), file);
+		
+		ResFile[] resources = getResourceFiles();
+		for (int i = 0; i < resources.length; i++) {
+			if (filesMap.get(resources[i].name) == null)
+				return false;
+		}
+
+		return true;
+	}
+
 	
 	public BuildConfig getConfig()
 	{

@@ -16,14 +16,21 @@
 
 package ru.m210projects.Launcher.desktop;
 
+import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_GOLD;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
 import static ru.m210projects.Build.Render.VideoMode.setFullscreen;
 
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
+import java.io.InputStreamReader;
+import java.net.URL;
 import java.nio.MappedByteBuffer;
 import java.nio.channels.FileChannel;
 import java.util.zip.CRC32;
+
+import javax.swing.JDialog;
+import javax.swing.JOptionPane;
 
 import com.badlogic.gdx.Files.FileType;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
@@ -43,7 +50,11 @@ import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 
 public class Main {
 	
-	private static Frame fr;
+	//перенести кнопку Settings внутрь панели
+	
+	public static String appversion = "v1.00";
+	
+	public static Frame fr;
 	public static void main(String[] args) {
 		fr = new Frame(new TekwarEntry() {
 			@Override
@@ -52,15 +63,8 @@ public class Main {
 			}
 		});
 	} 
-	
-	//Always show at startup с непортабле режимом - выключить
-	//SoundFont init portable mode
-	//Сделать Check update 
-	//Сделать borderless
-	//Сделать проверку на demo или полный
-	//Версию BuildGdx и иконку
 
-	private static long getChecksum(File file) {
+	public static long getChecksum(File file) {
 		try {
 			FileInputStream inputStream = new FileInputStream(file);
 			FileChannel fileChannel = inputStream.getChannel();
@@ -91,20 +95,21 @@ public class Main {
 		lwjglConfig.foregroundFPS = cfg.fpslimit;
 		lwjglConfig.vSyncEnabled = cfg.gVSync;
 		
-		final String apptitle = entry.appname + " " + entry.sversion;
-		
+		String apptitle = entry.appname + " " + entry.sversion;
 		if(cfg.checkVersion)
 		{
-//			String newver = checkVersion("buildgdx.ver", appversion);
-//			if(newver != null)
-//				apptitle += " (new BuildGdx" + newver + ")";
+			String newver = checkVersion("buildgdx.ver", appversion);
+			if(newver != null)
+				apptitle += " (new BuildGdx" + newver + ")";
 		}
 		
 		lwjglConfig.title = apptitle;
-		
 		String icons[] = entry.getIcons();
 		for(int i = 0; i < icons.length; i++)
 			lwjglConfig.addIcon(icons[i], FileType.Internal);
+		
+		if(cfg.borderless)
+			System.setProperty("org.lwjgl.opengl.Window.undecorated", "true");
 
 		try {
 			BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new LwjglAL(), "OpenAL 1.15.1"));
@@ -121,5 +126,51 @@ public class Main {
 		
 		if(fr != null)
 			fr.dispose();
+	}
+	
+	public static String checkVersion(String filename, String version)
+	{
+		String newver = null;
+		String verstd;
+		try {
+			verstd = getVersion(filename);
+			int webver = Integer.parseInt(verstd);
+			int appver = Integer.parseInt(version.replaceAll("[^0-9]", ""));
+
+			if(webver > appver)
+			{
+				verstd = "v" + verstd.substring(0, 1) + "." + verstd.substring(1, verstd.length());
+				newver = verstd;
+			}
+		} catch (Exception e) {}
+	
+		if(newver != null) {
+			showMessage("Please update!", "New version available: " + newver);
+			Console.Println("New version available: " + newver, OSDTEXT_GOLD);
+		} else Console.Println("You are using the latest version");
+		
+		return newver;
+	}
+	
+	private static String getVersion(String filename) throws Exception
+	{
+		URL version = new URL("http://m210.ucoz.ru/Files/" + filename);
+        BufferedReader in = new BufferedReader(new InputStreamReader(version.openStream()));
+        String inputLine = in.readLine();
+        in.close();
+		return inputLine;
+	}
+	
+	private static void showMessage(String header, String message)
+	{
+		JOptionPane frame = new JOptionPane();
+		frame.setMessage(message);
+		frame.setMessageType(JOptionPane.INFORMATION_MESSAGE);
+		JDialog dlog = frame.createDialog(null, header);
+		frame.setBackground(dlog.getBackground());
+		dlog.setAlwaysOnTop(true);
+		dlog.setVisible(true);
+		
+		Console.Println(message, OSDTEXT_GOLD);
 	}
 }

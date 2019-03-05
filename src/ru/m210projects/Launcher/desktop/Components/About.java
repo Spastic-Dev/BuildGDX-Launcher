@@ -13,6 +13,7 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 
 import net.miginfocom.swing.MigLayout;
+import ru.m210projects.Launcher.desktop.Main;
 
 public class About extends FramePanel {
 
@@ -26,7 +27,7 @@ public class About extends FramePanel {
 	{
 		this.setLayout(new MigLayout("", "[grow,center][grow,center][grow,center]", "[][][][][::10px][]"));
 
-		JLabel labelPortName = new JLabel("BuildGDX 0.1\r\n");
+		JLabel labelPortName = new JLabel("BuildGDX " + Main.appversion);
 		labelPortName.setFont(new Font("Tahoma", Font.BOLD, 14));
 		this.add(labelPortName, "cell 0 0 3 1,alignx center");
 

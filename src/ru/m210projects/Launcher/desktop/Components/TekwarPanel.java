@@ -12,7 +12,7 @@ import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Pattern.BuildConfig;
-import ru.m210projects.Build.desktop.Launcher.DirectoryBrowser;
+import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class TekwarPanel extends GamePanel {
@@ -38,12 +38,12 @@ public class TekwarPanel extends GamePanel {
 		JButton browseTW = new JButton("...");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(null, path, entry.getResourceName(), entry.getIcon32());
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon32());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
 				pathTW.setText(path);  
 					
-				startButtonStatus(checkResources(path));
+				startButtonStatus(entry.checkResources(path));
 			}
 		});
 		add(browseTW, "cell 1 0,grow");
@@ -70,7 +70,7 @@ public class TekwarPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : FilePath;
 		pathTW.setText(path);
-		startButtonStatus(checkResources(path));
+		startButtonStatus(entry.checkResources(path));
 	}
 	
 	public void startButtonStatus(boolean access)

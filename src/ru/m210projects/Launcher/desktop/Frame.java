@@ -23,7 +23,7 @@ public class Frame {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 		} catch (Exception e) {}
 		
-		frame = new JLauncher("BuildGdx", currentEntry, entry);
+		frame = new JLauncher("BuildGdx " + Main.appversion, currentEntry, entry);
 		frame.start();
 		
 		if(currentEntry != -1) 
@@ -34,6 +34,11 @@ public class Frame {
 	{
 		if(frame != null)
 			frame.dispose();
+	}
+	
+	public JLauncher getFrame()
+	{
+		return frame;
 	}
 	
 	private boolean checkPortable(GameEntry... entry)

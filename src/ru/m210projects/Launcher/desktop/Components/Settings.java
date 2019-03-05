@@ -53,6 +53,7 @@ public class Settings extends FramePanel {
 	public JCheckBox chckbxUseHomeFolder;
 	public JCheckBox chckbxAlwaysShowThis;
 	public JButton btnOpenFolder;
+	public JTextField Soundbox;
 	
 	public Settings(GameEntry portableEntry) {
 		super(true);
@@ -159,7 +160,7 @@ public class Settings extends FramePanel {
 
 		this.add(new JLabel("SoundFont:"), "cell 0 5");
 
-		final JTextField Soundbox = new JTextField();
+		Soundbox = new JTextField();
 		Soundbox.setToolTipText("Path to soundbank file");
 		Soundbox.setEditable(false);
 		this.add(Soundbox, "flowx,cell 1 5,growx");
@@ -167,10 +168,14 @@ public class Settings extends FramePanel {
 		JButton browseSoundbox = new JButton("...");
 		browseSoundbox.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
+				Soundbox.setText("");
+				entry.getConfig().soundBank = null;
+				
 				JFileChooser fileChooser = new JFileChooser();
 				fileChooser.setAcceptAllFileFilterUsed(false);
 				fileChooser.setCurrentDirectory(new File(FilePath));
-				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("Midi soundfont (*.sf2)", "sf2"));
+				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("SoundFont bank (*.sf2)", "sf2"));
+				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("DownLoadable Sounds bank (*.dls)", "dls"));
 				
 				int returnVal = fileChooser.showOpenDialog(null);
 				if (returnVal == JFileChooser.APPROVE_OPTION) {
@@ -185,9 +190,9 @@ public class Settings extends FramePanel {
 		this.add(browseSoundbox, "cell 1 5");
 
 		JButton clearSoundbox = new JButton("x");
-		browseSoundbox.addActionListener(new ActionListener() {
+		clearSoundbox.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				Soundbox.setText(null);
+				Soundbox.setText("");
 				entry.getConfig().soundBank = null;
 			}
 		});
@@ -228,14 +233,6 @@ public class Settings extends FramePanel {
 //		JCheckBox chckbxUseSteam = new JCheckBox("Use Steam or GOG installs by default");
 //		settingsBox.add(chckbxUseSteam);
 		
-		chckbxAlwaysShowThis = new JCheckBox("Always show this window at startup");
-		chckbxAlwaysShowThis.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	entry.getConfig().startup = e.getStateChange() == 1;
-		    }
-		});
-		settingsBox.add(chckbxAlwaysShowThis);
-
 		chckbxCheckForUpdates = new JCheckBox("Check for updates on startup");
 		chckbxCheckForUpdates.addItemListener(new ItemListener() {
 		    public void itemStateChanged(ItemEvent e) {
@@ -244,6 +241,14 @@ public class Settings extends FramePanel {
 		});
 		settingsBox.add(chckbxCheckForUpdates);
 		
+		chckbxAlwaysShowThis = new JCheckBox("Always show this window at startup");
+		chckbxAlwaysShowThis.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	entry.getConfig().startup = e.getStateChange() == 1;
+		    }
+		});
+		settingsBox.add(chckbxAlwaysShowThis);
+
 		this.add(settingsBox, "cell 0 7 2 1");
 	}
 	
@@ -311,7 +316,13 @@ public class Settings extends FramePanel {
     	else 
     		btnOpenFolder.setText("Open folder...");
 		
+		chckbxAlwaysShowThis.setEnabled(portableEntry != null);
 		chckbxAlwaysShowThis.setSelected(cfg.startup);
+		
+		chckbxBorderless.setSelected(cfg.borderless);
+		
+		if(cfg.soundBank != null)
+			Soundbox.setText(cfg.soundBank.getAbsolutePath());
 	}
 	
 	public void setEntry(GameEntry entry)
