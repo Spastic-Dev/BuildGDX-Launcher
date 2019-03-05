@@ -98,7 +98,7 @@ public class JLauncher extends JFrame {
 	public FramePanel buildPanel(GameEntry entry)
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
-			return new TekwarPanel(entry);
+			return new TekwarPanel((TekwarEntry) entry);
 		
 		return new BloodPanel();
 	}

@@ -14,6 +14,7 @@ import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 
 public class TekwarPanel extends GamePanel {
 
@@ -21,7 +22,7 @@ public class TekwarPanel extends GamePanel {
 	private JTextField pathTW;
 	private JButton launchTW;
 	
-	public TekwarPanel(GameEntry entry) {
+	public TekwarPanel(TekwarEntry entry) {
 		super(entry);
 	}
 
@@ -77,8 +78,9 @@ public class TekwarPanel extends GamePanel {
 	{
 		launchTW.setEnabled(access);
 		if(access) {
-			
-			launchTW.setText("Play " + entry.appname);
+			if(((TekwarEntry)entry).isDemo)
+				launchTW.setText("Play " + entry.appname + "(Demo)");
+			else launchTW.setText("Play " + entry.appname);
 			launchTW.requestFocus();
 		}
 		else launchTW.setText(entry.getResourceName() + " resources not found!");
