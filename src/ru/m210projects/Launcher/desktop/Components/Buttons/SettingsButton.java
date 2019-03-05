@@ -11,7 +11,7 @@ public class SettingsButton extends FrameButton {
 
 	public SettingsButton(JLauncher main, String logoName, String panelName) {
 		super(main, logoName, panelName);
-		setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/icons/iconsettings.png"))));
+		setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/Icons/iconsettings.png"))));
 	}
 
 }

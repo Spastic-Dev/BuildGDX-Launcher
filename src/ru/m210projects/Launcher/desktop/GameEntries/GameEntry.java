@@ -28,10 +28,6 @@ public abstract class GameEntry {
 	public abstract URL getLogo();
 	
 	public abstract URL getIcon16();
-	
-	public abstract URL getIcon32();
-	
-	public abstract URL getIcon64();
 
 	public abstract String getResourceName();
 	

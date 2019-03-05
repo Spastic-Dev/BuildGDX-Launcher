@@ -43,7 +43,7 @@ public class JLauncher extends JFrame {
 		setResizable(false);
 		setLayout(new MigLayout("", "[][grow 1]", "[::100px,fill][grow,top][bottom]"));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/icons/iconsettings.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/Icons/iconsettings.png")));
 	
 		this.entries = entry;
 		gameList = new FrameComponent[entry.length];
@@ -57,7 +57,7 @@ public class JLauncher extends JFrame {
 		add(HeaderLogo, "cell 0 0 2 1,grow");
 		HeaderLogo.setLayout(cl_HeaderLogo);
 		
-		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/icons/headerbuild.png")), "logoBuild");
+		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/Headers/headerbuild.png")), "logoBuild");
 		for(int i = 0; i < entry.length; i++)
 			HeaderLogo.add(new ImagePanel(entry[i].getLogo()), "logo " + i);
 		HeaderLogo.setPreferredSize(new Dimension(380, 100));
