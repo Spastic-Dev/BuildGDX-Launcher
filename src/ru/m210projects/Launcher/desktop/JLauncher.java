@@ -1,4 +1,22 @@
+//This file is part of BuildGDX.
+//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//
+//BuildGDX is free software: you can redistribute it and/or modify
+//it under the terms of the GNU General Public License as published by
+//the Free Software Foundation, either version 3 of the License, or
+//(at your option) any later version.
+//
+//BuildGDX is distributed in the hope that it will be useful,
+//but WITHOUT ANY WARRANTY; without even the implied warranty of
+//MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//GNU General Public License for more details.
+//
+//You should have received a copy of the GNU General Public License
+//along with BuildGDX.  If not, see <http://www.gnu.org/licenses/>.
+
 package ru.m210projects.Launcher.desktop;
+
+import static ru.m210projects.Launcher.desktop.Main.*;
 
 import java.awt.CardLayout;
 import java.awt.Dimension;
@@ -43,7 +61,7 @@ public class JLauncher extends JFrame {
 		setResizable(false);
 		setLayout(new MigLayout("", "[][grow 1]", "[::100px,fill][grow,top][bottom]"));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/Icons/iconsettings.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource(iconPath + "iconsettings.png")));
 	
 		this.entries = entry;
 		gameList = new FrameComponent[entry.length];
@@ -57,7 +75,7 @@ public class JLauncher extends JFrame {
 		add(HeaderLogo, "cell 0 0 2 1,grow");
 		HeaderLogo.setLayout(cl_HeaderLogo);
 		
-		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/Headers/headerbuild.png")), "logoBuild");
+		HeaderLogo.add(new ImagePanel(this.getClass().getResource(headerPath + "headerbuild.png")), "logoBuild");
 		for(int i = 0; i < entry.length; i++)
 			HeaderLogo.add(new ImagePanel(entry[i].getLogo()), "logo " + i);
 		HeaderLogo.setPreferredSize(new Dimension(380, 100));

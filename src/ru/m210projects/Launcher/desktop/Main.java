@@ -1,5 +1,5 @@
 //This file is part of BuildGDX.
-//Copyright (C) 2017-2018  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
 //
 //BuildGDX is free software: you can redistribute it and/or modify
 //it under the terms of the GNU General Public License as published by
@@ -51,6 +51,8 @@ import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 public class Main {
 
 	public static String appversion = "v1.00";
+	public static final String headerPath = "/Headers";
+	public static final String iconPath = "/Games/";
 	
 	public static Frame fr;
 	public static void main(String[] args) {

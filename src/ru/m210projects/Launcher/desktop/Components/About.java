@@ -1,4 +1,22 @@
+//This file is part of BuildGDX.
+//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//
+//BuildGDX is free software: you can redistribute it and/or modify
+//it under the terms of the GNU General Public License as published by
+//the Free Software Foundation, either version 3 of the License, or
+//(at your option) any later version.
+//
+//BuildGDX is distributed in the hope that it will be useful,
+//but WITHOUT ANY WARRANTY; without even the implied warranty of
+//MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//GNU General Public License for more details.
+//
+//You should have received a copy of the GNU General Public License
+//along with BuildGDX.  If not, see <http://www.gnu.org/licenses/>.
+
 package ru.m210projects.Launcher.desktop.Components;
+
+import static ru.m210projects.Launcher.desktop.Main.*;
 
 import java.awt.Desktop;
 import java.awt.Font;
@@ -37,7 +55,7 @@ public class About extends FramePanel {
 
 		JButton buttonDuke4 = new JButton("");
 		
-		buttonDuke4.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/icons/logoduke4.png"))));
+		buttonDuke4.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logoduke4.png"))));
 		this.add(buttonDuke4, "cell 2 5,alignx center,aligny center");
 		buttonDuke4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -49,7 +67,7 @@ public class About extends FramePanel {
 		});
 
 		JButton buttonDiscord = new JButton("");
-		buttonDiscord.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/icons/logodiscord.png"))));
+		buttonDiscord.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logodiscord.png"))));
 		this.add(buttonDiscord, "cell 1 5,alignx center,aligny center");
 		buttonDiscord.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -61,7 +79,7 @@ public class About extends FramePanel {
 		});
 
 		JButton buttonDonate = new JButton("");
-		buttonDonate.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/icons/logopaypal.png"))));
+		buttonDonate.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logopaypal.png"))));
 		this.add(buttonDonate, "cell 0 3 3 1,alignx center,aligny center");
 		buttonDonate.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -73,7 +91,7 @@ public class About extends FramePanel {
 		});
 
 		JButton buttonM210 = new JButton("");
-		buttonM210.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/icons/logom210.png")))); 
+		buttonM210.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logom210.png")))); 
 		this.add(buttonM210, "cell 0 5,alignx center,aligny center");
 		buttonM210.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
