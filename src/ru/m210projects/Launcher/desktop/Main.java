@@ -51,7 +51,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 public class Main {
 
 	public static String appversion = "v1.00";
-	public static final String headerPath = "/Headers";
+	public static final String headerPath = "/Headers/";
 	public static final String iconPath = "/Games/";
 	
 	public static Frame fr;
