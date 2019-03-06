@@ -40,19 +40,19 @@ public abstract class TekwarEntry extends GameEntry {
 
 	@Override
 	public URL getLogo() {
-		return this.getClass().getResource(headerPath + "headertw.png");
+		return this.getClass().getResource("/" +headerPath + "/headertw.png");
 	}
 	
 	@Override
 	public URL getIcon16() {
-		return this.getClass().getResource(iconPath + "Tekwar/tekwar16.png");
+		return this.getClass().getResource("/" +iconPath + "/Tekwar/tekwar16.png");
 	}
 
 	@Override
 	public String[] getIcons() {
 		String icons[] = {
-				iconPath + "Tekwar/tekwar16.png",
-				iconPath + "Tekwar/tekwar128.png",
+			iconPath + "/Tekwar/tekwar16.png",
+			iconPath + "/Tekwar/tekwar128.png",
 		};
 		
 		return icons;

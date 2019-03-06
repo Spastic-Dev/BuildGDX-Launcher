@@ -55,7 +55,7 @@ public class About extends FramePanel {
 
 		JButton buttonDuke4 = new JButton("");
 		
-		buttonDuke4.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logoduke4.png"))));
+		buttonDuke4.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/logoduke4.png"))));
 		this.add(buttonDuke4, "cell 2 5,alignx center,aligny center");
 		buttonDuke4.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -67,7 +67,7 @@ public class About extends FramePanel {
 		});
 
 		JButton buttonDiscord = new JButton("");
-		buttonDiscord.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logodiscord.png"))));
+		buttonDiscord.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/logodiscord.png"))));
 		this.add(buttonDiscord, "cell 1 5,alignx center,aligny center");
 		buttonDiscord.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -79,7 +79,7 @@ public class About extends FramePanel {
 		});
 
 		JButton buttonDonate = new JButton("");
-		buttonDonate.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logopaypal.png"))));
+		buttonDonate.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/logopaypal.png"))));
 		this.add(buttonDonate, "cell 0 3 3 1,alignx center,aligny center");
 		buttonDonate.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
@@ -91,7 +91,7 @@ public class About extends FramePanel {
 		});
 
 		JButton buttonM210 = new JButton("");
-		buttonM210.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource(iconPath + "logom210.png")))); 
+		buttonM210.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/logom210.png")))); 
 		this.add(buttonM210, "cell 0 5,alignx center,aligny center");
 		buttonM210.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {

@@ -18,19 +18,19 @@ public abstract class WHEntry extends GameEntry {
 
 	@Override
 	public URL getLogo() {
-		return this.getClass().getResource(headerPath + "headerwh.png");
+		return this.getClass().getResource("/" +headerPath + "/headerwh.png");
 	}
 	
 	@Override
 	public URL getIcon16() {
-		return this.getClass().getResource(iconPath + "WH/wh16.png");
+		return this.getClass().getResource("/" +iconPath + "/WH/wh16.png");
 	}
 
 	@Override
 	public String[] getIcons() {
 		String icons[] = {
-			iconPath + "WH/wh16.png",
-			iconPath + "WH/wh128.png",
+			iconPath + "/WH/wh16.png",
+			iconPath + "/WH/wh128.png",
 		};
 		
 		return icons;
@@ -57,8 +57,7 @@ public abstract class WHEntry extends GameEntry {
 
 	@Override
 	public BuildConfig buildConfig(String path) {
-//		return (currentConfig = new Config(path, appname + ".ini"));
-		return null; //XXX
+		return (currentConfig = new Config(path, appname + ".ini"));
 	}
 
 	@Override
