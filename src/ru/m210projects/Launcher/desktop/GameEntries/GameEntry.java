@@ -16,6 +16,7 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
 import static ru.m210projects.Build.FileHandle.Compat.toLowerCase;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
 
@@ -86,6 +87,10 @@ public abstract class GameEntry {
 	
 	public BuildConfig getConfig()
 	{
+		if(currentConfig == null) {
+			buildConfig(FileUserdir = getHomePath());
+		}
+		
 		return currentConfig;
 	}
 	
@@ -96,7 +101,7 @@ public abstract class GameEntry {
 	
 	public abstract BuildConfig buildConfig(String path);
 	
-	public abstract BuildGame getGame();
+	public abstract BuildGame getGame(String[] args);
 	
 	public abstract void startGame();
 

@@ -22,7 +22,6 @@ import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
-import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
 import static ru.m210projects.Build.FileHandle.Compat.toLowerCase;
 
 import ru.m210projects.Build.OnSceenDisplay.Console;
@@ -33,8 +32,6 @@ import ru.m210projects.Tekwar.Main;
 
 public abstract class TekwarEntry extends GameEntry {
 
-	public boolean release = true;
-	
 	public boolean isDemo = false;
 
 	public TekwarEntry() {
@@ -137,22 +134,12 @@ public abstract class TekwarEntry extends GameEntry {
 	public BuildConfig buildConfig(String path) {
 		return (currentConfig = new Config(path, appname + ".ini"));
 	}
-	
-	@Override
-	public BuildConfig getConfig()
-	{
-		if(currentConfig == null) {
-			buildConfig(FileUserdir = getHomePath());
-		}
-		
-		return currentConfig;
-	}
 
 	@Override
-	public BuildGame getGame() {
+	public BuildGame getGame(String[] args) {
 		if(isDemo)
 			Console.Println("Demo version detected");
 		
-		return new Main(getConfig(), appname, sversion, release, isDemo);
+		return new Main(getConfig(), appname, sversion, true, isDemo);
 	}
 }

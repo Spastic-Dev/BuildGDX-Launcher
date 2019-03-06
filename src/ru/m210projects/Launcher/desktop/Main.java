@@ -47,6 +47,7 @@ import ru.m210projects.Build.desktop.audio.LwjglAL;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
@@ -55,13 +56,21 @@ public class Main {
 	public static final String iconPath = "/Games/";
 	
 	public static Frame fr;
-	public static void main(String[] args) {
-		fr = new Frame(new TekwarEntry() {
-			@Override
-			public void startGame() {
-				launchPort(this);
-			}
-		});
+	public static void main(final String[] args) {
+		fr = new Frame(
+				new TekwarEntry() {
+					@Override
+					public void startGame() {
+						launchPort(args, this);
+					}
+				},
+				new WHEntry() {
+					@Override
+					public void startGame() {
+						launchPort(args, this);
+					}
+				}
+			);
 	} 
 
 	public static long getChecksum(File file) {
@@ -80,7 +89,7 @@ public class Main {
 		return 0;
 	}
 	
-	public static void launchPort(GameEntry entry)
+	public static void launchPort(String[] args, GameEntry entry)
 	{
 		LwjglApplicationConfiguration lwjglConfig = new LwjglApplicationConfiguration();
 		BuildConfig cfg = entry.getConfig();
@@ -122,7 +131,7 @@ public class Main {
 		
 		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth - 1, cfg.soundBank));
 
-		new BuildApplicationImpl(entry.getGame(), new DesktopMessage(entry.getIcon16(), cfg), lwjglConfig);	
+		new BuildApplicationImpl(entry.getGame(args), new DesktopMessage(entry.getIcon16(), cfg), lwjglConfig);	
 		
 		if(fr != null)
 			fr.dispose();

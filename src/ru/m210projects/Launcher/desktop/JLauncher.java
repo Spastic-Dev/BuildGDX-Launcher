@@ -21,6 +21,7 @@ import static ru.m210projects.Launcher.desktop.Main.*;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.util.HashMap;
 
 import javax.swing.Box;
 import javax.swing.JFrame;
@@ -30,17 +31,17 @@ import javax.swing.border.EtchedBorder;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Launcher.desktop.Components.About;
-import ru.m210projects.Launcher.desktop.Components.BloodPanel;
-import ru.m210projects.Launcher.desktop.Components.FrameComponent;
 import ru.m210projects.Launcher.desktop.Components.FramePanel;
 import ru.m210projects.Launcher.desktop.Components.ImagePanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
 import ru.m210projects.Launcher.desktop.Components.TekwarPanel;
+import ru.m210projects.Launcher.desktop.Components.WHPanel;
 import ru.m210projects.Launcher.desktop.Components.Buttons.AboutButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.GameButton;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class JLauncher extends JFrame {
 
@@ -53,7 +54,7 @@ public class JLauncher extends JFrame {
 	public FrameButton about;
 	
 	public GameEntry[] entries;
-	public FrameComponent[] gameList;
+	public HashMap<Integer, GameButton> buttonLinker;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
@@ -64,7 +65,7 @@ public class JLauncher extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource(iconPath + "iconsettings.png")));
 	
 		this.entries = entry;
-		gameList = new FrameComponent[entry.length];
+		buttonLinker = new HashMap<Integer, GameButton>(entry.length);
 		
 		// Logos
 		
@@ -91,18 +92,16 @@ public class JLauncher extends JFrame {
 		buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
 		
 		for(int i = 0; i < entry.length; i++) {
-			FramePanel p = buildPanel(entry[i]);
 			GameButton b = new GameButton(this, i);
-			RightPanel.add(p, "panel " + i);
+			b.setToolTipText(entry[i].appname);
+			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			buttons.add(b);
-			gameList[i] = new FrameComponent(b, p);
+			buttonLinker.put(i, b);
 			if(entry.length > 4 && i != entry.length - 1)
 				buttons.add(Box.createVerticalGlue());
 		}
 
 		RightPanel.add(settingsPanel = new Settings(portableEntry != -1 ? entries[portableEntry] : null), "Settings");
-//		add(settings = new SettingsButton(this, "logoBuild", "Settings"), "cell 0 2,grow");
-		
 		RightPanel.add(new About(), "About");
 		add(about = new AboutButton(this, "logoBuild", "About"), "cell 1 2,alignx right,growy");
 		
@@ -115,8 +114,10 @@ public class JLauncher extends JFrame {
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
 			return new TekwarPanel(this, (TekwarEntry) entry);
+		if(entry.getClass().getSuperclass().equals(WHEntry.class))
+			return new WHPanel(this, (WHEntry) entry);
 		
-		return new BloodPanel();
+		return null;
 	}
 	
 	public void showPanel(FrameButton button)
@@ -135,9 +136,9 @@ public class JLauncher extends JFrame {
 
 		settingsPanel.setEntry(entries[entry]);
 
-		gameList[entry].button.requestFocus();
-		cl_RightPanel.show(RightPanel, gameList[entry].button.panelName);
-		cl_HeaderLogo.show(HeaderLogo, gameList[entry].button.logoName);
+		buttonLinker.get(entry).requestFocus();
+		cl_RightPanel.show(RightPanel, buttonLinker.get(entry).panelName);
+		cl_HeaderLogo.show(HeaderLogo, buttonLinker.get(entry).logoName);
 	}
 	
 	public void start()

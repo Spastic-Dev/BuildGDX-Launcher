@@ -9,5 +9,6 @@
 	<classpathentry kind="lib" path="/BuildEngine-core/libs/gdx.jar" sourcepath="/BuildEngine-core/libs/gdx-sources.jar"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/TekwarGDX-core"/>
 	<classpathentry kind="lib" path="miglayout15-swing.jar" sourcepath="miglayout-src.zip"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/WitchavenGDX-core"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

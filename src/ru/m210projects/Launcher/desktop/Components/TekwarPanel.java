@@ -50,7 +50,7 @@ public class TekwarPanel extends GamePanel {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
 		pathTW = new JTextField();
-		pathTW.setToolTipText("Path to TekWar files");
+		pathTW.setToolTipText("Path to " + entry.getResourceName() + " files");
 		pathTW.setEditable(false);
 		add(pathTW, "cell 0 0,grow");
 		pathTW.setColumns(10);
