@@ -35,7 +35,7 @@ public abstract class TekwarEntry extends GameEntry {
 	public boolean isDemo = false;
 
 	public TekwarEntry() {
-		super("TekwarGDX", Main.version);
+		super("TekWarGDX", Main.version);
 	}
 
 	@Override
