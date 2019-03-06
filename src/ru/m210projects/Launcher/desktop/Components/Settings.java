@@ -16,8 +16,6 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
-import static ru.m210projects.Build.FileHandle.Compat.FilePath;
-import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
 import static ru.m210projects.Build.FileHandle.Compat.cache;
 import static ru.m210projects.Build.Render.VideoMode.getmode;
 import static ru.m210projects.Build.Render.VideoMode.getmodeindex;
@@ -189,7 +187,7 @@ public class Settings extends FramePanel {
 				
 				JFileChooser fileChooser = new JFileChooser();
 				fileChooser.setAcceptAllFileFilterUsed(false);
-				fileChooser.setCurrentDirectory(new File(FilePath));
+				fileChooser.setCurrentDirectory(new File(GameEntry.getDirPath()));
 				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("SoundFont bank (*.sf2)", "sf2"));
 				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("DownLoadable Sounds bank (*.dls)", "dls"));
 				
@@ -218,7 +216,7 @@ public class Settings extends FramePanel {
 		btnOpenFolder.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
 				try {
-					File file = new File (FileUserdir);
+					File file = new File (entry.getConfig().cfgPath);
 					Desktop desktop = Desktop.getDesktop();
 					desktop.open(file);
 					} catch (Exception e) { e.printStackTrace();
@@ -275,18 +273,15 @@ public class Settings extends FramePanel {
 	    		portableConfig.userfolder = userHome;
 	    		if(!portableConfig.isInited)
 	    			portableConfig.isInited = portableConfig.InitConfig(!portableConfig.isExist());
-	    		FileUserdir = portableConfig.path;
 	    		portableConfig.saveConfig(portableConfig.path);
 	    		cache = null; //reinit usercache
     		}
     		
     		if(userHome) {
-        		FileUserdir = portableEntry.getHomePath();
-        		BuildConfig cfg = portableEntry.buildConfig(FileUserdir);
+        		BuildConfig cfg = portableEntry.buildConfig(portableEntry.getHomePath());
         		cfg.userfolder = true;
         	}
         	else {
-        		FileUserdir = portableConfig.path;
         		portableEntry.setConfig(portableConfig);
         	}
     	}
@@ -336,9 +331,10 @@ public class Settings extends FramePanel {
 		chckbxAlwaysShowThis.setSelected(cfg.startup);
 		
 		chckbxBorderless.setSelected(cfg.borderless);
-		
+
 		if(cfg.soundBank != null)
 			Soundbox.setText(cfg.soundBank.getAbsolutePath());
+		else Soundbox.setText("");
 	}
 	
 	public void setEntry(GameEntry entry)

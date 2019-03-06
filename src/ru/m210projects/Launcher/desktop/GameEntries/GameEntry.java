@@ -36,6 +36,8 @@ public abstract class GameEntry {
 	protected BuildConfig currentConfig;
 	protected String homePath;
 	
+	protected static String currentPath;
+	
 	public GameEntry(String appname, String sversion)
 	{
 		this.appname = appname;
@@ -51,6 +53,21 @@ public abstract class GameEntry {
 	public abstract ResFile[] getResourceFiles();
 	
 	public abstract String[] getIcons();
+	
+	public static String getDirPath() {
+		if(currentPath != null)
+			return currentPath;
+		
+		currentPath = System.getProperty("user.dir") + File.separator;
+		String OS = System.getProperty("os.name");
+		if ((OS.indexOf("nix") >= 0 || OS.indexOf("nux") >= 0 || OS.indexOf("aix") > 0)) {
+			String parent = System.getProperty("java.class.path");
+			if (parent != null)
+				currentPath = new File(parent).getAbsolutePath() + File.separator;
+		}
+
+		return currentPath;
+	}
 
 	public String getHomePath() {
 		if(homePath != null)
@@ -103,6 +120,6 @@ public abstract class GameEntry {
 	
 	public abstract BuildGame getGame(String[] args);
 	
-	public abstract void startGame();
+	public abstract void startGame(String gamePath);
 
 }

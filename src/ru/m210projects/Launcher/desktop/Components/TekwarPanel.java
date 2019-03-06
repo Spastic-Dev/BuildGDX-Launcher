@@ -16,8 +16,6 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
-import static ru.m210projects.Build.FileHandle.Compat.FilePath;
-
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -31,6 +29,7 @@ import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
+import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 
 public class TekwarPanel extends GamePanel {
@@ -76,21 +75,20 @@ public class TekwarPanel extends GamePanel {
 				
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
-						FilePath = path;
-						entry.startGame();
+						entry.startGame(path);
 					}
 				});
 			}
 		});
 		add(launchTW, "cell 0 2 2 1,grow");
 		
-		add(new SettingsButton(main, null, "Settings"), "cell 0 2,alignx right,growy");
+		add(new SettingsButton(main, entry, null, "Settings"), "cell 0 2,alignx right,growy");
 	}
 
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
-		path = cfg.path != null ? cfg.path : FilePath;
+		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		pathTW.setText(path);
 		startButtonStatus(entry.checkResources(path));
 	}

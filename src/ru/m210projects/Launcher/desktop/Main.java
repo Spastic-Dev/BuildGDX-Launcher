@@ -15,7 +15,8 @@
 //along with BuildGDX.  If not, see <http://www.gnu.org/licenses/>.
 
 package ru.m210projects.Launcher.desktop;
-
+import static ru.m210projects.Build.FileHandle.Compat.FilePath;
+import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_GOLD;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
 import static ru.m210projects.Build.Render.VideoMode.setFullscreen;
@@ -60,13 +61,17 @@ public class Main {
 		fr = new Frame(
 				new TekwarEntry() {
 					@Override
-					public void startGame() {
+					public void startGame(String gamePath) {
+						FilePath = gamePath;
+						FileUserdir = getConfig().cfgPath;
 						launchPort(args, this);
 					}
 				},
 				new WHEntry() {
 					@Override
-					public void startGame() {
+					public void startGame(String gamePath) {
+						FilePath = gamePath;
+						FileUserdir = getConfig().cfgPath;
 						launchPort(args, this);
 					}
 				}

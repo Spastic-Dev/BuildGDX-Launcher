@@ -19,18 +19,27 @@ package ru.m210projects.Launcher.desktop.Components.Buttons;
 import static ru.m210projects.Launcher.desktop.Main.*;
 
 import java.awt.Toolkit;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.ImageIcon;
 
 import ru.m210projects.Launcher.desktop.JLauncher;
+import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class SettingsButton extends FrameButton {
 	private static final long serialVersionUID = 1L;
 
-	public SettingsButton(JLauncher main, String logoName, String panelName) {
+	public SettingsButton(final JLauncher main, final GameEntry entry,  String logoName, String panelName) {
 		super(main, logoName, panelName);
+		
 		setToolTipText("Settings");
 		setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/iconsettings.png"))));
+		addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				main.buttonLinker.get(entry).requestFocus();
+			}
+		});
 	}
 
 }

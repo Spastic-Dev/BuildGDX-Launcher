@@ -54,7 +54,7 @@ public class JLauncher extends JFrame {
 	public FrameButton about;
 	
 	public GameEntry[] entries;
-	public HashMap<Integer, GameButton> buttonLinker;
+	public HashMap<GameEntry, GameButton> buttonLinker;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
@@ -65,7 +65,7 @@ public class JLauncher extends JFrame {
 		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/" + iconPath + "/build16.png")));
 	
 		this.entries = entry;
-		buttonLinker = new HashMap<Integer, GameButton>(entry.length);
+		buttonLinker = new HashMap<GameEntry, GameButton>(entry.length);
 		
 		// Logos
 		
@@ -96,7 +96,7 @@ public class JLauncher extends JFrame {
 			b.setToolTipText(entry[i].appname);
 			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			buttons.add(b);
-			buttonLinker.put(i, b);
+			buttonLinker.put(entries[i], b);
 			if(entry.length > 4 && i != entry.length - 1)
 				buttons.add(Box.createVerticalGlue());
 		}
@@ -135,10 +135,10 @@ public class JLauncher extends JFrame {
 			return;
 
 		settingsPanel.setEntry(entries[entry]);
-
-		buttonLinker.get(entry).requestFocus();
-		cl_RightPanel.show(RightPanel, buttonLinker.get(entry).panelName);
-		cl_HeaderLogo.show(HeaderLogo, buttonLinker.get(entry).logoName);
+		GameButton button = buttonLinker.get(entries[entry]);
+		button.requestFocus();
+		cl_RightPanel.show(RightPanel, button.panelName);
+		cl_HeaderLogo.show(HeaderLogo, button.logoName);
 	}
 	
 	public void start()

@@ -16,9 +16,6 @@
 
 package ru.m210projects.Launcher.desktop;
 
-import static ru.m210projects.Build.FileHandle.Compat.FilePath;
-import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
-
 import java.io.File;
 import java.util.HashMap;
 import javax.swing.UIManager;
@@ -59,7 +56,7 @@ public class Frame {
 	
 	private boolean checkPortable(GameEntry... entry)
 	{
-		String currentPath = getDirPath();
+		String currentPath = GameEntry.getDirPath();
 		currentEntry = -1;
 		
 		// search game in current directory
@@ -75,17 +72,14 @@ public class Frame {
 
 		if(currentEntry != -1) {
 			BuildConfig currentConfig = entry[currentEntry].buildConfig(currentPath);
-			FilePath = FileUserdir = currentPath; 
 			currentConfig.path = currentPath;
 			
 			if(!currentConfig.startup)
 			{
-				entry[currentEntry].startGame();
+				entry[currentEntry].startGame(currentPath);
 				return true;
 			}
-		} 
-		
-		FilePath = currentPath;
+		}
 		
 		return false;
 	}
@@ -112,18 +106,6 @@ public class Frame {
 			filesMap.put(file.getName().toLowerCase(), file);
 
 		return filesMap;
-	}
-
-	private String getDirPath() {
-		String path = System.getProperty("user.dir") + File.separator;
-		String OS = System.getProperty("os.name");
-		if ((OS.indexOf("nix") >= 0 || OS.indexOf("nux") >= 0 || OS.indexOf("aix") > 0)) {
-			String parent = System.getProperty("java.class.path");
-			if (parent != null)
-				path = new File(parent).getAbsolutePath() + File.separator;
-		}
-
-		return path;
 	}
 
 	private boolean isWritable(String path) {
