@@ -41,6 +41,7 @@ import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.GameButton;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class JLauncher extends JFrame {
@@ -114,7 +115,7 @@ public class JLauncher extends JFrame {
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
 			return new TekwarPanel(this, (TekwarEntry) entry);
-		if(entry.getClass().getSuperclass().equals(WHEntry.class))
+		if(entry.getClass().getSuperclass().equals(WHEntry.class) || entry.getClass().getSuperclass().equals(WH2Entry.class))
 			return new WHPanel(this, (WHEntry) entry);
 		
 		return null;

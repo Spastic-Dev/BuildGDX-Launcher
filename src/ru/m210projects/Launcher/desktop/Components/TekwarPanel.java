@@ -61,8 +61,11 @@ public class TekwarPanel extends GamePanel {
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
 				pathTW.setText(path);  
-					
-				startButtonStatus(entry.checkResources(path));
+				
+				boolean access = entry.checkResources(path);
+				if(access) entry.getConfig().path = path;
+				
+				startButtonStatus(access);
 			}
 		});
 		add(browseTW, "cell 1 0,grow");

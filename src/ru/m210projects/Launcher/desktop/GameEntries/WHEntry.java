@@ -12,6 +12,11 @@ import ru.m210projects.Witchaven.Main;
 
 public abstract class WHEntry extends GameEntry {
 
+	protected WHEntry(String appname)
+	{
+		super(appname, Main.sversion);
+	}
+	
 	public WHEntry() {
 		super("WitchavenGDX", Main.sversion);
 	}
@@ -51,6 +56,8 @@ public abstract class WHEntry extends GameEntry {
 			new ResFile("palette.dat"), 
 			new ResFile("lookup.dat"), 
 			new ResFile("level1.map"),
+//			"f_songs", WH2
+//			"w_songs",
 		};
 		return resources;
 	}
@@ -62,7 +69,6 @@ public abstract class WHEntry extends GameEntry {
 
 	@Override
 	public BuildGame getGame(String[] args) {
-//		return new Main(getConfig(), appname, sversion, true);
-		return null; //XXX
+		return new Main(getConfig(), appname, sversion, true, false);
 	}
 }

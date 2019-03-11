@@ -51,6 +51,8 @@ import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
+	
+	//сразу записывать path в конфиг
 
 	public static String appversion = "v1.00";
 	public static final String headerPath = "Headers";
@@ -75,6 +77,14 @@ public class Main {
 						launchPort(args, this);
 					}
 				}
+//				new WH2Entry() {
+//					@Override
+//					public void startGame(String gamePath) {
+//						FilePath = gamePath;
+//						FileUserdir = getConfig().cfgPath;
+//						launchPort(args, this);
+//					}
+//				}
 			);
 	} 
 
