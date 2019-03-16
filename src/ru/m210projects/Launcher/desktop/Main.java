@@ -124,7 +124,7 @@ public class Main {
 		{
 			String newver = checkVersion("buildgdx.ver", appversion);
 			if(newver != null)
-				apptitle += " (new BuildGdx" + newver + ")";
+				apptitle += " (new BuildGdx " + newver + ")";
 		}
 		
 		lwjglConfig.title = apptitle;
@@ -170,7 +170,6 @@ public class Main {
 	
 		if(newver != null) {
 			showMessage("Please update!", "New version available: " + newver);
-			Console.Println("New version available: " + newver, OSDTEXT_GOLD);
 		} else Console.Println("You are using the latest version");
 		
 		return newver;
