@@ -146,7 +146,7 @@ public class Main {
 		
 		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth - 1, cfg.soundBank));
 
-		new BuildApplicationImpl(entry.getGame(args), new DesktopMessage(entry.getIcon16(), cfg), lwjglConfig);	
+		new BuildApplicationImpl(entry.getGame(args), new DesktopMessage(entry.getIcon16()), lwjglConfig);	
 		
 		if(fr != null)
 			fr.dispose();
