@@ -51,8 +51,6 @@ import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
-	
-	//сразу записывать path в конфиг
 
 	public static String appversion = "v1.00";
 	public static final String headerPath = "Headers";
@@ -169,7 +167,7 @@ public class Main {
 		} catch (Exception e) {}
 	
 		if(newver != null) {
-			showMessage("Please update!", "New version available: " + newver);
+			showMessage("Please update!", "New version available: " + newver + "\r\n" + getChangelog());
 		} else Console.Println("You are using the latest version");
 		
 		return newver;
@@ -182,6 +180,23 @@ public class Main {
         String inputLine = in.readLine();
         in.close();
 		return inputLine;
+	}
+	
+	private static String getChangelog()
+	{
+		String msg = "";
+		try {
+			URL version = new URL("http://m210.ucoz.ru/Files/changelog.gdx");
+			BufferedReader in = new BufferedReader(new InputStreamReader(version.openStream()));
+			
+			String inputLine;
+			while((inputLine = in.readLine())!= null)
+				msg += inputLine + "\r\n";
+	        in.close();
+		} catch (Exception e) {
+			e.printStackTrace();
+		}
+		return msg;
 	}
 	
 	private static void showMessage(String header, String message)
