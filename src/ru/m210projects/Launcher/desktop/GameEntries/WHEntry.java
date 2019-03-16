@@ -35,6 +35,7 @@ public abstract class WHEntry extends GameEntry {
 	public String[] getIcons() {
 		String icons[] = {
 			iconPath + "/WH/wh16.png",
+			iconPath + "/WH/wh32.png",
 			iconPath + "/WH/wh128.png",
 		};
 		
@@ -56,8 +57,6 @@ public abstract class WHEntry extends GameEntry {
 			new ResFile("palette.dat"), 
 			new ResFile("lookup.dat"), 
 			new ResFile("level1.map"),
-//			"f_songs", WH2
-//			"w_songs",
 		};
 		return resources;
 	}

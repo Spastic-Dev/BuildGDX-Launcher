@@ -52,6 +52,7 @@ public abstract class TekwarEntry extends GameEntry {
 	public String[] getIcons() {
 		String icons[] = {
 			iconPath + "/Tekwar/tekwar16.png",
+			iconPath + "/Tekwar/tekwar32.png",
 			iconPath + "/Tekwar/tekwar128.png",
 		};
 		
