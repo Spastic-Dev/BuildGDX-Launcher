@@ -45,6 +45,7 @@ import com.badlogic.gdx.Graphics.DisplayMode;
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import net.miginfocom.swing.MigLayout;
+import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -271,9 +272,12 @@ public class Settings extends FramePanel {
 		if(portableEntry != null && portableEntry == entry) {
     		if(portableConfig.userfolder != (userHome)) { //иначе происходит запись конфига при инициализации
 	    		portableConfig.userfolder = userHome;
+	    		portableConfig.InitKeymap();
 	    		if(!portableConfig.isInited)
 	    			portableConfig.isInited = portableConfig.InitConfig(!portableConfig.isExist());
+	    		Compat.FilePath = Compat.FileUserdir = portableConfig.path;
 	    		portableConfig.saveConfig(portableConfig.path);
+	    		Compat.FilePath = Compat.FileUserdir = null;
 	    		cache = null; //reinit usercache
     		}
     		
@@ -314,13 +318,13 @@ public class Settings extends FramePanel {
 		
 		chckbxEnableAutoloadFolder.setSelected(cfg.autoloadFolder);
 		chckbxCheckForUpdates.setSelected(cfg.checkVersion);
-		
+
 		boolean canUseHomeFolder = portableEntry != null && portableEntry == entry;
 
 		chckbxUseHomeFolder.setEnabled(canUseHomeFolder);
 		chckbxUseHomeFolder.setSelected(portableEntry == null || (canUseHomeFolder && portableConfig.userfolder));
 
-		btnOpenFolder.setEnabled(portableEntry == null || (canUseHomeFolder && portableConfig.userfolder));
+		btnOpenFolder.setEnabled(!canUseHomeFolder || (portableConfig.userfolder));
 		
 		if(!btnOpenFolder.isEnabled()) 
     		btnOpenFolder.setText("Portable mode");
