@@ -46,6 +46,7 @@ import ru.m210projects.Build.desktop.audio.ALSoundDrv;
 import ru.m210projects.Build.desktop.audio.GdxAL;
 import ru.m210projects.Build.desktop.audio.LwjglAL;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
+import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
@@ -59,6 +60,14 @@ public class Main {
 	public static Frame fr;
 	public static void main(final String[] args) {
 		fr = new Frame(
+				new BloodEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						FilePath = gamePath;
+						FileUserdir = getConfig().cfgPath;
+						launchPort(args, this);
+					}
+				},
 				new TekwarEntry() {
 					@Override
 					public void startGame(String gamePath) {

@@ -31,6 +31,7 @@ import javax.swing.border.EtchedBorder;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Launcher.desktop.Components.About;
+import ru.m210projects.Launcher.desktop.Components.BloodPanel;
 import ru.m210projects.Launcher.desktop.Components.FramePanel;
 import ru.m210projects.Launcher.desktop.Components.ImagePanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
@@ -39,6 +40,7 @@ import ru.m210projects.Launcher.desktop.Components.WHPanel;
 import ru.m210projects.Launcher.desktop.Components.Buttons.AboutButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.GameButton;
+import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
@@ -117,6 +119,8 @@ public class JLauncher extends JFrame {
 			return new TekwarPanel(this, (TekwarEntry) entry);
 		if(entry.getClass().getSuperclass().equals(WHEntry.class) || entry.getClass().getSuperclass().equals(WH2Entry.class))
 			return new WHPanel(this, (WHEntry) entry);
+		if(entry.getClass().getSuperclass().equals(BloodEntry.class))
+			return new BloodPanel(this, (BloodEntry) entry);
 		
 		return null;
 	}
