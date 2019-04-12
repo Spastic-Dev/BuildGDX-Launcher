@@ -32,7 +32,9 @@ import javax.swing.border.EtchedBorder;
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Launcher.desktop.Components.About;
 import ru.m210projects.Launcher.desktop.Components.BloodPanel;
+import ru.m210projects.Launcher.desktop.Components.DukePanel;
 import ru.m210projects.Launcher.desktop.Components.FramePanel;
+import ru.m210projects.Launcher.desktop.Components.GamePanel;
 import ru.m210projects.Launcher.desktop.Components.ImagePanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
 import ru.m210projects.Launcher.desktop.Components.TekwarPanel;
@@ -41,6 +43,8 @@ import ru.m210projects.Launcher.desktop.Components.Buttons.AboutButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.GameButton;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.DisabledEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
@@ -97,11 +101,13 @@ public class JLauncher extends JFrame {
 		for(int i = 0; i < entry.length; i++) {
 			GameButton b = new GameButton(this, i);
 			b.setToolTipText(entry[i].appname);
-			RightPanel.add(buildPanel(entry[i]), "panel " + i);
-			buttons.add(b);
 			buttonLinker.put(entries[i], b);
-			if(entry.length > 4 && i != entry.length - 1)
-				buttons.add(Box.createVerticalGlue());
+			RightPanel.add(buildPanel(entry[i]), "panel " + i);
+			if(portableEntry == -1) {
+				buttons.add(b);
+				if(entry.length > 4 && i != entry.length - 1)
+					buttons.add(Box.createVerticalGlue());
+			}
 		}
 
 		RightPanel.add(settingsPanel = new Settings(portableEntry != -1 ? entries[portableEntry] : null), "Settings");
@@ -121,7 +127,20 @@ public class JLauncher extends JFrame {
 			return new WHPanel(this, (WHEntry) entry);
 		if(entry.getClass().getSuperclass().equals(BloodEntry.class))
 			return new BloodPanel(this, (BloodEntry) entry);
+		if(entry.getClass().getSuperclass().equals(DukeEntry.class))
+			return new DukePanel(this, (DukeEntry) entry);
 		
+		if(entry.getClass().getSuperclass().equals(DisabledEntry.class)) {
+			GameButton button = buttonLinker.get(entry);
+			button.setEnabled(false);
+			return new GamePanel(entry) {
+				private static final long serialVersionUID = 1L;
+				public void init() {}
+				public void update() {}
+			};
+		}
+		
+		System.err.println("GamePanel not found for " + entry.appname);
 		return null;
 	}
 	

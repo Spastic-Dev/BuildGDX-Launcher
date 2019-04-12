@@ -47,13 +47,18 @@ import ru.m210projects.Build.desktop.audio.GdxAL;
 import ru.m210projects.Build.desktop.audio.LwjglAL;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.Lot7PEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
+import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.00";
+	public static String appversion = "v1.01";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
 	
@@ -63,33 +68,36 @@ public class Main {
 				new BloodEntry() {
 					@Override
 					public void startGame(String gamePath) {
-						FilePath = gamePath;
-						FileUserdir = getConfig().cfgPath;
-						launchPort(args, this);
+						launchPort(args, gamePath, this);
+					}
+				},
+				new DukeEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
 					}
 				},
 				new TekwarEntry() {
 					@Override
 					public void startGame(String gamePath) {
-						FilePath = gamePath;
-						FileUserdir = getConfig().cfgPath;
-						launchPort(args, this);
+						launchPort(args, gamePath, this);
 					}
 				},
 				new WHEntry() {
 					@Override
 					public void startGame(String gamePath) {
-						FilePath = gamePath;
-						FileUserdir = getConfig().cfgPath;
-						launchPort(args, this);
+						launchPort(args, gamePath, this);
 					}
-				}
+				},
+				
+				new RREntry(),
+				new SWEntry(),
+				new Lot7PEntry(),
+				new PSlaveEntry()
 //				new WH2Entry() {
 //					@Override
 //					public void startGame(String gamePath) {
-//						FilePath = gamePath;
-//						FileUserdir = getConfig().cfgPath;
-//						launchPort(args, this);
+//						launchPort(args, gamePath, this);
 //					}
 //				}
 			);
@@ -111,10 +119,13 @@ public class Main {
 		return 0;
 	}
 	
-	public static void launchPort(String[] args, GameEntry entry)
+	private static void launchPort(String[] args, String gamePath, GameEntry entry)
 	{
 		LwjglApplicationConfiguration lwjglConfig = new LwjglApplicationConfiguration();
 		BuildConfig cfg = entry.getConfig();
+		
+		FilePath = gamePath;
+		FileUserdir = cfg.cfgPath;
 	
 		lwjglConfig.fullscreen = setFullscreen(cfg.ScreenWidth, cfg.ScreenHeight, cfg.fullscreen == 1);
 		lwjglConfig.width = (cfg.ScreenWidth);
