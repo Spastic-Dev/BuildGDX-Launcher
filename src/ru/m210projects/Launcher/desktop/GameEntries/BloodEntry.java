@@ -16,18 +16,24 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Build.FileHandle.Compat.toLowerCase;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
+import java.io.File;
 import java.net.URL;
+import java.util.HashMap;
 
 import ru.m210projects.Blood.Config;
 import ru.m210projects.Blood.Main;
+import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
 
 public abstract class BloodEntry extends GameEntry {
 
+	public boolean isDemo = false;
+	
 	public BloodEntry() {
 		super("BloodGDX", Main.sversion);
 	}
@@ -70,6 +76,53 @@ public abstract class BloodEntry extends GameEntry {
 		};
 		return resources;
 	}
+	
+	public ResFile[] getDemoResource() {
+		ResFile[] resources = { 
+			new ResFile("blood.ini"), 
+			new ResFile("blood.rff"),
+			new ResFile("sounds.rff"), 
+			new ResFile("share000.art"), 
+			new ResFile("tables.dat"),
+			new ResFile("surface.dat") 
+		};
+		return resources;
+	}
+	
+	@Override
+	public boolean checkResources(String path) {
+		File directory = new File(path);
+		
+		File[] fList = directory.listFiles();
+		if(fList == null)
+			return false;
+		
+		HashMap<String, File> filesMap = new HashMap<String, File>();
+		for (File file : fList) 
+			filesMap.put(toLowerCase(file.getName()), file);
+		
+		isDemo = false;
+		boolean found = true;
+		ResFile[] resources = getResourceFiles();
+		for (int i = 0; i < resources.length; i++) {
+			if (filesMap.get(resources[i].name) == null) {
+				found = false;
+				break;
+			}
+		}
+		if(found) return true;
+		
+		isDemo = found = true;
+		resources = getDemoResource();
+		for (int i = 0; i < resources.length; i++) {
+			if (filesMap.get(resources[i].name) == null) {
+				found = false;
+				break;
+			}
+		}
+
+		return found;
+	}
 
 	@Override
 	public BuildConfig buildConfig(String path) {
@@ -78,6 +131,8 @@ public abstract class BloodEntry extends GameEntry {
 
 	@Override
 	public BuildGame getGame(String[] args) {
-		return new Main(getConfig(), appname, sversion, true);
+		if(isDemo)
+			Console.Println("Demo version detected");
+		return new Main(getConfig(), appname, sversion, isDemo);
 	}
 }

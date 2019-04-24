@@ -40,7 +40,7 @@ public class Frame {
 		frame.start();
 		
 		if(currentEntry != -1) 
-			frame.showEntry(currentEntry);
+			frame.showEntry(entry[currentEntry]);
 	}
 	
 	public void dispose()

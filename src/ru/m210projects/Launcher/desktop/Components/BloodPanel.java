@@ -103,7 +103,9 @@ public class BloodPanel extends GamePanel {
 	{
 		launchB.setEnabled(access);
 		if(access) {
-			launchB.setText("Play " + entry.appname + " " + entry.sversion);
+			if(((BloodEntry)entry).isDemo)
+				launchB.setText("Play " + entry.appname + " " + entry.sversion + " Demo");
+			else launchB.setText("Play " + entry.appname + " " + entry.sversion);
 			launchB.requestFocus();
 		}
 		else launchB.setText(entry.getResourceName() + " resources not found!");

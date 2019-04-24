@@ -19,6 +19,7 @@ package ru.m210projects.Launcher.desktop.Components.Buttons;
 import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -35,10 +36,14 @@ public class GameButton extends JButton {
 	{
 		this.logoName = "logo " + num; 
 		this.panelName = "panel " + num;
-		setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(main.entries[num].getIcon16())));
+		
+		URL icon = main.entries[num].getIcon16();
+		if(icon != null)
+			setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(icon)));
+		
 		addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				main.showEntry(num);
+				main.showEntry(main.entries[num]);
 			}
 		});
 	}

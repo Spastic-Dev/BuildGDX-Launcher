@@ -36,6 +36,7 @@ import ru.m210projects.Launcher.desktop.Components.DukePanel;
 import ru.m210projects.Launcher.desktop.Components.FramePanel;
 import ru.m210projects.Launcher.desktop.Components.GamePanel;
 import ru.m210projects.Launcher.desktop.Components.ImagePanel;
+import ru.m210projects.Launcher.desktop.Components.RRPanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
 import ru.m210projects.Launcher.desktop.Components.TekwarPanel;
 import ru.m210projects.Launcher.desktop.Components.WHPanel;
@@ -46,6 +47,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DisabledEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
@@ -110,7 +112,7 @@ public class JLauncher extends JFrame {
 			}
 		}
 
-		RightPanel.add(settingsPanel = new Settings(portableEntry != -1 ? entries[portableEntry] : null), "Settings");
+		RightPanel.add(settingsPanel = new Settings(this, portableEntry != -1 ? entries[portableEntry] : null), "Settings");
 		RightPanel.add(new About(), "About");
 		add(about = new AboutButton(this, "logoBuild", "About"), "cell 1 2,alignx right,growy");
 		
@@ -129,6 +131,8 @@ public class JLauncher extends JFrame {
 			return new BloodPanel(this, (BloodEntry) entry);
 		if(entry.getClass().getSuperclass().equals(DukeEntry.class))
 			return new DukePanel(this, (DukeEntry) entry);
+		if(entry.getClass().getSuperclass().equals(RREntry.class))
+			return new RRPanel(this, (RREntry) entry);
 		
 		if(entry.getClass().getSuperclass().equals(DisabledEntry.class)) {
 			GameButton button = buttonLinker.get(entry);
@@ -153,13 +157,13 @@ public class JLauncher extends JFrame {
 			cl_HeaderLogo.show(HeaderLogo, button.logoName);
 	}
 	
-	public void showEntry(int entry)
+	public void showEntry(GameEntry entry)
 	{
-		if(entry >= entries.length)
+		if(entry == null)
 			return;
 
-		settingsPanel.setEntry(entries[entry]);
-		GameButton button = buttonLinker.get(entries[entry]);
+		settingsPanel.setEntry(entry);
+		GameButton button = buttonLinker.get(entry);
 		button.requestFocus();
 		cl_RightPanel.show(RightPanel, button.panelName);
 		cl_HeaderLogo.show(HeaderLogo, button.logoName);

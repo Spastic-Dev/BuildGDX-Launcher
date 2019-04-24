@@ -5,10 +5,15 @@ import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.net.URL;
 
-public class RREntry extends DisabledEntry {
+import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Redneck.Config;
+import ru.m210projects.Redneck.Main;
+
+public abstract class RREntry extends GameEntry {
 
 	public RREntry() {
-		super("RedneckGDX");
+		super("RedneckGDX", Main.sversion);
 	}
 
 	@Override
@@ -18,11 +23,40 @@ public class RREntry extends DisabledEntry {
 
 	@Override
 	public URL getIcon16() {
-		return this.getClass().getResource("/" +iconPath + "/RR/RR16.png");
+		return this.getClass().getResource("/" +iconPath + "/RR/rr16.png");
 	}
 
 	@Override
 	public String getResourceName() {
 		return "Redneck Rampage";
+	}
+
+	@Override
+	public ResFile[] getResourceFiles() {
+		ResFile[] resources = { 	
+				new ResFile("redneck.grp")
+			};
+			return resources;
+	}
+
+	@Override
+	public String[] getIcons() {
+		String icons[] = {
+			iconPath + "/RR/rr16.png",
+			iconPath + "/RR/rr32.png",
+			iconPath + "/RR/rr128.png",
+		};
+		
+		return icons;
+	}
+
+	@Override
+	public BuildConfig buildConfig(String path) {
+		return (currentConfig = new Config(path, appname + ".ini"));
+	}
+
+	@Override
+	public BuildGame getGame(String[] args) {
+		return new Main(getConfig(), appname, sversion, true);
 	}
 }

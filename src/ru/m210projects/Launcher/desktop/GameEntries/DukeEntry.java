@@ -39,7 +39,7 @@ public abstract class DukeEntry extends GameEntry {
 
 	@Override
 	public URL getIcon16() {
-		return this.getClass().getResource("/" +iconPath + "/Duke3D/Duke16.png");
+		return this.getClass().getResource("/" +iconPath + "/Duke3D/duke16.png");
 	}
 
 	@Override
