@@ -43,6 +43,7 @@ import ru.m210projects.Launcher.desktop.Components.WHPanel;
 import ru.m210projects.Launcher.desktop.Components.Buttons.AboutButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.GameButton;
+import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DisabledEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
@@ -60,7 +61,7 @@ public class JLauncher extends JFrame {
 	private CardLayout cl_RightPanel;
 	private JPanel RightPanel, HeaderLogo;
 	public Settings settingsPanel;
-	public FrameButton about;
+	public AboutButton about;
 	
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
@@ -155,6 +156,10 @@ public class JLauncher extends JFrame {
 			cl_RightPanel.show(RightPanel, button.panelName);
 		if(button.logoName != null)
 			cl_HeaderLogo.show(HeaderLogo, button.logoName);
+
+		if(button == about || button instanceof SettingsButton)
+			about.setAction(true);
+		else about.setAction(false);
 	}
 	
 	public void showEntry(GameEntry entry)
@@ -167,6 +172,9 @@ public class JLauncher extends JFrame {
 		button.requestFocus();
 		cl_RightPanel.show(RightPanel, button.panelName);
 		cl_HeaderLogo.show(HeaderLogo, button.logoName);
+		
+		about.setEntry(entry);
+		about.setAction(false);
 	}
 	
 	public void start()

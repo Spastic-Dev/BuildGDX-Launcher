@@ -22,10 +22,8 @@ import static ru.m210projects.Build.Render.VideoMode.getmodeindex;
 import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
 import static ru.m210projects.Build.Render.VideoMode.strvmodes;
 import static ru.m210projects.Build.Render.VideoMode.validmodes;
-import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.awt.Desktop;
-import java.awt.Toolkit;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
@@ -35,7 +33,6 @@ import java.util.List;
 
 import javax.sound.midi.MidiDevice;
 import javax.swing.Box;
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -57,7 +54,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 public class Settings extends FramePanel {
 	
 	private static final long serialVersionUID = 1L;
-	private JLauncher main;
+//	private JLauncher main;
 	public GameEntry entry;
 	public GameEntry portableEntry;
 	public BuildConfig portableConfig;
@@ -73,13 +70,13 @@ public class Settings extends FramePanel {
 	public JCheckBox chckbxUseHomeFolder;
 	public JCheckBox chckbxAlwaysShowThis;
 	public JButton btnOpenFolder;
-	public JButton backButton;
+//	public JButton backButton;
 	public JTextField Soundbox;
 	
 	public Settings(JLauncher main, GameEntry portableEntry) {
 		super(true);
 		this.portableEntry = portableEntry;
-		this.main = main;
+//		this.main = main;
 		
 		if(portableEntry != null) {
 			this.entry = portableEntry;
@@ -273,14 +270,14 @@ public class Settings extends FramePanel {
 
 		this.add(settingsBox, "cell 0 7 2 1");
 		
-		backButton = new JButton();
-		backButton.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/iconback.png"))));
-		backButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent arg0) {
-				main.showEntry(entry);
-			}
-		});
-		this.add(backButton, "cell 1 7,alignx right,aligny bottom");
+//		backButton = new JButton();
+//		backButton.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/iconback.png"))));
+//		backButton.addActionListener(new ActionListener() {
+//			public void actionPerformed(ActionEvent arg0) {
+//				main.showEntry(entry);
+//			}
+//		});
+//		this.add(backButton, "cell 1 7,alignx right,aligny bottom");
 	}
 	
 	public void checkConfig(boolean userHome)

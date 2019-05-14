@@ -58,7 +58,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.02";
+	public static String appversion = "v1.03";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
 	

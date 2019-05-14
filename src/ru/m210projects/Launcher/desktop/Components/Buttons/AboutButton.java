@@ -16,15 +16,54 @@
 
 package ru.m210projects.Launcher.desktop.Components.Buttons;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
 import ru.m210projects.Launcher.desktop.JLauncher;
+import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class AboutButton extends FrameButton {
 	private static final long serialVersionUID = 1L;
 	
-	public AboutButton(JLauncher main, String logoName, String panelName) {
+	private final ActionListener showAbout;
+	private final ActionListener goBack;
+	private GameEntry lastEntry;
+	
+	public AboutButton(final JLauncher main, String logoName, String panelName) {
 		super(main, logoName, panelName);
 		setText("About");
+		setEnabled(false);
+		showAbout = getActionListeners()[0];
+		goBack = new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				if(lastEntry != null)
+					main.showEntry(lastEntry);
+			}
+		};
 	}
-
+	
+	public void setEntry(GameEntry entry)
+	{
+		this.lastEntry = entry;
+		setEnabled(entry != null);
+	}
+	
+	public void setAction(boolean back)
+	{
+		removeListeners();
+		if(!back) {
+			setText("About");
+			addActionListener(showAbout);
+		} else if(lastEntry != null) {
+			setText("Back");
+			addActionListener(goBack);
+		}
+	}
+	
+	private void removeListeners()
+	{
+		for( ActionListener al : getActionListeners() ) 
+	        removeActionListener( al );
+	}
 }
 
