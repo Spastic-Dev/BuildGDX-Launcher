@@ -18,7 +18,6 @@ package ru.m210projects.Launcher.desktop;
 import static ru.m210projects.Build.FileHandle.Compat.FilePath;
 import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_GOLD;
-import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
 import static ru.m210projects.Build.Render.VideoMode.setFullscreen;
 
 import java.io.BufferedReader;
@@ -40,8 +39,10 @@ import ru.m210projects.Build.Audio.BuildAudio;
 import ru.m210projects.Build.Audio.BuildAudio.Driver;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.desktop.BuildApplicationImpl;
 import ru.m210projects.Build.desktop.DesktopMessage;
+import ru.m210projects.Build.desktop.audio.ALAudio;
 import ru.m210projects.Build.desktop.audio.ALSoundDrv;
 import ru.m210projects.Build.desktop.audio.GdxAL;
 import ru.m210projects.Build.desktop.audio.LwjglAL;
@@ -159,19 +160,28 @@ public class Main {
 		if(cfg.borderless)
 			System.setProperty("org.lwjgl.opengl.Window.undecorated", "true");
 
-		try {
-			BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new LwjglAL(), "OpenAL 1.15.1"));
-			BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new GdxAL(), "OpenAL 1.18.1"));
-		}
-		catch (Throwable e) {
-			e.printStackTrace();
-			Console.Println("Unable to initialize OpenAL! - " + e.getLocalizedMessage(), OSDTEXT_RED);
-		}
+		BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new ALSoundDrv.DriverCallback() {
+			public ALAudio InitDriver() throws Throwable {
+				return new LwjglAL();
+			}
+		}, "OpenAL 1.15.1"));
 		
-		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth - 1, cfg.soundBank));
+		BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new ALSoundDrv.DriverCallback() {
+			public ALAudio InitDriver() throws Throwable {
+				return new GdxAL();
+			}
+		}, "OpenAL 1.18.1"));
 
-		new BuildApplicationImpl(entry.getGame(args), new DesktopMessage(entry.getIcon16()), lwjglConfig);	
+		if(cfg.midiSynth < 0 || cfg.midiSynth >= MidiMusicModule.getDevices().size())
+			cfg.midiSynth = 0;
+
+		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth, cfg.soundBank));
 		
+		DesktopMessage message = new DesktopMessage(entry.getIcon16());
+		BuildGame game = entry.getGame(args);
+
+		new BuildApplicationImpl(game, message, lwjglConfig);	
+
 		if(fr != null)
 			fr.dispose();
 	}

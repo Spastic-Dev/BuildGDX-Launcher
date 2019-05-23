@@ -168,10 +168,13 @@ public class Settings extends FramePanel {
 			public void itemStateChanged(ItemEvent e) {
 				if(e.getStateChange() == ItemEvent.SELECTED) {
 					int midiDevice = comboMidi.getSelectedIndex();
-					entry.getConfig().midiSynth = midiDevice;
-					if(midiDevice != 0)
+					if(midiDevice != 0) {
+						entry.getConfig().midiSynth = midiDevice - 1;
 						entry.getConfig().middrv = 1;
-					else entry.getConfig().middrv = 0;
+					} else {
+						entry.getConfig().midiSynth = 1;
+						entry.getConfig().middrv = 0;
+					}
 				}
 			}
 		});
@@ -325,8 +328,11 @@ public class Settings extends FramePanel {
 		
 		chckbxFullscreen.setSelected(cfg.fullscreen == 1);
 		comboSound.setSelectedIndex(cfg.snddrv);
-		if(cfg.middrv != 0 && cfg.midiSynth != 0)
-			comboMidi.setSelectedIndex(cfg.midiSynth);
+		if(cfg.middrv != 0) {
+			if(cfg.midiSynth + 1 >= comboMidi.getSelectedObjects().length)
+				cfg.midiSynth = 0;
+			comboMidi.setSelectedIndex(cfg.midiSynth + 1);
+		}
 		else comboMidi.setSelectedIndex(0);
 		
 		chckbxEnableAutoloadFolder.setSelected(cfg.autoloadFolder);
