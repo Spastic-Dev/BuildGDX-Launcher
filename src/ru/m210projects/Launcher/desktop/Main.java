@@ -180,7 +180,7 @@ public class Main {
 		DesktopMessage message = new DesktopMessage(entry.getIcon16());
 		BuildGame game = entry.getGame(args);
 
-		new BuildApplicationImpl(game, message, lwjglConfig);	
+		new BuildApplicationImpl(game, message, cfg.frameType, lwjglConfig);
 
 		if(fr != null)
 			fr.dispose();
