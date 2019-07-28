@@ -119,13 +119,15 @@ public class Settings extends FramePanel {
 		comboRenderer.addItem(RenderType.Polymost.getName());
 		comboRenderer.addItemListener(new ItemListener() {
 		    public void itemStateChanged(ItemEvent e) {
-		    	switch(e.getStateChange()) {
-		    	case 0:
-		    		entry.getConfig().renderType = RenderType.Software;
-		    		break;
-		    	case 1:
-		    		entry.getConfig().renderType = RenderType.Polymost;
-		    		break;
+		    	if(e.getStateChange() == ItemEvent.SELECTED) {
+			    	switch(comboRenderer.getSelectedIndex()) {
+			    	case 0:
+			    		entry.getConfig().renderType = RenderType.Software;
+			    		break;
+			    	case 1:
+			    		entry.getConfig().renderType = RenderType.Polymost;
+			    		break;
+			    	}
 		    	}
 		    }
 		});
