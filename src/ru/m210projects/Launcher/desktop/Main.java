@@ -33,13 +33,13 @@ import javax.swing.JDialog;
 import javax.swing.JOptionPane;
 
 import com.badlogic.gdx.Files.FileType;
-import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import ru.m210projects.Build.Audio.BuildAudio;
 import ru.m210projects.Build.Audio.BuildAudio.Driver;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.desktop.BuildApplicationConfiguration;
 import ru.m210projects.Build.desktop.BuildApplicationImpl;
 import ru.m210projects.Build.desktop.DesktopMessage;
 import ru.m210projects.Build.desktop.audio.ALAudio;
@@ -127,7 +127,7 @@ public class Main {
 	
 	private static void launchPort(String[] args, String gamePath, GameEntry entry)
 	{
-		LwjglApplicationConfiguration lwjglConfig = new LwjglApplicationConfiguration();
+		BuildApplicationConfiguration lwjglConfig = new BuildApplicationConfiguration();
 		BuildConfig cfg = entry.getConfig();
 		
 		FilePath = gamePath;
@@ -143,6 +143,7 @@ public class Main {
 		lwjglConfig.backgroundFPS = cfg.fpslimit;
 		lwjglConfig.foregroundFPS = cfg.fpslimit;
 		lwjglConfig.vSyncEnabled = cfg.gVSync;
+		lwjglConfig.borderless = cfg.borderless;
 		
 		String apptitle = entry.appname + " " + entry.sversion;
 		if(cfg.checkVersion)
@@ -156,9 +157,6 @@ public class Main {
 		String icons[] = entry.getIcons();
 		for(int i = 0; i < icons.length; i++)
 			lwjglConfig.addIcon(icons[i], FileType.Internal);
-		
-		if(cfg.borderless)
-			System.setProperty("org.lwjgl.opengl.Window.undecorated", "true");
 
 		BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new ALSoundDrv.DriverCallback() {
 			public ALAudio InitDriver() throws Throwable {

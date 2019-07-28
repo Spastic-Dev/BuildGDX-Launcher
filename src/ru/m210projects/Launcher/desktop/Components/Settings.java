@@ -47,6 +47,7 @@ import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Build.Render.Renderer.RenderType;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -63,6 +64,7 @@ public class Settings extends FramePanel {
 	public JComboBox<String> comboResolution;
 	public JComboBox<String> comboMidi;
 	
+	public JComboBox<String> comboRenderer;
 	public JCheckBox chckbxFullscreen;
 	public JCheckBox chckbxBorderless;
 	public JCheckBox chckbxEnableAutoloadFolder;
@@ -112,9 +114,22 @@ public class Settings extends FramePanel {
 
 		this.add(new JLabel("Renderer:"), "cell 0 1");
 
-		JComboBox<String> comboRenderer = new JComboBox<String>();
-		comboRenderer.addItem("Polymost");
-		comboRenderer.setEnabled(false);
+		comboRenderer = new JComboBox<String>();
+		comboRenderer.addItem(RenderType.Software.getName());
+		comboRenderer.addItem(RenderType.Polymost.getName());
+		comboRenderer.addItemListener(new ItemListener() {
+		    public void itemStateChanged(ItemEvent e) {
+		    	switch(e.getStateChange()) {
+		    	case 0:
+		    		entry.getConfig().renderType = RenderType.Software;
+		    		break;
+		    	case 1:
+		    		entry.getConfig().renderType = RenderType.Polymost;
+		    		break;
+		    	}
+		    }
+		});
+		
 		this.add(comboRenderer, "cell 1 1,growx");
 		
 		chckbxFullscreen = new JCheckBox("Fullscreen");
@@ -324,6 +339,16 @@ public class Settings extends FramePanel {
 		} else {
 			comboResolution.setSelectedIndex(index);
 			chckbxFullscreen.setEnabled(true);
+		}
+		
+		if(cfg.renderType == RenderType.Software)
+			comboRenderer.setSelectedIndex(0);
+		else if(cfg.renderType == RenderType.Polymost)
+			comboRenderer.setSelectedIndex(1);
+		else {
+			//unknown renderer
+			cfg.renderType = RenderType.Software;
+			comboRenderer.setSelectedIndex(0);
 		}
 		
 		chckbxFullscreen.setSelected(cfg.fullscreen == 1);
