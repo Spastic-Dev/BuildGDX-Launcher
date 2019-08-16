@@ -25,7 +25,7 @@ import javax.swing.JButton;
 import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
-import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;

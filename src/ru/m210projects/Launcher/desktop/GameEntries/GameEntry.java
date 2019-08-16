@@ -16,17 +16,16 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
-import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
-import static ru.m210projects.Build.FileHandle.Compat.toLowerCase;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
+import static ru.m210projects.Build.Strhandler.toLowerCase;
 
 import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
 import ru.m210projects.Build.OnSceenDisplay.Console;
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.Settings.BuildConfig;
 
 public abstract class GameEntry {
 	
@@ -105,7 +104,7 @@ public abstract class GameEntry {
 	public BuildConfig getConfig()
 	{
 		if(currentConfig == null) {
-			buildConfig(FileUserdir = getHomePath());
+			buildConfig(getHomePath());
 		}
 		
 		return currentConfig;

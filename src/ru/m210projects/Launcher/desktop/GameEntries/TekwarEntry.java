@@ -22,11 +22,11 @@ import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
-import static ru.m210projects.Build.FileHandle.Compat.toLowerCase;
+import static ru.m210projects.Build.Strhandler.toLowerCase;
 
 import ru.m210projects.Build.OnSceenDisplay.Console;
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Tekwar.Config;
 import ru.m210projects.Tekwar.Main;
 

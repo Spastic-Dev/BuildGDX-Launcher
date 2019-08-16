@@ -16,7 +16,6 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
-import static ru.m210projects.Build.FileHandle.Compat.cache;
 import static ru.m210projects.Build.Render.VideoMode.getmode;
 import static ru.m210projects.Build.Render.VideoMode.getmodeindex;
 import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
@@ -46,8 +45,8 @@ import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.FileHandle.Compat;
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Render.Renderer.RenderType;
+import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -308,10 +307,7 @@ public class Settings extends FramePanel {
 	    		portableConfig.InitKeymap();
 	    		if(!portableConfig.isInited)
 	    			portableConfig.isInited = portableConfig.InitConfig(!portableConfig.isExist());
-	    		Compat.FilePath = Compat.FileUserdir = portableConfig.path;
-	    		portableConfig.saveConfig(portableConfig.path);
-	    		Compat.FilePath = Compat.FileUserdir = null;
-	    		cache = null; //reinit usercache
+	    		portableConfig.saveConfig(new Compat(null, null), portableConfig.path);
     		}
     		
     		if(userHome) {
@@ -356,7 +352,7 @@ public class Settings extends FramePanel {
 		chckbxFullscreen.setSelected(cfg.fullscreen == 1);
 		comboSound.setSelectedIndex(cfg.snddrv);
 		if(cfg.middrv != 0) {
-			if(cfg.midiSynth + 1 >= comboMidi.getSelectedObjects().length)
+			if(cfg.midiSynth + 1 >= comboMidi.getItemCount())
 				cfg.midiSynth = 0;
 			comboMidi.setSelectedIndex(cfg.midiSynth + 1);
 		}

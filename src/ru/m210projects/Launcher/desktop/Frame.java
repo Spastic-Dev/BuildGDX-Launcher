@@ -24,7 +24,7 @@ import javax.swing.UIManager;
 
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
-import ru.m210projects.Build.Pattern.BuildConfig;
+import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.ResFile;
 

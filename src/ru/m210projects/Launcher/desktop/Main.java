@@ -15,8 +15,6 @@
 //along with BuildGDX.  If not, see <http://www.gnu.org/licenses/>.
 
 package ru.m210projects.Launcher.desktop;
-import static ru.m210projects.Build.FileHandle.Compat.FilePath;
-import static ru.m210projects.Build.FileHandle.Compat.FileUserdir;
 import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_GOLD;
 import static ru.m210projects.Build.Render.VideoMode.setFullscreen;
 
@@ -34,11 +32,14 @@ import javax.swing.JOptionPane;
 
 import com.badlogic.gdx.Files.FileType;
 
+import ru.m210projects.Build.Architecture.BuildGdx;
 import ru.m210projects.Build.Audio.BuildAudio;
 import ru.m210projects.Build.Audio.BuildAudio.Driver;
+import ru.m210projects.Build.FileHandle.Cache1D;
+import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.OnSceenDisplay.Console;
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.desktop.BuildApplicationConfiguration;
 import ru.m210projects.Build.desktop.BuildApplicationImpl;
 import ru.m210projects.Build.desktop.DesktopMessage;
@@ -59,7 +60,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.03";
+	public static String appversion = "v1.04";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
 	
@@ -130,9 +131,9 @@ public class Main {
 		BuildApplicationConfiguration lwjglConfig = new BuildApplicationConfiguration();
 		BuildConfig cfg = entry.getConfig();
 		
-		FilePath = gamePath;
-		FileUserdir = cfg.cfgPath;
-	
+		BuildGdx.compat = new Compat(gamePath, cfg.cfgPath);
+		BuildGdx.cache = new Cache1D(BuildGdx.compat);
+
 		lwjglConfig.fullscreen = setFullscreen(cfg.ScreenWidth, cfg.ScreenHeight, cfg.fullscreen == 1);
 		lwjglConfig.width = (cfg.ScreenWidth);
 		lwjglConfig.height = (cfg.ScreenHeight);

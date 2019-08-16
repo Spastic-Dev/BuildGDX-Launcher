@@ -5,8 +5,8 @@ import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.net.URL;
 
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Witchaven.Config;
 import ru.m210projects.Witchaven.Main;
 

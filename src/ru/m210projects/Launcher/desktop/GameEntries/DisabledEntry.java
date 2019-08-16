@@ -1,7 +1,7 @@
 package ru.m210projects.Launcher.desktop.GameEntries;
 
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.Settings.BuildConfig;
 
 public abstract class DisabledEntry extends GameEntry {
 

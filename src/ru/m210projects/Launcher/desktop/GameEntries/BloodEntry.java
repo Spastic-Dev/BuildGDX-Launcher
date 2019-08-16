@@ -16,7 +16,7 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
-import static ru.m210projects.Build.FileHandle.Compat.toLowerCase;
+import static ru.m210projects.Build.Strhandler.toLowerCase;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
@@ -27,8 +27,8 @@ import java.util.HashMap;
 import ru.m210projects.Blood.Config;
 import ru.m210projects.Blood.Main;
 import ru.m210projects.Build.OnSceenDisplay.Console;
-import ru.m210projects.Build.Pattern.BuildConfig;
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.Settings.BuildConfig;
 
 public abstract class BloodEntry extends GameEntry {
 
