@@ -302,11 +302,9 @@ public class Settings extends FramePanel {
 	public void checkConfig(boolean userHome)
 	{
 		if(portableEntry != null && portableEntry == entry) {
-    		if(portableConfig.userfolder != (userHome)) { //иначе происходит запись конфига при инициализации
+    		if(portableConfig.userfolder != (userHome)) {
 	    		portableConfig.userfolder = userHome;
-	    		portableConfig.InitKeymap();
-	    		if(!portableConfig.isInited)
-	    			portableConfig.isInited = portableConfig.InitConfig(!portableConfig.isExist());
+	    		//Нужно сохранить cfg.userfolder флаг в файл
 	    		portableConfig.saveConfig(new Compat(null, null), portableConfig.path);
     		}
     		

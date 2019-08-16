@@ -108,7 +108,10 @@ public class Main {
 //					}
 //				}
 			);
-	} 
+		
+		if(fr.portableEmulatorPath != null)
+			showMessage("Warning", "portableEmulatorPath is enabled!");
+	}
 
 	public static long getChecksum(File file) {
 		try {

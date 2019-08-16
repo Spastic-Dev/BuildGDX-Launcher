@@ -30,6 +30,8 @@ import ru.m210projects.Launcher.desktop.GameEntries.ResFile;
 
 public class Frame {
 	
+	protected String portableEmulatorPath = "D:\\Games\\One Unit Whole Blood" + File.separator;
+	
 	private int currentEntry;
 	private JLauncher frame;
 
@@ -61,7 +63,7 @@ public class Frame {
 	
 	private boolean checkPortable(GameEntry... entry)
 	{
-		String currentPath = GameEntry.getDirPath();
+		String currentPath = (portableEmulatorPath != null) ? portableEmulatorPath : GameEntry.getDirPath();
 		currentEntry = -1;
 		
 		// search game in current directory
