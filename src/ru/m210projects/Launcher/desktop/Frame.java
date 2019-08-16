@@ -30,7 +30,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.ResFile;
 
 public class Frame {
 	
-	protected String portableEmulatorPath = "D:\\Games\\One Unit Whole Blood" + File.separator;
+	protected String portableEmulatorPath = null; //"D:\\Games\\One Unit Whole Blood" + File.separator;
 	
 	private int currentEntry;
 	private JLauncher frame;
