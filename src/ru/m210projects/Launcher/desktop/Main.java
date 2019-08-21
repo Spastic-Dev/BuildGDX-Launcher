@@ -150,9 +150,10 @@ public class Main {
 		lwjglConfig.borderless = cfg.borderless;
 		
 		String apptitle = entry.appname + " " + entry.sversion;
+		String newver = null;
 		if(cfg.checkVersion)
 		{
-			String newver = checkVersion("buildgdx.ver", appversion);
+			newver = checkVersion("buildgdx.ver", appversion);
 			if(newver != null)
 				apptitle += " (new BuildGdx " + newver + ")";
 		}
@@ -179,7 +180,7 @@ public class Main {
 
 		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth, cfg.soundBank));
 		
-		DesktopMessage message = new DesktopMessage(entry.getIcon16());
+		DesktopMessage message = new DesktopMessage(entry.getIcon16(), newver != null);
 		BuildGame game = entry.getGame(args);
 
 		new BuildApplicationImpl(game, message, cfg.renderType, lwjglConfig);
