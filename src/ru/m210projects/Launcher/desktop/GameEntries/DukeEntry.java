@@ -16,6 +16,7 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Launcher.desktop.Main.appversion;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
@@ -29,7 +30,7 @@ import ru.m210projects.Duke3D.Main;
 public abstract class DukeEntry extends GameEntry {
 
 	public DukeEntry() {
-		super("DukeGDX", Main.sversion);
+		super("DukeGDX", appversion);
 	}
 	
 	@Override

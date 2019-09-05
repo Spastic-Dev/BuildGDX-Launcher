@@ -84,7 +84,7 @@ public class RRPanel extends GamePanel {
 	{
 		launchB.setEnabled(access);
 		if(access) {
-			launchB.setText("Play " + entry.appname + " " + entry.sversion);
+			launchB.setText("Play " + entry.appname);
 			launchB.requestFocus();
 		}
 		else launchB.setText(entry.getResourceName() + " resources not found!");

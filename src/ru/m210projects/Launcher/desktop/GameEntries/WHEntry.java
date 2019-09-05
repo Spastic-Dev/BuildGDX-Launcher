@@ -1,5 +1,6 @@
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Launcher.desktop.Main.appversion;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
@@ -14,11 +15,11 @@ public abstract class WHEntry extends GameEntry {
 
 	protected WHEntry(String appname)
 	{
-		super(appname, Main.sversion);
+		super(appname, appversion);
 	}
 	
 	public WHEntry() {
-		super("WitchavenGDX", Main.sversion);
+		super("WitchavenGDX", appversion);
 	}
 
 	@Override

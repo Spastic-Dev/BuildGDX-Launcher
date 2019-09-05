@@ -17,7 +17,7 @@
 package ru.m210projects.Launcher.desktop.GameEntries;
 
 import static ru.m210projects.Build.Strhandler.toLowerCase;
-import static ru.m210projects.Launcher.desktop.Main.headerPath;
+import static ru.m210projects.Launcher.desktop.Main.*;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.io.File;
@@ -35,7 +35,7 @@ public abstract class BloodEntry extends GameEntry {
 	public boolean isDemo = false;
 	
 	public BloodEntry() {
-		super("BloodGDX", Main.sversion);
+		super("BloodGDX", appversion);
 	}
 
 	@Override

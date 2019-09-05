@@ -99,7 +99,7 @@ public class WHPanel extends GamePanel {
 	{
 		launchButton.setEnabled(access);
 		if(access) {
-			launchButton.setText("Play " + entry.appname + " " + entry.sversion);
+			launchButton.setText("Play " + entry.appname);
 			launchButton.requestFocus();
 		}
 		else launchButton.setText(entry.getResourceName() + " resources not found!");

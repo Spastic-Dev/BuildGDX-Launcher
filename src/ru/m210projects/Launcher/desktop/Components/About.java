@@ -72,7 +72,7 @@ public class About extends FramePanel {
 		buttonDiscord.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				try {
-					openWebpage(new URL("https://discord.gg/9TvSm5u").toURI());
+					openWebpage(new URL("https://discord.gg/pkKH2pu").toURI());
 					} catch (Exception e1) {
 				}
 			}

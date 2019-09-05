@@ -19,13 +19,8 @@ import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_GOLD;
 import static ru.m210projects.Build.Render.VideoMode.setFullscreen;
 
 import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.net.URL;
-import java.nio.MappedByteBuffer;
-import java.nio.channels.FileChannel;
-import java.util.zip.CRC32;
 
 import javax.swing.JDialog;
 import javax.swing.JOptionPane;
@@ -112,29 +107,13 @@ public class Main {
 		if(fr.portableEmulatorPath != null)
 			showMessage("Warning", "portableEmulatorPath is enabled!");
 	}
-
-	public static long getChecksum(File file) {
-		try {
-			FileInputStream inputStream = new FileInputStream(file);
-			FileChannel fileChannel = inputStream.getChannel();
-			MappedByteBuffer buffer = fileChannel.map(FileChannel.MapMode.READ_ONLY, 0, fileChannel.size());
-	
-			CRC32 crc = new CRC32();
-			crc.update(buffer);
-	
-			inputStream.close();
-			return crc.getValue();
-		} catch (Exception e) {}
-		
-		return 0;
-	}
 	
 	private static void launchPort(String[] args, String gamePath, GameEntry entry)
 	{
 		BuildApplicationConfiguration lwjglConfig = new BuildApplicationConfiguration();
 		BuildConfig cfg = entry.getConfig();
 		
-		BuildGdx.compat = new Compat(gamePath, cfg.cfgPath);
+		BuildGdx.compat = new Compat(gamePath, fr.forcePortable ? gamePath : cfg.cfgPath);
 		BuildGdx.cache = new Cache1D(BuildGdx.compat);
 
 		lwjglConfig.fullscreen = setFullscreen(cfg.ScreenWidth, cfg.ScreenHeight, cfg.fullscreen == 1);

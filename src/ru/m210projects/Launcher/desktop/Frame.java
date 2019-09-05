@@ -31,6 +31,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.ResFile;
 public class Frame {
 	
 	protected String portableEmulatorPath = null; //"D:\\Games\\One Unit Whole Blood" + File.separator;
+	public boolean forcePortable = false;
 	
 	private int currentEntry;
 	private JLauncher frame;
@@ -67,7 +68,7 @@ public class Frame {
 		currentEntry = -1;
 		
 		// search game in current directory
-		if (isWritable(currentPath)) { // if can't write to current directory, then can't use game in portable mode
+		if (checkPortablePath(currentPath)) { // if can't write to current directory, then can't use game in portable mode
 			HashMap<String, File> files = getFileList(currentPath);
 			for (int i = 0; i < entry.length; i++) {
 				if (checkResources(files, entry[i])) {
@@ -116,7 +117,17 @@ public class Frame {
 		return filesMap;
 	}
 
-	private boolean isWritable(String path) {
+	private boolean checkPortablePath(String path) {
+		File directory = new File(path);
+		File[] fList = directory.listFiles();
+		if (fList != null) {
+			for (File file : fList) {
+				if(file.getName().toLowerCase().equals("portable"))
+					forcePortable = true;
+					return true;
+			}
+		}
+		
 		File f = new File(path + "tmp_check.write");
 		if (f.exists())
 			return f.delete();

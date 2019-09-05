@@ -101,8 +101,8 @@ public class TekwarPanel extends GamePanel {
 		launchTW.setEnabled(access);
 		if(access) {
 			if(((TekwarEntry)entry).isDemo)
-				launchTW.setText("Play " + entry.appname + " " + entry.sversion + " Demo");
-			else launchTW.setText("Play " + entry.appname + " " + entry.sversion);
+				launchTW.setText("Play " + entry.appname + " Demo");
+			else launchTW.setText("Play " + entry.appname);
 			launchTW.requestFocus();
 		}
 		else launchTW.setText(entry.getResourceName() + " resources not found!");

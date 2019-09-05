@@ -36,7 +36,7 @@ public abstract class GameEntry {
 	protected String homePath;
 	
 	protected static String currentPath;
-	
+
 	public GameEntry(String appname, String sversion)
 	{
 		this.appname = appname;

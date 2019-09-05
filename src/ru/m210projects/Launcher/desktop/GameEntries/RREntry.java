@@ -1,5 +1,6 @@
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Launcher.desktop.Main.appversion;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
@@ -13,7 +14,7 @@ import ru.m210projects.Redneck.Main;
 public abstract class RREntry extends GameEntry {
 
 	public RREntry() {
-		super("RedneckGDX", Main.sversion);
+		super("RedneckGDX", appversion);
 	}
 
 	@Override
