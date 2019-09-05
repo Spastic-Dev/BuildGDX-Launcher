@@ -19,14 +19,12 @@ package ru.m210projects.Launcher.desktop;
 import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
 
 import java.io.File;
-import java.util.HashMap;
 import javax.swing.UIManager;
 
 import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
-import ru.m210projects.Launcher.desktop.GameEntries.ResFile;
 
 public class Frame {
 	
@@ -69,9 +67,8 @@ public class Frame {
 		
 		// search game in current directory
 		if (checkPortablePath(currentPath)) { // if can't write to current directory, then can't use game in portable mode
-			HashMap<String, File> files = getFileList(currentPath);
 			for (int i = 0; i < entry.length; i++) {
-				if (checkResources(files, entry[i])) {
+				if (entry[i].checkResources(currentPath)) {
 					currentEntry = i;
 					break;
 				}
@@ -93,29 +90,29 @@ public class Frame {
 		return false;
 	}
 	
-	private boolean checkResources(HashMap<String, File> files, GameEntry entry) {
-		ResFile[] resources = entry.getResourceFiles();
-		for (int i = 0; i < resources.length; i++) {
-			if (files.get(resources[i].name) == null)
-				return false;
-		}
-
-		return true;
-	}
-
-	private HashMap<String, File> getFileList(String path) {
-		File directory = new File(path);
-
-		File[] fList = directory.listFiles();
-		if (fList == null)
-			return null;
-
-		HashMap<String, File> filesMap = new HashMap<String, File>();
-		for (File file : fList)
-			filesMap.put(file.getName().toLowerCase(), file);
-
-		return filesMap;
-	}
+//	private boolean checkResources(HashMap<String, File> files, GameEntry entry) {
+//		ResFile[] resources = entry.getResourceFiles();
+//		for (int i = 0; i < resources.length; i++) {
+//			if (files.get(resources[i].name) == null)
+//				return false;
+//		}
+//
+//		return true;
+//	}
+//
+//	private HashMap<String, File> getFileList(String path) {
+//		File directory = new File(path);
+//
+//		File[] fList = directory.listFiles();
+//		if (fList == null)
+//			return null;
+//
+//		HashMap<String, File> filesMap = new HashMap<String, File>();
+//		for (File file : fList)
+//			filesMap.put(file.getName().toLowerCase(), file);
+//
+//		return filesMap;
+//	}
 
 	private boolean checkPortablePath(String path) {
 		File directory = new File(path);
