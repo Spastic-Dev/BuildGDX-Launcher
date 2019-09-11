@@ -68,7 +68,7 @@ public class Frame {
 		// search game in current directory
 		if (checkPortablePath(currentPath)) { // if can't write to current directory, then can't use game in portable mode
 			for (int i = 0; i < entry.length; i++) {
-				if (entry[i].checkResources(currentPath)) {
+				if (entry[i].checkResources(currentPath, false)) {
 					currentEntry = i;
 					break;
 				}

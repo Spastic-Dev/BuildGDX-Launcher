@@ -90,7 +90,7 @@ public abstract class TekwarEntry extends GameEntry {
 	}
 
 	@Override
-	public boolean checkResources(String path) {
+	public boolean checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
 		File[] fList = directory.listFiles();
@@ -108,22 +108,30 @@ public abstract class TekwarEntry extends GameEntry {
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
+				if(errorMessage) 
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
 				break;
 			}
 		}
 		
 		if(found) return true;
 
+		if(errorMessage) 
+			Console.Println(appname + ": trying to find demo version");
 		isDemo = found = true;
 		resources = getDemoResource();
 		for (int i = 0; i < resources.length; i++) {
 			if(resources[i].name.equals("SOUNDS") && filesMap.get(resources[i].name).length() != 2138112) {
 				found = false;
+				if(errorMessage) 
+					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
 				break;
 			}
 			
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
+				if(errorMessage) 
+					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
 				break;
 			}
 		}

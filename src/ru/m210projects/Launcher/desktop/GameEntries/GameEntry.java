@@ -80,7 +80,7 @@ public abstract class GameEntry {
         return homePath;
     }
 	
-	public boolean checkResources(String path) {
+	public boolean checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
 		File[] fList = directory.listFiles();
@@ -93,8 +93,11 @@ public abstract class GameEntry {
 		
 		ResFile[] resources = getResourceFiles();
 		for (int i = 0; i < resources.length; i++) {
-			if (filesMap.get(resources[i].name) == null)
+			if (filesMap.get(resources[i].name) == null) {
+				if(errorMessage) 
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
 				return false;
+			}
 		}
 
 		return true;

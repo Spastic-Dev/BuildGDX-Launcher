@@ -62,7 +62,7 @@ public class TekwarPanel extends GamePanel {
 					path = f.getAbsolutePath() + File.separator;
 				pathTW.setText(path);  
 				
-				boolean access = entry.checkResources(path);
+				boolean access = entry.checkResources(path, true);
 				if(access) entry.getConfig().path = path;
 				
 				startButtonStatus(access);
@@ -93,7 +93,7 @@ public class TekwarPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		pathTW.setText(path);
-		startButtonStatus(entry.checkResources(path));
+		startButtonStatus(entry.checkResources(path, false));
 	}
 	
 	public void startButtonStatus(boolean access)

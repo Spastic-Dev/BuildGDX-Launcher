@@ -62,7 +62,7 @@ public class BloodPanel extends GamePanel {
 					path = f.getAbsolutePath() + File.separator;
 				pathB.setText(path);  
 				
-				boolean access = entry.checkResources(path);
+				boolean access = entry.checkResources(path, true);
 				if(access) entry.getConfig().path = path;
 				
 				startButtonStatus(access);
@@ -96,7 +96,7 @@ public class BloodPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		pathB.setText(path);
-		startButtonStatus(entry.checkResources(path));
+		startButtonStatus(entry.checkResources(path, false));
 	}
 	
 	public void startButtonStatus(boolean access)

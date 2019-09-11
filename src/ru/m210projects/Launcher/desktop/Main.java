@@ -113,7 +113,7 @@ public class Main {
 		BuildApplicationConfiguration lwjglConfig = new BuildApplicationConfiguration();
 		BuildConfig cfg = entry.getConfig();
 		
-		BuildGdx.compat = new Compat(gamePath, fr.forcePortable ? gamePath : cfg.cfgPath);
+		BuildGdx.compat = new Compat(gamePath, (fr != null && fr.forcePortable) ? gamePath : cfg.cfgPath);
 		BuildGdx.cache = new Cache1D(BuildGdx.compat);
 
 		lwjglConfig.fullscreen = setFullscreen(cfg.ScreenWidth, cfg.ScreenHeight, cfg.fullscreen == 1);

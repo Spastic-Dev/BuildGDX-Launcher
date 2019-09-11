@@ -90,7 +90,7 @@ public abstract class BloodEntry extends GameEntry {
 	}
 	
 	@Override
-	public boolean checkResources(String path) {
+	public boolean checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
 		File[] fList = directory.listFiles();
@@ -107,16 +107,22 @@ public abstract class BloodEntry extends GameEntry {
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
+				if(errorMessage) 
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
 				break;
 			}
 		}
 		if(found) return true;
 		
+		if(errorMessage) 
+			Console.Println(appname + ": trying to find demo version");
 		isDemo = found = true;
 		resources = getDemoResource();
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
+				if(errorMessage) 
+					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
 				break;
 			}
 		}
