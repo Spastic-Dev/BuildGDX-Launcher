@@ -1,0 +1,109 @@
+//This file is part of BuildGDX.
+//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//
+//BuildGDX is free software: you can redistribute it and/or modify
+//it under the terms of the GNU General Public License as published by
+//the Free Software Foundation, either version 3 of the License, or
+//(at your option) any later version.
+//
+//BuildGDX is distributed in the hope that it will be useful,
+//but WITHOUT ANY WARRANTY; without even the implied warranty of
+//MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//GNU General Public License for more details.
+//
+//You should have received a copy of the GNU General Public License
+//along with BuildGDX.  If not, see <http://www.gnu.org/licenses/>.
+
+package ru.m210projects.Launcher.desktop.Components;
+
+import java.awt.EventQueue;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+import java.io.File;
+
+import javax.swing.JButton;
+import javax.swing.JTextField;
+
+import net.miginfocom.swing.MigLayout;
+import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.JLauncher;
+import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
+import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
+
+public class PSPanel extends GamePanel {
+
+	private static final long serialVersionUID = 1L;
+	private JTextField pathB;
+	private JButton launchB;
+	private JLauncher main;
+	
+	public PSPanel(JLauncher main, PSlaveEntry entry) {
+		super(entry);
+		this.main = main;
+	}
+	
+	public void init()
+	{
+		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
+
+		pathB = new JTextField();
+		pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
+		pathB.setEditable(false);
+		add(pathB, "cell 0 0,grow");
+		pathB.setColumns(10);
+
+		JButton browseTW = new JButton("...");
+		browseTW.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
+				if(f != null)
+					path = f.getAbsolutePath() + File.separator;
+				pathB.setText(path);  
+				
+				boolean access = entry.checkResources(path, true);
+				if(access) entry.getConfig().path = path;
+				
+				startButtonStatus(access);
+			}
+		});
+		add(browseTW, "cell 1 0,grow");
+
+		launchB = new JButton();
+		launchB.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent arg0) {
+				launchB.setText("Loading...");
+				launchB.setEnabled(false);
+				
+				EventQueue.invokeLater(new Runnable() {
+					public void run() {
+						entry.startGame(path);
+					}
+				});
+			}
+		});
+		add(launchB, "cell 0 2 2 1,grow");
+
+		add(new SettingsButton(main, entry, null, "Settings"), "cell 0 2,alignx right,growy");
+	}
+
+	@Override
+	public void update() {
+		BuildConfig cfg = entry.getConfig();
+		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		pathB.setText(path);
+		startButtonStatus(entry.checkResources(path, false));
+	}
+	
+	public void startButtonStatus(boolean access)
+	{
+		launchB.setEnabled(access);
+		if(access) {
+			launchB.setText("Play " + entry.appname);
+			launchB.requestFocus();
+		}
+		else launchB.setText(entry.getResourceName() + " resources not found!");
+	}
+
+}

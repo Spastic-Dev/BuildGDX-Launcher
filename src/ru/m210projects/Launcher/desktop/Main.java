@@ -80,6 +80,12 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
+				new PSlaveEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
 				new TekwarEntry() {
 					@Override
 					public void startGame(String gamePath) {
@@ -94,8 +100,7 @@ public class Main {
 				},
 
 				new SWEntry(),
-				new Lot7PEntry(),
-				new PSlaveEntry()
+				new Lot7PEntry()
 //				new WH2Entry() {
 //					@Override
 //					public void startGame(String gamePath) {
