@@ -8,15 +8,15 @@
 			<attribute name="module" value="true"/>
 		</attributes>
 	</classpathentry>
-	<classpathentry kind="lib" path="/BuildEngine-core/libs/gdx-1.9.10.jar"/>
-	<classpathentry kind="lib" path="/BuildEngine-desktop/libs/gdx-backend-lwjgl-1.9.10.jar"/>
-	<classpathentry combineaccessrules="false" kind="src" path="/Duke3D-core"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/DukeGDX-core"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/BloodGDX-core"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/WitchavenGDX-core"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/TekwarGDX-core"/>
-	<classpathentry combineaccessrules="false" kind="src" path="/BuildEngine-desktop"/>
-	<classpathentry combineaccessrules="false" kind="src" path="/BuildEngine-core"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/BuildGDX-desktop"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/BuildGDX-core"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/RedneckGDX-core"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/PowerslaveGDX-core"/>
+	<classpathentry kind="lib" path="/BuildGDX-core/libs/gdx-1.9.10.jar"/>
+	<classpathentry kind="lib" path="/BuildGDX-desktop/libs/gdx-backend-lwjgl-1.9.10.jar"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>
