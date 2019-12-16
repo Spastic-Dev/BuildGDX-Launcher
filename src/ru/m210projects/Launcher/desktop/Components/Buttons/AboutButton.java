@@ -51,6 +51,8 @@ public class AboutButton extends FrameButton {
 	public void setAction(boolean back)
 	{
 		removeListeners();
+		setSize(80, getHeight());
+		setPreferredSize(getSize());
 		if(!back) {
 			setText("About");
 			addActionListener(showAbout);

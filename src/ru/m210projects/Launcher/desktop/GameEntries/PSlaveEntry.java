@@ -52,7 +52,7 @@ public abstract class PSlaveEntry extends GameEntry {
 	public ResFile[] getResourceFiles() {
 		ResFile[] resources = { 	
 			new ResFile("stuff.dat"),
-			new ResFile("book.mov")
+//			new ResFile("book.mov")
 		};
 		
 //		ResFile[] resources = { 	 //beta
