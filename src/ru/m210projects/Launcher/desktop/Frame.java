@@ -16,12 +16,8 @@
 
 package ru.m210projects.Launcher.desktop;
 
-import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
-
 import java.io.File;
 import javax.swing.UIManager;
-
-import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -81,7 +77,6 @@ public class Frame {
 			
 			if(!currentConfig.startup)
 			{
-				initVideoModes(LwjglApplicationConfiguration.getDisplayModes(), LwjglApplicationConfiguration.getDesktopDisplayMode());
 				entry[currentEntry].startGame(currentPath);
 				return true;
 			}
