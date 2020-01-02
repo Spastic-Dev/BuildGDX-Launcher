@@ -27,6 +27,9 @@ import javax.swing.JOptionPane;
 
 import com.badlogic.gdx.Files.FileType;
 
+import ru.m210projects.Build.Architecture.ApplicationFactory;
+import ru.m210projects.Build.Architecture.BuildApplication;
+import ru.m210projects.Build.Architecture.BuildConfiguration;
 import ru.m210projects.Build.Architecture.BuildGdx;
 import ru.m210projects.Build.Audio.BuildAudio;
 import ru.m210projects.Build.Audio.BuildAudio.Driver;
@@ -35,9 +38,7 @@ import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
-import ru.m210projects.Build.desktop.BuildApplicationConfiguration;
-import ru.m210projects.Build.desktop.BuildApplicationImpl;
-import ru.m210projects.Build.desktop.DesktopMessage;
+import ru.m210projects.Build.desktop.DesktopFactory;
 import ru.m210projects.Build.desktop.audio.ALAudio;
 import ru.m210projects.Build.desktop.audio.ALSoundDrv;
 import ru.m210projects.Build.desktop.audio.GdxAL;
@@ -115,23 +116,20 @@ public class Main {
 	
 	private static void launchPort(String[] args, String gamePath, GameEntry entry)
 	{
-		BuildApplicationConfiguration lwjglConfig = new BuildApplicationConfiguration();
+		BuildConfiguration appcfg = new BuildConfiguration();
 		BuildConfig cfg = entry.getConfig();
 		
 		BuildGdx.compat = new Compat(gamePath, (fr != null && fr.forcePortable) ? gamePath : cfg.cfgPath);
 		BuildGdx.cache = new Cache1D(BuildGdx.compat);
 
-		lwjglConfig.fullscreen = setFullscreen(cfg.ScreenWidth, cfg.ScreenHeight, cfg.fullscreen == 1);
-		lwjglConfig.width = (cfg.ScreenWidth);
-		lwjglConfig.height = (cfg.ScreenHeight);
-		lwjglConfig.resizable = false;
-		lwjglConfig.depth = 16; // z-buffer
-		lwjglConfig.stencil = 8;
-
-		lwjglConfig.backgroundFPS = cfg.fpslimit;
-		lwjglConfig.foregroundFPS = cfg.fpslimit;
-		lwjglConfig.vSyncEnabled = cfg.gVSync;
-		lwjglConfig.borderless = cfg.borderless;
+		appcfg.fullscreen = setFullscreen(cfg.ScreenWidth, cfg.ScreenHeight, cfg.fullscreen == 1);
+		appcfg.width = (cfg.ScreenWidth);
+		appcfg.height = (cfg.ScreenHeight);
+		appcfg.backgroundFPS = cfg.fpslimit;
+		appcfg.foregroundFPS = cfg.fpslimit;
+		appcfg.vsync = cfg.gVSync;
+		appcfg.borderless = cfg.borderless;
+		ApplicationFactory factory = new DesktopFactory(appcfg);
 		
 		String apptitle = entry.appname + " " + entry.sversion;
 		String newver = null;
@@ -142,10 +140,10 @@ public class Main {
 				apptitle += " (new BuildGdx " + newver + ")";
 		}
 		
-		lwjglConfig.title = apptitle;
+		appcfg.title = apptitle;
 		String icons[] = entry.getIcons();
 		for(int i = 0; i < icons.length; i++)
-			lwjglConfig.addIcon(icons[i], FileType.Internal);
+			appcfg.addIcon(icons[i], FileType.Internal);
 
 		BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new ALSoundDrv.DriverCallback() {
 			public ALAudio InitDriver() throws Throwable {
@@ -163,11 +161,10 @@ public class Main {
 			cfg.midiSynth = 0;
 
 		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth, cfg.soundBank));
-		
-		DesktopMessage message = new DesktopMessage(entry.getIcon16(), newver != null);
+
 		BuildGame game = entry.getGame(args);
 
-		new BuildApplicationImpl(game, message, cfg.renderType, lwjglConfig);
+		new BuildApplication(game, factory, cfg.renderType);
 
 		if(fr != null)
 			fr.dispose();
