@@ -18,7 +18,6 @@ package ru.m210projects.Launcher.desktop.Components;
 
 import static ru.m210projects.Build.Render.VideoMode.getmode;
 import static ru.m210projects.Build.Render.VideoMode.getmodeindex;
-import static ru.m210projects.Build.Render.VideoMode.initVideoModes;
 import static ru.m210projects.Build.Render.VideoMode.strvmodes;
 import static ru.m210projects.Build.Render.VideoMode.validmodes;
 
@@ -28,6 +27,7 @@ import java.awt.event.ActionListener;
 import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.sound.midi.MidiDevice;
@@ -41,12 +41,15 @@ import javax.swing.JTextField;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
 import com.badlogic.gdx.Graphics.DisplayMode;
-import com.badlogic.gdx.backends.lwjgl.LwjglApplicationConfiguration;
 
 import net.miginfocom.swing.MigLayout;
+import ru.m210projects.Build.Audio.BuildAudio;
+import ru.m210projects.Build.Audio.BuildAudio.Driver;
+import ru.m210projects.Build.Audio.DummySound;
 import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.Render.Renderer.RenderType;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Build.desktop.DesktopFactory;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -88,10 +91,9 @@ public class Settings extends FramePanel {
 
 	public void init()
 	{
-		initVideoModes(LwjglApplicationConfiguration.getDisplayModes(), LwjglApplicationConfiguration.getDesktopDisplayMode());
-
+		DesktopFactory.InitVideoModes();
+		
 		this.setLayout(new MigLayout("", "[left][grow]", "[][][][][][][][]"));
-
 		this.add(new JLabel("Resolution:"), "cell 0 0");
 
 		comboResolution = new JComboBox<String>();
@@ -156,10 +158,16 @@ public class Settings extends FramePanel {
 		this.add(new JLabel("Sound:"), "cell 0 3");
 
 		comboSound = new JComboBox<String>();
-		comboSound.addItem("None");
-		comboSound.addItem("OpenAL Soft 1.15.1");
-		comboSound.addItem("OpenAL Soft 1.18.1");
-		comboSound.addItemListener(new ItemListener(){
+		
+		
+		List<String> names = new ArrayList<String>();
+		BuildAudio.getDeviceslList(Driver.Sound, names);
+		for(int i = 0; i < names.size(); i++) {
+			if(names.get(i).equals(DummySound.name))
+				comboSound.addItem("None");
+			else comboSound.addItem(names.get(i));
+		}
+		comboSound.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
 				if(e.getStateChange() == ItemEvent.SELECTED) {
@@ -348,7 +356,11 @@ public class Settings extends FramePanel {
 		}
 		
 		chckbxFullscreen.setSelected(cfg.fullscreen == 1);
-		comboSound.setSelectedIndex(cfg.snddrv);
+		
+		if(cfg.snddrv >= 0 && cfg.snddrv < comboSound.getItemCount())
+			comboSound.setSelectedIndex(cfg.snddrv);
+		else comboSound.setSelectedIndex(0);
+			
 		if(cfg.middrv != 0) {
 			if(cfg.midiSynth + 1 >= comboMidi.getItemCount())
 				cfg.midiSynth = 0;

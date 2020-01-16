@@ -36,13 +36,8 @@ import ru.m210projects.Build.Audio.BuildAudio.Driver;
 import ru.m210projects.Build.FileHandle.Cache1D;
 import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.OnSceenDisplay.Console;
-import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.desktop.DesktopFactory;
-import ru.m210projects.Build.desktop.audio.ALAudio;
-import ru.m210projects.Build.desktop.audio.ALSoundDrv;
-import ru.m210projects.Build.desktop.audio.GdxAL;
-import ru.m210projects.Build.desktop.audio.LwjglAL;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
@@ -62,6 +57,7 @@ public class Main {
 	
 	public static Frame fr;
 	public static void main(final String[] args) {
+		DesktopFactory.InitSoundDrivers();
 		fr = new Frame(
 				new BloodEntry() {
 					@Override
@@ -145,26 +141,13 @@ public class Main {
 		for(int i = 0; i < icons.length; i++)
 			appcfg.addIcon(icons[i], FileType.Internal);
 
-		BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new ALSoundDrv.DriverCallback() {
-			public ALAudio InitDriver() throws Throwable {
-				return new LwjglAL();
-			}
-		}, "OpenAL 1.15.1"));
-		
-		BuildAudio.registerDriver(Driver.Sound, new ALSoundDrv(new ALSoundDrv.DriverCallback() {
-			public ALAudio InitDriver() throws Throwable {
-				return new GdxAL();
-			}
-		}, "OpenAL 1.18.1"));
-
 		if(cfg.midiSynth < 0 || cfg.midiSynth >= MidiMusicModule.getDevices().size())
 			cfg.midiSynth = 0;
 
 		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth, cfg.soundBank));
 
-		BuildGame game = entry.getGame(args);
-
-		new BuildApplication(game, factory, cfg.renderType);
+		DesktopFactory.InitVideoModes();
+		new BuildApplication(entry.getGame(args), factory, cfg.renderType);
 
 		if(fr != null)
 			fr.dispose();
