@@ -42,7 +42,7 @@ import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
-import ru.m210projects.Launcher.desktop.GameEntries.Lot7PEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.LSPEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
 import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
@@ -51,7 +51,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.06";
+	public static String appversion = "v1.07";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
 	
@@ -95,9 +95,14 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
-
-				new SWEntry(),
-				new Lot7PEntry()
+				new LSPEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
+				new SWEntry()
+				
 //				new WH2Entry() {
 //					@Override
 //					public void startGame(String gamePath) {
