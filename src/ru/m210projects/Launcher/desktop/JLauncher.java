@@ -54,7 +54,6 @@ import ru.m210projects.Launcher.desktop.GameEntries.LSPEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
-import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class JLauncher extends JFrame {
@@ -130,7 +129,7 @@ public class JLauncher extends JFrame {
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
 			return new TekwarPanel(this, (TekwarEntry) entry);
-		if(entry.getClass().getSuperclass().equals(WHEntry.class) || entry.getClass().getSuperclass().equals(WH2Entry.class))
+		if(entry.getClass().getSuperclass().equals(WHEntry.class))
 			return new WHPanel(this, (WHEntry) entry);
 		if(entry.getClass().getSuperclass().equals(BloodEntry.class))
 			return new BloodPanel(this, (BloodEntry) entry);
