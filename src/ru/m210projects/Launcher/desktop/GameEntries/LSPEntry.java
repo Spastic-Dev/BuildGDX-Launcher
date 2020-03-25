@@ -53,7 +53,7 @@ public abstract class LSPEntry extends GameEntry {
 
 	@Override
 	public String getResourceName() {
-		return "Legend of the 7 Paladins";
+		return "LSP";
 	}
 
 	@Override
