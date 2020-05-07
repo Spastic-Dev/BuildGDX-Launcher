@@ -39,6 +39,7 @@ import ru.m210projects.Launcher.desktop.Components.ImagePanel;
 import ru.m210projects.Launcher.desktop.Components.LSPPanel;
 import ru.m210projects.Launcher.desktop.Components.PSPanel;
 import ru.m210projects.Launcher.desktop.Components.RRPanel;
+import ru.m210projects.Launcher.desktop.Components.SWPanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
 import ru.m210projects.Launcher.desktop.Components.TekwarPanel;
 import ru.m210projects.Launcher.desktop.Components.WHPanel;
@@ -53,6 +54,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.LSPEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
+import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
@@ -141,6 +143,8 @@ public class JLauncher extends JFrame {
 			return new PSPanel(this, (PSlaveEntry) entry);
 		if(entry.getClass().getSuperclass().equals(LSPEntry.class))
 			return new LSPPanel(this, (LSPEntry) entry);
+		if(entry.getClass().getSuperclass().equals(SWEntry.class))
+			return new SWPanel(this, (SWEntry) entry);
 
 		if(entry.getClass().getSuperclass().equals(DisabledEntry.class)) {
 			GameButton button = buttonLinker.get(entry);

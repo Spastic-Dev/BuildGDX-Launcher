@@ -1,10 +1,13 @@
 package ru.m210projects.Launcher.desktop.Components;
 
+import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JTextField;
 
@@ -54,6 +57,22 @@ public class RRPanel extends GamePanel {
 		});
 		add(browseTW, "cell 1 0,grow");
 
+		JButton openGF = new JButton();
+		openGF.setToolTipText("Open folder");
+		openGF.setIcon(new ImageIcon("res/Games/iconopen.png"));
+		openGF.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {			
+						
+						try {
+							if (System.getProperty("os.name").startsWith("Windows")) { Runtime.getRuntime().exec("explorer " + path);}
+							else { Desktop.getDesktop().open(new File(path)); }
+						} catch (IOException e1) {
+							e1.printStackTrace();
+						}					
+			}
+		});
+		add(openGF, "cell 2 0,grow");
+
 		launchB = new JButton();
 		launchB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -67,9 +86,9 @@ public class RRPanel extends GamePanel {
 				});
 			}
 		});
-		add(launchB, "cell 0 2 2 1,grow");
+		add(launchB, "cell 0 3 2 1,grow");
 
-		add(new SettingsButton(main, entry, null, "Settings"), "cell 0 2,alignx right,growy");
+		add(new SettingsButton(main, entry, null, "Settings"), "cell 2 3,alignx right,growy");
 	}
 
 	@Override

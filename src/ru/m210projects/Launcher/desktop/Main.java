@@ -71,6 +71,12 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
+				new SWEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
 				new RREntry() {
 					@Override
 					public void startGame(String gamePath) {
@@ -100,8 +106,7 @@ public class Main {
 					public void startGame(String gamePath) {
 						launchPort(args, gamePath, this);
 					}
-				},
-				new SWEntry()
+				}
 				
 //				new WH2Entry() {
 //					@Override

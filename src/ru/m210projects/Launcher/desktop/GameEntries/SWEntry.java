@@ -1,16 +1,38 @@
+//This file is part of BuildGDX.
+//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//
+//BuildGDX is free software: you can redistribute it and/or modify
+//it under the terms of the GNU General Public License as published by
+//the Free Software Foundation, either version 3 of the License, or
+//(at your option) any later version.
+//
+//BuildGDX is distributed in the hope that it will be useful,
+//but WITHOUT ANY WARRANTY; without even the implied warranty of
+//MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+//GNU General Public License for more details.
+//
+//You should have received a copy of the GNU General Public License
+//along with BuildGDX.  If not, see <http://www.gnu.org/licenses/>.
+
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Launcher.desktop.Main.appversion;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.net.URL;
 
-public class SWEntry extends DisabledEntry {
+import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Wang.Config;
+import ru.m210projects.Wang.Main;
+
+public abstract class SWEntry extends GameEntry {
 
 	public SWEntry() {
-		super("SWarriorGDX");
+		super("WangGDX", appversion);
 	}
-
+	
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headersw.png");
@@ -24,5 +46,34 @@ public class SWEntry extends DisabledEntry {
 	@Override
 	public String getResourceName() {
 		return "Shadow Warrior";
+	}
+
+	@Override
+	public ResFile[] getResourceFiles() {
+		ResFile[] resources = { 	
+			new ResFile("sw.grp")
+		};
+		return resources;
+	}
+
+	@Override
+	public String[] getIcons() {
+		String icons[] = {
+			iconPath + "/SW/sw16.png",
+			iconPath + "/SW/sw32.png",
+			iconPath + "/SW/sw128.png",
+		};
+		
+		return icons;
+	}
+
+	@Override
+	public BuildConfig buildConfig(String path) {
+		return (currentConfig = new Config(path, appname + ".ini"));
+	}
+
+	@Override
+	public BuildGame getGame(String[] args) {
+		return new Main(getConfig(), appname, sversion, true);
 	}
 }
