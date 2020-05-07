@@ -16,22 +16,33 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
+import static ru.m210projects.Build.Render.VideoMode.getmode;
+import static ru.m210projects.Build.Render.VideoMode.strvmodes;
+import static ru.m210projects.Build.Render.VideoMode.validmodes;
+
 import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.io.File;
 import java.io.IOException;
+import java.util.ArrayList;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
 import javax.swing.JTextField;
+
+import com.badlogic.gdx.Graphics.DisplayMode;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GetPath;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.RegistryWin;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -39,7 +50,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 public class BloodPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField pathB;
+	private JComboBox pathB;
 	private JButton launchB;
 	private JLauncher main;
 	
@@ -52,11 +63,29 @@ public class BloodPanel extends GamePanel {
 	{
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
-		pathB = new JTextField();
-		pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
-		pathB.setEditable(false);
-		add(pathB, "cell 0 0,grow");
-		pathB.setColumns(10);
+		//pathB = new JTextField();
+		//pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
+		//pathB.setColumns(10);
+		
+		JComboBox<String> gameFoldersList = new JComboBox<String>();
+			gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation"));
+			gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD", "PATH"));
+			gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660", "path"));
+		
+		/*gameFoldersList.addItemListener(new ItemListener() {
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				if(e.getStateChange() == ItemEvent.SELECTED)
+				{
+					
+				}
+			}
+		});*/
+		
+		//pathB.setEditable(false);
+		//add(pathB, "cell 0 0,grow");
+		
+		this.add(gameFoldersList, "cell 0 0,grow");
 		
 		JButton browseTW = new JButton("...");
 		browseTW.addActionListener(new ActionListener() {
@@ -64,7 +93,7 @@ public class BloodPanel extends GamePanel {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
-				pathB.setText(path);  
+				//pathB.setText(path);  
 				
 				boolean access = entry.checkResources(path, true);
 				if(access) entry.getConfig().path = path;
@@ -125,7 +154,7 @@ public class BloodPanel extends GamePanel {
 	private String findGame() {
 		String getPath = GetPath.getPath("Blood");
 		if (getPath != null) { path = getPath;
-			pathB.setText(path); 					
+			//pathB.setText(path); 					
 			boolean access = entry.checkResources(path, true);
 			if(access) entry.getConfig().path = path;					
 			startButtonStatus(access);
@@ -140,7 +169,7 @@ public class BloodPanel extends GamePanel {
 		if (cfg.cfgPath != null) { path = cfg.path; }
 		else { path = findGame(); }
 		if ( path == null ) { path = GameEntry.getDirPath(); }
-		pathB.setText(path);
+		//pathB.setText(path);
 		startButtonStatus(entry.checkResources(path, false));
 	}
 	
