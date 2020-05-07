@@ -13,6 +13,7 @@ import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.GetPath;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
@@ -71,6 +72,17 @@ public class SWPanel extends GamePanel {
 			}
 		});
 		add(openGF, "cell 2 0,grow");
+		
+		JButton getGamePath = new JButton();
+		getGamePath.setToolTipText("Find game folder");
+		getGamePath.setIcon(new ImageIcon("res/Games/iconrefresh.png"));
+		getGamePath.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {			
+						
+						findGame();	
+			}
+		});
+		add(getGamePath, "cell 3 0,grow");
 
 		launchB = new JButton();
 		launchB.addActionListener(new ActionListener() {
@@ -85,15 +97,29 @@ public class SWPanel extends GamePanel {
 				});
 			}
 		});
-		add(launchB, "cell 0 3 2 1,grow");
+		add(launchB, "cell 0 3 3 1,grow");
 
-		add(new SettingsButton(main, entry, null, "Settings"), "cell 2 3,alignx right,growy");
+		add(new SettingsButton(main, entry, null, "Settings"), "cell 3 3,alignx right,growy");
+	}
+	
+	private String findGame() {
+		String getPath = GetPath.getPath("SW");
+		if (getPath != null) { path = getPath;
+			pathB.setText(path); 					
+			boolean access = entry.checkResources(path, true);
+			if(access) entry.getConfig().path = path;					
+			startButtonStatus(access);
+		}
+		return getPath;
 	}
 
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
-		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		//path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		if (cfg.cfgPath != null) { path = cfg.path; }
+		else { path = findGame(); }
+		if ( path == null ) { path = GameEntry.getDirPath(); }
 		pathB.setText(path);
 		startButtonStatus(entry.checkResources(path, false));
 	}
