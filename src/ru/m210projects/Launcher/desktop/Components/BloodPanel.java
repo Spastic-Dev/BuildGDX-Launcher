@@ -32,7 +32,6 @@ import javax.swing.JTextField;
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
-import ru.m210projects.Launcher.desktop.GetPath;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.RegistryWin;
@@ -115,6 +114,7 @@ public class BloodPanel extends GamePanel {
 					boolean access = entry.checkResources(path, true);
 					if(access) entry.getConfig().path = path;
 					startButtonStatus(access);
+					System.out.println(access);
 			    	
 			    }
 			});
