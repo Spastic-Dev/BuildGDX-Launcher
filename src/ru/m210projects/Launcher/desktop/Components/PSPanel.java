@@ -58,6 +58,7 @@ public class PSPanel extends GamePanel {
 		pathB.setColumns(10);
 
 		JButton browseTW = new JButton("...");
+		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());

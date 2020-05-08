@@ -221,7 +221,7 @@ public class Settings extends FramePanel {
 				fileChooser.setAcceptAllFileFilterUsed(false);
 				fileChooser.setCurrentDirectory(new File(GameEntry.getDirPath()));
 				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("SoundFont bank (*.sf2)", "sf2"));
-				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("DownLoadable Sounds bank (*.dls)", "dls"));
+				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("Downloadable Sounds bank (*.dls)", "dls"));
 				
 				int returnVal = fileChooser.showOpenDialog(null);
 				if (returnVal == JFileChooser.APPROVE_OPTION) {

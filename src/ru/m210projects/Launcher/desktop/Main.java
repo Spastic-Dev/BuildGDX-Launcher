@@ -144,7 +144,7 @@ public class Main {
 		{
 			newver = checkVersion("buildgdx.ver", appversion);
 			if(newver != null)
-				apptitle += " (new BuildGdx " + newver + ")";
+				apptitle += " (new BuildGDX " + newver + ")";
 		}
 		
 		appcfg.title = apptitle;
