@@ -24,6 +24,7 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 import java.io.File;
 import java.io.IOException;
+import java.util.Objects;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
@@ -59,10 +60,50 @@ public class BloodPanel extends GamePanel {
 		//pathB.setColumns(10);
 		
 		JComboBox<String> gameFoldersList = new JComboBox<String>();
-			BuildConfig cfg = entry.getConfig();
+		
+			BuildConfig cfg = entry.getConfig();			
 			if (cfg.path != null ) { gameFoldersList.addItem(cfg.path); }
 			
-			if ( RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation") != null )
+			int count = 0;
+			while (count < 6) { 
+				
+				String path1 = null, path2 = null, path3 = null;
+				
+				switch (count) {
+				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030";
+						path2 = "InstallLocation";
+						break;
+						
+				case 1: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD";
+						path2 = "PATH";
+						break;
+						
+				case 2: path1 = "HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD";
+						path2 = "PATH";
+						break;
+						
+				case 3: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750";
+						path2 = "InstallLocation";
+						break;
+						
+				case 4: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660";
+						path2 = "path";
+						break;
+						
+				case 5: path1 = "HKLM\\Software\\GOG.com\\Games\\1374469660";
+						path2 = "path";
+						break;
+				}	
+				
+				path3 = (RegistryWin.readRegistry(path1, path2));
+				if (path3 != null && Objects.equals(path3, cfg.path) == false ) { gameFoldersList.addItem(path3); }
+				
+				count++;
+				
+			};
+			
+			/*if ( RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation") != null  &
+				( RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation").equals(path) ))
 				{ gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation")); }
 			
 			if ( RegistryWin.readRegistry("HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD", "PATH") != null )
@@ -84,7 +125,7 @@ public class BloodPanel extends GamePanel {
 			    public void actionPerformed(ActionEvent e) {
 			    	path = (String) gameFoldersList.getSelectedItem();
 			    }
-			});
+			});*/
 
 		
 		/*gameFoldersList.addItemListener(new ItemListener() {
@@ -122,7 +163,7 @@ public class BloodPanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 1 0,grow");
+		add(browseTW, "cell 2 0,grow");
 
 
 		JButton openGF = new JButton();
@@ -139,7 +180,7 @@ public class BloodPanel extends GamePanel {
 						}					
 			}
 		});
-		add(openGF, "cell 2 0,grow");
+		add(openGF, "cell 3 0,grow");
 		
 		JButton getGamePath = new JButton();
 		getGamePath.setToolTipText("Find game folder");
@@ -150,7 +191,7 @@ public class BloodPanel extends GamePanel {
 						findGame();	
 			}
 		});
-		add(getGamePath, "cell 3 0,grow");					
+		//add(getGamePath, "cell 3 0,grow");					
 
 		launchB = new JButton();
 		launchB.addActionListener(new ActionListener() {
