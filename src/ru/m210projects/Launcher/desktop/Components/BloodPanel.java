@@ -20,8 +20,6 @@ import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.awt.event.ItemEvent;
-import java.awt.event.ItemListener;
 import java.io.File;
 import java.io.IOException;
 import java.util.Objects;
@@ -32,6 +30,7 @@ import javax.swing.JComboBox;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.GetPath;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
@@ -68,6 +67,7 @@ public class BloodPanel extends GamePanel {
 			while (count < 6) { 
 				
 				String path1 = null, path2 = null, path3 = null;
+				File path3file = null;
 				
 				switch (count) {
 				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030";
@@ -96,58 +96,30 @@ public class BloodPanel extends GamePanel {
 				}	
 				
 				path3 = (RegistryWin.readRegistry(path1, path2));
-				if (path3 != null && Objects.equals(path3, cfg.path) == false ) { gameFoldersList.addItem(path3); }
+				System.out.println(path3);
+				
+				if ( path3 != null ) { path3file = new File(path3);
+										if ( Objects.equals(path3, cfg.path ) == false & path3file.exists() )
+											{ gameFoldersList.addItem(path3); } }
 				
 				count++;
 				
 			};
 			
-			/*if ( RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation") != null  &
-				( RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation").equals(path) ))
-				{ gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030", "InstallLocation")); }
-			
-			if ( RegistryWin.readRegistry("HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD", "PATH") != null )
-				{ gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD", "PATH")); }
-			
-			if ( RegistryWin.readRegistry("HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD", "PATH") != null )
-				{ gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD", "PATH")); }
-			
-			if ( RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750", "InstallLocation") != null )
-				{ gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750", "InstallLocation")); }
-			
-			if ( RegistryWin.readRegistry("HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660", "path") != null )
-				{ gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660", "path")); }
-			
-			if ( RegistryWin.readRegistry("HKLM\\Software\\GOG.com\\Games\\1374469660", "path") != null )
-				{ gameFoldersList.addItem(RegistryWin.readRegistry("HKLM\\Software\\GOG.com\\Games\\1374469660", "path")); }
-
 			gameFoldersList.addActionListener (new ActionListener () {
 			    public void actionPerformed(ActionEvent e) {
-			    	path = (String) gameFoldersList.getSelectedItem();
+			    	
+			    	path = gameFoldersList.getSelectedItem().toString();
+			    	
 			    }
-			});*/
-
-		
-		/*gameFoldersList.addItemListener(new ItemListener() {
-			@Override
-			public void itemStateChanged(ItemEvent e) {
-					
-					path = (String) gameFoldersList.getSelectedItem();
-				
-				System.out.println(gameFoldersList.getSelectedItem());
-					
-					
-				{
-					
-				}
-			}
-		});*/
-		
-		//pathB.setEditable(false);
-		//add(pathB, "cell 0 0,grow");
+			});
+			
+			BoundsPopupMenuListener listener =
+				    new BoundsPopupMenuListener(true, false);
+			gameFoldersList.addPopupMenuListener( listener );
+			gameFoldersList.setPrototypeDisplayValue("");
 		
 		add(gameFoldersList, "cell 0 0,grow");
-		gameFoldersList.setPrototypeDisplayValue("");
 		
 		JButton browseTW = new JButton("...");
 		browseTW.addActionListener(new ActionListener() {
@@ -165,7 +137,6 @@ public class BloodPanel extends GamePanel {
 		});
 		add(browseTW, "cell 2 0,grow");
 
-
 		JButton openGF = new JButton();
 		openGF.setToolTipText("Open folder");
 		openGF.setIcon(new ImageIcon("res/Games/iconopen.png"));
@@ -182,7 +153,7 @@ public class BloodPanel extends GamePanel {
 		});
 		add(openGF, "cell 3 0,grow");
 		
-		JButton getGamePath = new JButton();
+		/*JButton getGamePath = new JButton();
 		getGamePath.setToolTipText("Find game folder");
 		getGamePath.setIcon(new ImageIcon("res/Games/iconrefresh.png"));
 		getGamePath.addActionListener(new ActionListener() {
@@ -191,7 +162,7 @@ public class BloodPanel extends GamePanel {
 						findGame();	
 			}
 		});
-		//add(getGamePath, "cell 3 0,grow");					
+		add(getGamePath, "cell 3 0,grow");	*/				
 
 		launchB = new JButton();
 		launchB.addActionListener(new ActionListener() {
