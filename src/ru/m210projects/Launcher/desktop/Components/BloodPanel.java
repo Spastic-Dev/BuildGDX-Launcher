@@ -46,6 +46,7 @@ public class BloodPanel extends GamePanel {
 	private JTextField pathB;
 	private JButton launchB;
 	private JLauncher main;
+	JComboBox<String> gameFoldersList;
 	
 	public BloodPanel(JLauncher main, BloodEntry entry) {
 		super(entry);
@@ -58,7 +59,7 @@ public class BloodPanel extends GamePanel {
 		
 		if (Main.isWindows) {
 		
-		JComboBox<String> gameFoldersList = new JComboBox<String>();
+		gameFoldersList = new JComboBox<String>();
 		
 			BuildConfig cfg = entry.getConfig();			
 			if (cfg.path != null ) { gameFoldersList.addItem(cfg.path); }
@@ -141,8 +142,10 @@ public class BloodPanel extends GamePanel {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
-				
-				if (Main.isWindows) { pathB.setText(path); }
+
+				if (Main.isWindows) { gameFoldersList.addItem(path);
+									gameFoldersList.setSelectedItem(path);}
+				if (Main.isWindows == false) { pathB.setText(path); }
 				
 				boolean access = entry.checkResources(path, true);
 				if(access) entry.getConfig().path = path;
