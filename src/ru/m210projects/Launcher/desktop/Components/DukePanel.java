@@ -41,7 +41,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class DukePanel extends GamePanel {
-
+	
 	private static final long serialVersionUID = 1L;
 	private JTextField pathB;
 	private JButton launchB;
@@ -109,7 +109,6 @@ public class DukePanel extends GamePanel {
 				}	
 				
 				path3 = (RegistryWin.readRegistry(path1, path2));
-				System.out.println(path3);
 				
 				if ( path3 != null ) {
 					switch(count) {
@@ -135,7 +134,6 @@ public class DukePanel extends GamePanel {
 					boolean access = entry.checkResources(path, true);
 					entry.getConfig().path = path;
 					startButtonStatus(access);
-					System.out.println(access);
 			    	
 			    }
 			});
@@ -174,6 +172,7 @@ public class DukePanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
+		
 		add(browseTW, "cell 2 0,grow");
 
 		JButton openGF = new JButton();

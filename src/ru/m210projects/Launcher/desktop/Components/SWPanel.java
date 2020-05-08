@@ -117,7 +117,6 @@ public class SWPanel extends GamePanel {
 					}	
 					
 					path3 = (RegistryWin.readRegistry(path1, path2));
-					System.out.println(path3);
 					
 					if ( path3 != null ) {
 						switch(count) {
@@ -144,7 +143,6 @@ public class SWPanel extends GamePanel {
 						boolean access = entry.checkResources(path, true);
 						entry.getConfig().path = path;
 						startButtonStatus(access);
-						System.out.println(access);
 				    	
 				    }
 				});
