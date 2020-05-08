@@ -142,7 +142,7 @@ public class SWPanel extends GamePanel {
 				    	path = gameFoldersList.getSelectedItem().toString();
 
 						boolean access = entry.checkResources(path, true);
-						if(access) entry.getConfig().path = path;
+						entry.getConfig().path = path;
 						startButtonStatus(access);
 						System.out.println(access);
 				    	

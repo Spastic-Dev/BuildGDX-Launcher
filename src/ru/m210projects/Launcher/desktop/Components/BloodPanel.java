@@ -113,7 +113,7 @@ public class BloodPanel extends GamePanel {
 			    	path = gameFoldersList.getSelectedItem().toString();
 
 					boolean access = entry.checkResources(path, true);
-					if(access) entry.getConfig().path = path;
+					entry.getConfig().path = path;
 					startButtonStatus(access);
 					System.out.println(access);
 			    	
@@ -203,7 +203,7 @@ public class BloodPanel extends GamePanel {
 			pathB.setText(path); }
 	}
 	
-	public void startButtonStatus(boolean access)
+	/*public void startButtonStatus(boolean access)
 	{
 		launchB.setEnabled(access);
 		if(access) {
@@ -211,6 +211,15 @@ public class BloodPanel extends GamePanel {
 				launchB.setText("Play " + entry.appname + " Demo");
 			else launchB.setText("Play " + entry.appname);
 			//launchB.requestFocus();
+		}
+		else launchB.setText(entry.getResourceName() + " resources not found!");
+	}*/
+
+public void startButtonStatus(boolean access)
+	{
+		launchB.setEnabled(access);
+		if(access) {
+			launchB.setText("Play " + entry.appname);
 		}
 		else launchB.setText(entry.getResourceName() + " resources not found!");
 	}
