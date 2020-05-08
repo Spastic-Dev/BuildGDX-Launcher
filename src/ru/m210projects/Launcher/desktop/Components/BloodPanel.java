@@ -27,6 +27,7 @@ import java.util.Objects;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
@@ -42,6 +43,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 public class BloodPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
+	private JTextField pathB;
 	private JButton launchB;
 	private JLauncher main;
 	
@@ -53,10 +55,8 @@ public class BloodPanel extends GamePanel {
 	public void init()
 	{
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
-
-		//pathB = new JTextField();
-		//pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
-		//pathB.setColumns(10);
+		
+		if (Main.isWindows) {
 		
 		JComboBox<String> gameFoldersList = new JComboBox<String>();
 		
@@ -110,6 +110,10 @@ public class BloodPanel extends GamePanel {
 			    public void actionPerformed(ActionEvent e) {
 			    	
 			    	path = gameFoldersList.getSelectedItem().toString();
+
+					boolean access = entry.checkResources(path, true);
+					if(access) entry.getConfig().path = path;
+					startButtonStatus(access);
 			    	
 			    }
 			});
@@ -121,13 +125,24 @@ public class BloodPanel extends GamePanel {
 		
 		add(gameFoldersList, "cell 0 0,grow");
 		
+		}
+		
+		else {
+			pathB = new JTextField();
+			pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
+			pathB.setEditable(false);
+			add(pathB, "cell 0 0,grow");
+			pathB.setColumns(10);
+		}
+		
 		JButton browseTW = new JButton("...");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
-				//pathB.setText(path);  
+				
+				if (Main.isWindows) { pathB.setText(path); }
 				
 				boolean access = entry.checkResources(path, true);
 				if(access) entry.getConfig().path = path;
@@ -144,25 +159,14 @@ public class BloodPanel extends GamePanel {
 			public void actionPerformed(ActionEvent e) {			
 						
 						try {
-							if (System.getProperty("os.name").startsWith("Windows")) { Runtime.getRuntime().exec("explorer " + path);}
+							if (Main.isWindows) { Runtime.getRuntime().exec("explorer " + path);}
 							else { Desktop.getDesktop().open(new File(path)); }
 						} catch (IOException e1) {
 							e1.printStackTrace();
 						}					
 			}
 		});
-		add(openGF, "cell 3 0,grow");
-		
-		/*JButton getGamePath = new JButton();
-		getGamePath.setToolTipText("Find game folder");
-		getGamePath.setIcon(new ImageIcon("res/Games/iconrefresh.png"));
-		getGamePath.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {			
-						
-						findGame();	
-			}
-		});
-		add(getGamePath, "cell 3 0,grow");	*/				
+		add(openGF, "cell 3 0,grow");		
 
 		launchB = new JButton();
 		launchB.addActionListener(new ActionListener() {
@@ -185,26 +189,14 @@ public class BloodPanel extends GamePanel {
 		add(new SettingsButton(main, entry, null, "Settings"), "cell 3 3,alignx right,growy");
 	}
 	
-	private String findGame() {
-		String getPath = GetPath.getPath("Blood");
-		if (getPath != null) { path = getPath;
-			//pathB.setText(path); 					
-			boolean access = entry.checkResources(path, true);
-			if(access) entry.getConfig().path = path;					
-			startButtonStatus(access);
-		}
-		return getPath;
-	}
-
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
-		//path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
-		if (cfg.cfgPath != null) { path = cfg.path; }
-		else { path = findGame(); }
-		if ( path == null ) { path = GameEntry.getDirPath(); }
-		//pathB.setText(path);
+		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		
 		startButtonStatus(entry.checkResources(path, false));
+		if (Main.isWindows == false) {
+			pathB.setText(path); }
 	}
 	
 	public void startButtonStatus(boolean access)

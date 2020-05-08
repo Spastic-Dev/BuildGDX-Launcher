@@ -51,9 +51,10 @@ import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.08";
+	public static String appversion = "v1.09";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
+	public static final boolean isWindows = System.getProperty("os.name").startsWith("Windows");
 	
 	public static Frame fr;
 	public static void main(final String[] args) {
