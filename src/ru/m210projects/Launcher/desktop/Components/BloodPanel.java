@@ -1,5 +1,6 @@
 //This file is part of BuildGDX.
-//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//Copyright (C) 2017-2020  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//                         fgsfds
 //
 //BuildGDX is free software: you can redistribute it and/or modify
 //it under the terms of the GNU General Public License as published by
