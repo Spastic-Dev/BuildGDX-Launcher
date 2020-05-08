@@ -70,27 +70,27 @@ public class BloodPanel extends GamePanel {
 				File path3file = null;
 				
 				switch (count) {
-				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030";
+				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030"; //OUWB Steam
 						path2 = "InstallLocation";
 						break;
 						
-				case 1: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD";
+				case 1: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD"; //OUWB GOG x64
 						path2 = "PATH";
 						break;
 						
-				case 2: path1 = "HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD";
+				case 2: path1 = "HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD"; //OUWB GOG x64
 						path2 = "PATH";
 						break;
 						
-				case 3: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750";
+				case 3: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750"; //FS Steam
 						path2 = "InstallLocation";
 						break;
 						
-				case 4: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660";
+				case 4: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660"; //FS GOG x64
 						path2 = "path";
 						break;
 						
-				case 5: path1 = "HKLM\\Software\\GOG.com\\Games\\1374469660";
+				case 5: path1 = "HKLM\\Software\\GOG.com\\Games\\1374469660"; //FS GOG
 						path2 = "path";
 						break;
 				}	
