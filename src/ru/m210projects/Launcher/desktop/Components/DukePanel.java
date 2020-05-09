@@ -33,6 +33,7 @@ import javax.swing.JTextField;
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
+import ru.m210projects.Launcher.desktop.ComboItem;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.RegistryWin;
@@ -46,7 +47,7 @@ public class DukePanel extends GamePanel {
 	private JTextField pathB;
 	private JButton launchB;
 	private JLauncher main;
-	JComboBox<String> gameFoldersList;
+	JComboBox<ComboItem> gameFoldersList;
 	
 	public DukePanel(JLauncher main, DukeEntry entry) {
 		super(entry);
@@ -59,52 +60,62 @@ public class DukePanel extends GamePanel {
 		
 		if (Main.isWindows) {
 		
-		gameFoldersList = new JComboBox<String>();
+		gameFoldersList = new JComboBox<ComboItem>();
 		
 			BuildConfig cfg = entry.getConfig();			
-			if (cfg.path != null ) { gameFoldersList.addItem(cfg.path); }
+			ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
+			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
 			
 			int count = 0;
 			while (count < 9) { 
 				
-				String path1 = null, path2 = null, path3 = null;
+				String path1 = null, path2 = null, path3 = null, label = null;
 				File path3file = null;
 				
 				switch (count) {
 				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; //20th Anniversary Steam
 						path2 = "InstallLocation";
+						label = "[WT Steam] ";
 						break;
 						
 				case 1: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; //Megaton Steam
 						path2 = "InstallLocation";
+						label = "[Megaton Steam] ";
 						break;
 						
 				case 2: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; //3DR Anthology Steam
 						path2 = "InstallLocation";
+						label = "[3DRA Steam] ";
 						break;
 						
 				case 3: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGDUKE3D"; //GOG
 						path2 = "PATH";
+						label = "[GOG] ";
 						break;
 						
 				case 4: path1 = "HKLM\\Software\\GOG.com\\GOGDUKE3D"; //GOG x64
 						path2 = "PATH";
+						label = "[GOG] ";
 						break;
 						
 				case 5: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
 						path2 = "";
+						label = "[Anthology] ";
 						break;
 						
 				case 6: path1 = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
 						path2 = "";
+						label = "[Anthology] ";
 						break;
 						
 				case 7: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Duke Nukem 3D"; // Anthology x64
 						path2 = "";
+						label = "[Anthology] ";
 						break;
 						
 				case 8: path1 = "HKLM\\SOFTWARE\\3DRealms\\Duke Nukem 3D"; // Anthology
 						path2 = "";
+						label = "[Anthology] ";
 						break;
 				}	
 				
@@ -119,8 +130,13 @@ public class DukePanel extends GamePanel {
 					}			
 					
 					path3file = new File(path3);
-										if ( Objects.equals(path3, cfg.path ) == false & path3file.exists() )
-											{ gameFoldersList.addItem(path3); } }
+					if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
+					{ if ( Objects.equals(path3, cfg.path )) {
+								gameFoldersList.insertItemAt(new ComboItem(path3, label + path3), 0);
+								gameFoldersList.removeItem(cfgPath);}
+					else { gameFoldersList.addItem(new ComboItem(path3, label + path3)); }
+					}
+}
 				
 				count++;
 				
@@ -129,7 +145,7 @@ public class DukePanel extends GamePanel {
 			gameFoldersList.addActionListener (new ActionListener () {
 			    public void actionPerformed(ActionEvent e) {
 			    	
-			    	path = gameFoldersList.getSelectedItem().toString();
+			    	path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
 
 					boolean access = entry.checkResources(path, true);
 					entry.getConfig().path = path;
@@ -141,7 +157,7 @@ public class DukePanel extends GamePanel {
 			BoundsPopupMenuListener listener =
 				    new BoundsPopupMenuListener(true, false);
 			gameFoldersList.addPopupMenuListener( listener );
-			gameFoldersList.setPrototypeDisplayValue("");
+			gameFoldersList.setPrototypeDisplayValue(new ComboItem("",""));
 		
 		add(gameFoldersList, "cell 0 0,grow");
 		
@@ -163,7 +179,7 @@ public class DukePanel extends GamePanel {
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
 
-				if (Main.isWindows) { gameFoldersList.addItem(path);
+				if (Main.isWindows) { gameFoldersList.addItem(new ComboItem(path, path));
 									gameFoldersList.setSelectedItem(path);}
 				if (Main.isWindows == false) { pathB.setText(path); }
 				

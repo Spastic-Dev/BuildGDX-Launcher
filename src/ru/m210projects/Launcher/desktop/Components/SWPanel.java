@@ -33,6 +33,7 @@ import javax.swing.JTextField;
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
+import ru.m210projects.Launcher.desktop.ComboItem;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.RegistryWin;
@@ -46,7 +47,7 @@ public class SWPanel extends GamePanel {
 	private JTextField pathB;
 	private JButton launchB;
 	private JLauncher main;
-	JComboBox<String> gameFoldersList;
+	JComboBox<ComboItem> gameFoldersList;
 	
 	public SWPanel(JLauncher main, SWEntry entry) {
 		super(entry);
@@ -59,60 +60,72 @@ public class SWPanel extends GamePanel {
 
 		if (Main.isWindows) {
 			
-			gameFoldersList = new JComboBox<String>();
+			gameFoldersList = new JComboBox<ComboItem>();
 			
-				BuildConfig cfg = entry.getConfig();			
-				if (cfg.path != null ) { gameFoldersList.addItem(cfg.path); }
+			BuildConfig cfg = entry.getConfig();			
+			ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
+			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
 				
 				int count = 0;
 				while (count < 11) { 
 					
-					String path1 = null, path2 = null, path3 = null;
+					String path1 = null, path2 = null, path3 = null, label = null;
 					File path3file = null;
 					
 					switch (count) {
 					case 0: path1 = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225160"; //Redux Steam
 							path2 = "InstallLocation";
+							label = "[Redux Steam] ";
 							break;
 							
 					case 1: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\Games\\1618073558"; //GOG Redux x64
 							path2 = "PATH";
+							label = "[Redux GOG] ";
 							break;
 							
 					case 2: path1 = "HKLM\\SOFTWARE\\GOG.com\\Games\\1618073558"; //GOG Redux
 							path2 = "PATH";
+							label = "[Redux GOG] ";
 							break;
 							
 					case 3: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\GOGSHADOWARRIOR"; //GOG Complete x64
 							path2 = "PATH";
+							label = "[Complete GOG] ";
 							break;
 							
 					case 4: path1 = "HKLM\\SOFTWARE\\GOG.com\\GOGSHADOWARRIOR"; //GOG Complete
 							path2 = "PATH";
+							label = "[Complete GOG] ";
 							break;
 							
 					case 5: path1 = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 238070"; //Classic Steam
 							path2 = "InstallLocation";
+							label = "[Classic Steam] ";
 							break;
 							
 					case 6: path1 = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 358400"; //Anthology Steam
 							path2 = "InstallLocation";
+							label = "[3DRA Steam] ";
 							break;
 							
 					case 7: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
 							path2 = "";
+							label = "[Anthology] ";
 							break;
 							
 					case 8: path1 = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
 							path2 = "";
+							label = "[Anthology] ";
 							break;
 							
 					case 9: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Shadow Warrior"; // Anthology x64
 							path2 = "";
+							label = "[Anthology] ";
 							break;
 							
 					case 10: path1 = "HKLM\\SOFTWARE\\3DRealms\\Shadow Warrior"; // Anthology
 							path2 = "";
+							label = "[Anthology] ";
 							break;
 					}	
 					
@@ -128,8 +141,13 @@ public class SWPanel extends GamePanel {
 						}			
 						
 						path3file = new File(path3);
-											if ( Objects.equals(path3, cfg.path ) == false & path3file.exists() )
-												{ gameFoldersList.addItem(path3); } }
+						if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
+						{ if ( Objects.equals(path3, cfg.path )) {
+									gameFoldersList.insertItemAt(new ComboItem(path3, label + path3), 0);
+									gameFoldersList.removeItem(cfgPath);}
+						else { gameFoldersList.addItem(new ComboItem(path3, label + path3)); }
+						}
+	}
 					
 					count++;
 					
@@ -138,7 +156,7 @@ public class SWPanel extends GamePanel {
 				gameFoldersList.addActionListener (new ActionListener () {
 				    public void actionPerformed(ActionEvent e) {
 				    	
-				    	path = gameFoldersList.getSelectedItem().toString();
+				    	path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
 
 						boolean access = entry.checkResources(path, true);
 						entry.getConfig().path = path;
@@ -150,7 +168,7 @@ public class SWPanel extends GamePanel {
 				BoundsPopupMenuListener listener =
 					    new BoundsPopupMenuListener(true, false);
 				gameFoldersList.addPopupMenuListener( listener );
-				gameFoldersList.setPrototypeDisplayValue("");
+				gameFoldersList.setPrototypeDisplayValue(new ComboItem("",""));
 			
 			add(gameFoldersList, "cell 0 0,grow");
 			
@@ -172,7 +190,7 @@ public class SWPanel extends GamePanel {
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
 
-				if (Main.isWindows) { gameFoldersList.addItem(path);
+				if (Main.isWindows) { gameFoldersList.addItem(new ComboItem(path, path));
 									gameFoldersList.setSelectedItem(path);}
 				if (Main.isWindows == false) { pathB.setText(path); }
 				

@@ -33,6 +33,7 @@ import javax.swing.JTextField;
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
+import ru.m210projects.Launcher.desktop.ComboItem;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.RegistryWin;
@@ -46,7 +47,7 @@ public class BloodPanel extends GamePanel {
 	private JTextField pathB;
 	private JButton launchB;
 	private JLauncher main;
-	JComboBox<String> gameFoldersList;
+	JComboBox<ComboItem> gameFoldersList;  
 	
 	public BloodPanel(JLauncher main, BloodEntry entry) {
 		super(entry);
@@ -59,48 +60,60 @@ public class BloodPanel extends GamePanel {
 		
 		if (Main.isWindows) {
 		
-		gameFoldersList = new JComboBox<String>();
+		gameFoldersList = new JComboBox<ComboItem>();
 		
-			BuildConfig cfg = entry.getConfig();			
-			if (cfg.path != null ) { gameFoldersList.addItem(cfg.path); }
+			BuildConfig cfg = entry.getConfig();	
+			ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
+			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
 			
 			int count = 0;
 			while (count < 6) { 
 				
-				String path1 = null, path2 = null, path3 = null;
+				String path1 = null, path2 = null, path3 = null, label = null;
 				File path3file = null;
 				
 				switch (count) {
 				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030"; //OUWB Steam
 						path2 = "InstallLocation";
+						label = "[OUWB Steam] ";
 						break;
 						
 				case 1: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD"; //OUWB GOG x64
 						path2 = "PATH";
+						label = "[OUWB GOG] ";
 						break;
 						
 				case 2: path1 = "HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD"; //OUWB GOG x64
 						path2 = "PATH";
+						label = "[OUWB GOG] ";
 						break;
 						
 				case 3: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750"; //FS Steam
 						path2 = "InstallLocation";
+						label = "[FS Steam] ";
 						break;
 						
 				case 4: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660"; //FS GOG x64
 						path2 = "path";
+						label = "[FS GOG] ";
 						break;
 						
 				case 5: path1 = "HKLM\\Software\\GOG.com\\Games\\1374469660"; //FS GOG
 						path2 = "path";
+						label = "[FS GOG] ";
 						break;
 				}	
 				
-				path3 = (RegistryWin.readRegistry(path1, path2));
+				path3 = (String) (RegistryWin.readRegistry(path1, path2));
 				
 				if ( path3 != null ) { path3file = new File(path3);
-										if ( Objects.equals(path3, cfg.path ) == false & path3file.exists() )
-											{ gameFoldersList.addItem(path3); } }
+										if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
+											{ if ( Objects.equals(path3, cfg.path )) {
+														gameFoldersList.insertItemAt(new ComboItem(path3, label + path3), 0);
+														gameFoldersList.removeItem(cfgPath);}
+											else { gameFoldersList.addItem(new ComboItem(path3, label + path3)); }
+											}
+				}
 				
 				count++;
 				
@@ -109,7 +122,7 @@ public class BloodPanel extends GamePanel {
 			gameFoldersList.addActionListener (new ActionListener () {
 			    public void actionPerformed(ActionEvent e) {
 			    	
-			    	path = gameFoldersList.getSelectedItem().toString();
+			    	path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
 
 					boolean access = entry.checkResources(path, true);
 					entry.getConfig().path = path;
@@ -121,7 +134,7 @@ public class BloodPanel extends GamePanel {
 			BoundsPopupMenuListener listener =
 				    new BoundsPopupMenuListener(true, false);
 			gameFoldersList.addPopupMenuListener( listener );
-			gameFoldersList.setPrototypeDisplayValue("");
+			gameFoldersList.setPrototypeDisplayValue(new ComboItem("",""));
 		
 		add(gameFoldersList, "cell 0 0,grow");
 		
@@ -143,7 +156,7 @@ public class BloodPanel extends GamePanel {
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
 
-				if (Main.isWindows) { gameFoldersList.addItem(path);
+				if (Main.isWindows) { gameFoldersList.addItem(new ComboItem(path, path));
 									gameFoldersList.setSelectedItem(path);}
 				if (Main.isWindows == false) { pathB.setText(path); }
 				
@@ -202,7 +215,7 @@ public class BloodPanel extends GamePanel {
 			pathB.setText(path); }
 	}
 	
-	/*public void startButtonStatus(boolean access)
+	public void startButtonStatus(boolean access)
 	{
 		launchB.setEnabled(access);
 		if(access) {
@@ -210,15 +223,6 @@ public class BloodPanel extends GamePanel {
 				launchB.setText("Play " + entry.appname + " Demo");
 			else launchB.setText("Play " + entry.appname);
 			//launchB.requestFocus();
-		}
-		else launchB.setText(entry.getResourceName() + " resources not found!");
-	}*/
-
-public void startButtonStatus(boolean access)
-	{
-		launchB.setEnabled(access);
-		if(access) {
-			launchB.setText("Play " + entry.appname);
 		}
 		else launchB.setText(entry.getResourceName() + " resources not found!");
 	}
