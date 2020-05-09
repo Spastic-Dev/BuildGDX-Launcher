@@ -79,7 +79,7 @@ public class SWPanel extends GamePanel {
 							path2 = "PATH";
 							break;
 							
-					case 2: path1 = "HKLM\\SOFTWARE\\GOG.com\\Games\\1618073558"; //GOG Redux Steam
+					case 2: path1 = "HKLM\\SOFTWARE\\GOG.com\\Games\\1618073558"; //GOG Redux
 							path2 = "PATH";
 							break;
 							
