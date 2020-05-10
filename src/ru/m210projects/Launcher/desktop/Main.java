@@ -43,8 +43,10 @@ import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.LSPEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.NamEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
+import ru.m210projects.Launcher.desktop.GameEntries.RRRAEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
@@ -73,6 +75,12 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
+				/*new NamEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},*/
 				new SWEntry() {
 					@Override
 					public void startGame(String gamePath) {
@@ -80,6 +88,12 @@ public class Main {
 					}
 				},
 				new RREntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
+				new RRRAEntry() {
 					@Override
 					public void startGame(String gamePath) {
 						launchPort(args, gamePath, this);

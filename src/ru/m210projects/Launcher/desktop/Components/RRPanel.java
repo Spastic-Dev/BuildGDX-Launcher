@@ -70,7 +70,7 @@ public class RRPanel extends GamePanel {
 			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
 				
 				int count = 0;
-				while (count < 6) { 
+				while (count < 3) { 
 					
 					String path1 = null, path2 = null, path3 = null, label = null;
 					File path3file = null;
@@ -78,20 +78,20 @@ public class RRPanel extends GamePanel {
 					switch (count) {
 					case 0: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGREDNECKRAMPAGE"; //RR GOG x64
 							path2 = "path";
-							label = "[RR GOG] ";
+							label = "[GOG] ";
 							break;
 							
 					case 1: path1 = "HKLM\\Software\\GOG.com\\GOGREDNECKRAMPAGE"; //RR GOG
 							path2 = "path";
-							label = "[RR GOG] ";
+							label = "[GOG] ";
 							break;
 							
 					case 2: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 565550"; //RR Steam
 							path2 = "InstallLocation";
-							label = "[RR Steam] ";
+							label = "[Steam] ";
 							break;
 							
-					case 3: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGCREDNECKRIDESAGAIN"; //RRRA GOG x64
+					/*case 3: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGCREDNECKRIDESAGAIN"; //RRRA GOG x64
 							path2 = "path";
 							label = "[RRRA GOG] ";
 							break;
@@ -104,7 +104,7 @@ public class RRPanel extends GamePanel {
 					case 5: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 580940"; //RRRA Steam
 							path2 = "InstallLocation";
 							label = "[RRRA Steam] ";
-							break;
+							break;*/
 					}	
 					
 					path3 = (RegistryWin.readRegistry(path1, path2));
@@ -112,7 +112,7 @@ public class RRPanel extends GamePanel {
 					if ( path3 != null ) {
 						switch(count) {
 						case 2: path3 += "\\Redneck"; break;
-						case 5: path3 += "\\AGAIN"; break;
+						//case 5: path3 += "\\AGAIN"; break;
 						}			
 						
 						path3file = new File(path3);
