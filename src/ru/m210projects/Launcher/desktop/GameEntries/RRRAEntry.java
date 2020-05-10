@@ -29,7 +29,7 @@ public abstract class RRRAEntry extends GameEntry {
 
 	@Override
 	public URL getIcon16() {
-		return this.getClass().getResource("/" +iconPath + "/RR/rr16.png");
+		return this.getClass().getResource("/" +iconPath + "/RRRA/rr16.png");
 	}
 
 	@Override
@@ -48,9 +48,9 @@ public abstract class RRRAEntry extends GameEntry {
 	@Override
 	public String[] getIcons() {
 		String icons[] = {
-			iconPath + "/RR/rr16.png",
-			iconPath + "/RR/rr32.png",
-			iconPath + "/RR/rr128.png",
+			iconPath + "/RRRA/rr16.png",
+			iconPath + "/RRRA/rr32.png",
+			iconPath + "/RRRA/rr128.png",
 		};
 		
 		return icons;
@@ -84,7 +84,7 @@ public abstract class RRRAEntry extends GameEntry {
 			
 			else {
 				
-			if(resources[i].name.equals("redneck.grp") && filesMap.get(resources[i].name).length() != 191798609 ) {
+			if(resources[i].name.equals("redneck.grp") && filesMap.get(resources[i].name).length() == 141174222 ) {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is wrong!");
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is wrong<br>";				

@@ -84,7 +84,7 @@ public abstract class RREntry extends GameEntry {
 			
 			else {
 				
-			if(resources[i].name.equals("redneck.grp") && filesMap.get(resources[i].name).length() != 141174222 ) {
+			if(resources[i].name.equals("redneck.grp") && filesMap.get(resources[i].name).length() == 191798609 ) {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is wrong!");
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is wrong<br>";				
