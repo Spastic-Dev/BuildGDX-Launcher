@@ -44,10 +44,12 @@ public class WH2Panel extends GamePanel {
 	private JButton launchButton;
 	private JLauncher main;
 	JLabel messageField = new JLabel(); 
+	boolean isPortable;
 	
-	public WH2Panel(JLauncher main, WH2Entry entry) {
+	public WH2Panel(JLauncher main, WH2Entry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 
 	public void init()
@@ -77,7 +79,7 @@ public class WH2Panel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 1 0,grow");
+		if ( !isPortable ) add(browseTW, "cell 1 0,grow");
 
 		JButton openGF = new JButton();
 		openGF.setToolTipText("Open folder");

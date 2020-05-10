@@ -51,10 +51,12 @@ public class SWPanel extends GamePanel {
 	private JLauncher main;
 	JComboBox<ComboItem> gameFoldersList;
 	JLabel messageField = new JLabel(); 
+	boolean isPortable;
 	
-	public SWPanel(JLauncher main, SWEntry entry) {
+	public SWPanel(JLauncher main, SWEntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 	
 	public void init()
@@ -208,7 +210,7 @@ public class SWPanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 2 0,grow");
+		if ( !isPortable ) add(browseTW, "cell 2 0,grow");
 
 		JButton openGF = new JButton();
 		openGF.setToolTipText("Open folder");

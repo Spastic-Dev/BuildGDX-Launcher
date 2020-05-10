@@ -51,10 +51,12 @@ public class RRPanel extends GamePanel {
 	private JLauncher main;
 	JComboBox<ComboItem> gameFoldersList;
 	JLabel messageField = new JLabel(); 
+	boolean isPortable;
 	
-	public RRPanel(JLauncher main, RREntry entry) {
+	public RRPanel(JLauncher main, RREntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 	
 	public void init()
@@ -180,7 +182,7 @@ public class RRPanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 2 0,grow");
+		if ( !isPortable ) add(browseTW, "cell 2 0,grow");
 
 		JButton openGF = new JButton();
 		openGF.setToolTipText("Open folder");

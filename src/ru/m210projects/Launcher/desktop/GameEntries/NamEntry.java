@@ -56,13 +56,21 @@ public abstract class NamEntry extends GameEntry {
 		};
 		return resources;
 	}
+	
+	public ResFile[] getNapalmFiles() {
+		ResFile[] resources = { 	
+			new ResFile("napalm.grp"),
+			new ResFile("game.con")
+		};
+		return resources;
+	}
 
 	@Override
 	public String[] getIcons() {
 		String icons[] = {
-			iconPath + "/Duke3D/duke16.png",
-			iconPath + "/Duke3D/duke32.png",
-			iconPath + "/Duke3D/duke128.png",
+			iconPath + "/Nam/nam16.png",
+			iconPath + "/Nam/nam32.png",
+			iconPath + "/Nam/nam128.png",
 		};
 		
 		return icons;

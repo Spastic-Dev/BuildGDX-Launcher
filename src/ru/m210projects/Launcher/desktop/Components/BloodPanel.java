@@ -51,10 +51,12 @@ public class BloodPanel extends GamePanel {
 	private JLauncher main;
 	JComboBox<ComboItem> gameFoldersList;
 	JLabel messageField = new JLabel(); 
+	boolean isPortable;
 	
-	public BloodPanel(JLauncher main, BloodEntry entry) {
+	public BloodPanel(JLauncher main, BloodEntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 	
 	public void init()
@@ -175,7 +177,8 @@ public class BloodPanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 2 0,grow");
+		System.out.println(isPortable);
+		if ( !isPortable ) add(browseTW, "cell 2 0,grow");
 
 		JButton openGF = new JButton();
 		openGF.setToolTipText("Open folder");

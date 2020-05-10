@@ -43,11 +43,13 @@ public class LSPPanel extends GamePanel {
 	private JTextField pathField;
 	private JButton launchButton;
 	private JLauncher main;
-	JLabel messageField = new JLabel(); 
+	JLabel messageField = new JLabel();
+	boolean isPortable; 
 	
-	public LSPPanel(JLauncher main, LSPEntry entry) {
+	public LSPPanel(JLauncher main, LSPEntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 
 	public void init()
@@ -77,7 +79,7 @@ public class LSPPanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 1 0,grow");
+		if ( !isPortable ) add(browseTW, "cell 1 0,grow");
 
 		JButton openGF = new JButton();
 		openGF.setToolTipText("Open folder");

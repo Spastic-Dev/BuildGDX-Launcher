@@ -44,10 +44,12 @@ public class PSPanel extends GamePanel {
 	private JButton launchButton;
 	private JLauncher main;
 	JLabel messageField = new JLabel(); 
+	boolean isPortable;
 	
-	public PSPanel(JLauncher main, PSlaveEntry entry) {
+	public PSPanel(JLauncher main, PSlaveEntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 	
 	public void init()
@@ -78,7 +80,7 @@ public class PSPanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 1 0,grow");
+		if ( !isPortable ) add(browseTW, "cell 1 0,grow");
 
 		JButton openGF = new JButton();
 		openGF.setToolTipText("Open folder");

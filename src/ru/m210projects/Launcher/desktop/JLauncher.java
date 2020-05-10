@@ -76,6 +76,8 @@ public class JLauncher extends JFrame {
 	
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
+	
+	public boolean isPortable = false;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
@@ -119,6 +121,7 @@ public class JLauncher extends JFrame {
 			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			if(portableEntry == -1) {
 				buttons.add(b);
+				isPortable = false;
 				if(entry.length > 4 && i != entry.length - 1)
 					buttons.add(Box.createVerticalGlue());
 			}
@@ -136,27 +139,27 @@ public class JLauncher extends JFrame {
 	public FramePanel buildPanel(GameEntry entry)
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
-			return new TekwarPanel(this, (TekwarEntry) entry);
+			return new TekwarPanel(this, (TekwarEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(WHEntry.class))
-			return new WHPanel(this, (WHEntry) entry);
+			return new WHPanel(this, (WHEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(WH2Entry.class))
-			return new WH2Panel(this, (WH2Entry) entry);
+			return new WH2Panel(this, (WH2Entry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(BloodEntry.class))
-			return new BloodPanel(this, (BloodEntry) entry);
+			return new BloodPanel(this, (BloodEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(DukeEntry.class))
-			return new DukePanel(this, (DukeEntry) entry);
+			return new DukePanel(this, (DukeEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(RREntry.class))
-			return new RRPanel(this, (RREntry) entry);
+			return new RRPanel(this, (RREntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(RRRAEntry.class))
-			return new RRRAPanel(this, (RRRAEntry) entry);
+			return new RRRAPanel(this, (RRRAEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(PSlaveEntry.class))
-			return new PSPanel(this, (PSlaveEntry) entry);
+			return new PSPanel(this, (PSlaveEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(LSPEntry.class))
-			return new LSPPanel(this, (LSPEntry) entry);
+			return new LSPPanel(this, (LSPEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(SWEntry.class))
-			return new SWPanel(this, (SWEntry) entry);
+			return new SWPanel(this, (SWEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(NamEntry.class))
-			return new NamPanel(this, (NamEntry) entry);
+			return new NamPanel(this, (NamEntry) entry, isPortable);
 
 		if(entry.getClass().getSuperclass().equals(DisabledEntry.class)) {
 			GameButton button = buttonLinker.get(entry);
