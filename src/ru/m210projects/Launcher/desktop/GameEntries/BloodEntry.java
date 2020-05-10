@@ -103,7 +103,6 @@ public abstract class BloodEntry extends GameEntry {
 			filesMap.put(toLowerCase(file.getName()), file);
 		
 		String missingFiles = "<html>";
-		boolean filesFound = true;
 		
 		isDemo = false;
 		boolean found = true;
@@ -113,7 +112,7 @@ public abstract class BloodEntry extends GameEntry {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
-				filesFound = false;
+				found = false;
 			}
 		}
 		//if (filesFound == false) return new CheckFiles(false,missingFiles + "</html>");
@@ -129,10 +128,10 @@ public abstract class BloodEntry extends GameEntry {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
 				//missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
-				filesFound = false;
+				found = false;
 			}
 		}
-		if (filesFound == false) return new CheckFiles(false,missingFiles + "</html>");
+		if (found == false) return new CheckFiles(false,missingFiles + "</html>");
 		else return new CheckFiles(true, null);
 	}
 
