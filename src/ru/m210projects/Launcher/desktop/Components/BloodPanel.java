@@ -28,12 +28,14 @@ import java.util.Objects;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.ComboItem;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.RegistryWin;
@@ -47,7 +49,8 @@ public class BloodPanel extends GamePanel {
 	private JTextField pathB;
 	private JButton launchB;
 	private JLauncher main;
-	JComboBox<ComboItem> gameFoldersList;  
+	JComboBox<ComboItem> gameFoldersList;
+	JLabel l = new JLabel(); 
 	
 	public BloodPanel(JLauncher main, BloodEntry entry) {
 		super(entry);
@@ -123,8 +126,10 @@ public class BloodPanel extends GamePanel {
 			    public void actionPerformed(ActionEvent e) {
 			    	
 			    	path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
-
-					boolean access = entry.checkResources(path, true);
+			    	
+			    	CheckFiles result = entry.checkResources(path, true);
+					boolean access = result.getValue();
+					l.setText(result.getLabel());
 					entry.getConfig().path = path;
 					startButtonStatus(access);
 			    	
@@ -138,7 +143,7 @@ public class BloodPanel extends GamePanel {
 		
 		add(gameFoldersList, "cell 0 0,grow");
 		
-		}
+		}		
 		
 		else {
 			pathB = new JTextField();
@@ -158,9 +163,12 @@ public class BloodPanel extends GamePanel {
 
 				if (Main.isWindows) { gameFoldersList.addItem(new ComboItem(path, path));
 									gameFoldersList.setSelectedItem(path);}
-				if (Main.isWindows == false) { pathB.setText(path); }
+				if (Main.isWindows == false) { pathB.setText(path); }				
+
+		    	CheckFiles result = entry.checkResources(path, true);
+				boolean access = result.getValue();
+				l.setText(result.getLabel());
 				
-				boolean access = entry.checkResources(path, true);
 				if(access) entry.getConfig().path = path;
 				
 				startButtonStatus(access);
@@ -183,7 +191,10 @@ public class BloodPanel extends GamePanel {
 			}
 		});
 		add(openGF, "cell 3 0,grow");		
-
+		
+		add(l, "cell 0 1 4, grow");
+		l.setVerticalAlignment(JLabel.TOP);
+		
 		launchB = new JButton();
 		launchB.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
@@ -210,7 +221,7 @@ public class BloodPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		
-		startButtonStatus(entry.checkResources(path, false));
+		startButtonStatus(entry.checkResources(path, false).getValue());
 		if (Main.isWindows == false) {
 			pathB.setText(path); }
 	}
