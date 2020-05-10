@@ -184,15 +184,16 @@ public class DukePanel extends GamePanel {
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
 
-				if (Main.isWindows) { gameFoldersList.addItem(new ComboItem(path, path));
-									gameFoldersList.setSelectedItem(path);}
+				if (Main.isWindows) { ComboItem addedPath;
+									gameFoldersList.addItem( addedPath = new ComboItem(path, path));
+									gameFoldersList.setSelectedItem(addedPath);}
 				if (Main.isWindows == false) { pathField.setText(path); }
 				
 				CheckFiles result = entry.checkResources(path, true);
 				boolean access = result.getValue();
 				messageField.setText(result.getLabel());
 				
-				if(access) entry.getConfig().path = path;
+				entry.getConfig().path = path;
 				
 				startButtonStatus(access);
 			}

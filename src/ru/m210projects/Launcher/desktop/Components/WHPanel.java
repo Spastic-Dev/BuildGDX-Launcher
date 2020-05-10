@@ -73,7 +73,8 @@ public class WHPanel extends GamePanel {
 				boolean access = result.getValue();
 				messageField.setText(result.getLabel());
 				
-				if(access) entry.getConfig().path = path;
+				//if(access)
+				entry.getConfig().path = path;
 				startButtonStatus(access);
 			}
 		});

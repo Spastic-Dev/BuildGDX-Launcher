@@ -159,7 +159,7 @@ public class NamPanel extends GamePanel {
 				boolean access = result.getValue();
 				messageField.setText(result.getLabel());
 				
-				if(access) entry.getConfig().path = path;
+				entry.getConfig().path = path;
 				
 				startButtonStatus(access);
 			}
