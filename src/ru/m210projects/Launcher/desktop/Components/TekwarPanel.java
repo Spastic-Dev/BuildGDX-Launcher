@@ -123,7 +123,7 @@ public class TekwarPanel extends GamePanel {
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		CheckFiles result = entry.checkResources(path, true);
 		boolean access = result.getValue();
-		messageField.setText(result.getLabel());		
+		if (result.getLabel() != null) messageField.setText(result.getLabel());	
 		
 		pathField.setText(path);
 		startButtonStatus(access);

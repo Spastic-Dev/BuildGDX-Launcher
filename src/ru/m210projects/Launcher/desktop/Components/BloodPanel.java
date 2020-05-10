@@ -225,7 +225,7 @@ public class BloodPanel extends GamePanel {
 
     	CheckFiles result = entry.checkResources(path, true);
 		boolean access = result.getValue();
-		messageField.setText(result.getLabel());
+		if (result.getLabel() != null) messageField.setText(result.getLabel());
 		
 		startButtonStatus(access);
 		if (Main.isWindows == false) pathField.setText(path);
