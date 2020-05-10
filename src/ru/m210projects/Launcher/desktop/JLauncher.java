@@ -77,7 +77,7 @@ public class JLauncher extends JFrame {
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
 	
-	public boolean isPortable = false;
+	public boolean isPortable = true;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 

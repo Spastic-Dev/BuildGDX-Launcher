@@ -63,7 +63,7 @@ public class SWPanel extends GamePanel {
 	{
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
-		if (Main.isWindows) {
+		if (Main.isWindows & !isPortable ) {
 			
 			gameFoldersList = new JComboBox<ComboItem>();
 			
@@ -259,7 +259,7 @@ public class SWPanel extends GamePanel {
 		messageField.setText(result.getLabel());
 		
 		startButtonStatus(access);
-		if (Main.isWindows == false) pathField.setText(path);
+		if ( !Main.isWindows || isPortable ) pathField.setText(path);
 	}
 	
 	public void startButtonStatus(boolean access)

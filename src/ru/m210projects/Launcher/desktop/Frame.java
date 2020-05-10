@@ -24,7 +24,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class Frame {
 	
-	protected String portableEmulatorPath = null;
+	protected String portableEmulatorPath = null;//"D:\\Games\\[Steam]\\steamapps\\common\\Duke Nukem 3D Twentieth Anniversary World Tour"; //"D:\\Games\\[Steam]\\steamapps\\common\\One Unit Whole Blood";
 	public boolean forcePortable = false;
 	
 	private int currentEntry;
