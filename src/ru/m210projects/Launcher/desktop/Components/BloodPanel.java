@@ -46,11 +46,11 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 public class BloodPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField pathB;
-	private JButton launchB;
+	private JTextField pathField;
+	private JButton launchButton;
 	private JLauncher main;
 	JComboBox<ComboItem> gameFoldersList;
-	JLabel l = new JLabel(); 
+	JLabel messageField = new JLabel(); 
 	
 	public BloodPanel(JLauncher main, BloodEntry entry) {
 		super(entry);
@@ -129,7 +129,7 @@ public class BloodPanel extends GamePanel {
 			    	
 			    	CheckFiles result = entry.checkResources(path, true);
 					boolean access = result.getValue();
-					l.setText(result.getLabel());
+					messageField.setText(result.getLabel());
 					entry.getConfig().path = path;
 					startButtonStatus(access);
 			    	
@@ -146,11 +146,11 @@ public class BloodPanel extends GamePanel {
 		}		
 		
 		else {
-			pathB = new JTextField();
-			pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
-			pathB.setEditable(false);
-			add(pathB, "cell 0 0,grow");
-			pathB.setColumns(10);
+			pathField = new JTextField();
+			pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
+			pathField.setEditable(false);
+			add(pathField, "cell 0 0,grow");
+			pathField.setColumns(10);
 		}
 		
 		JButton browseTW = new JButton("...");
@@ -163,11 +163,11 @@ public class BloodPanel extends GamePanel {
 
 				if (Main.isWindows) { gameFoldersList.addItem(new ComboItem(path, path));
 									gameFoldersList.setSelectedItem(path);}
-				if (Main.isWindows == false) { pathB.setText(path); }				
+				if (Main.isWindows == false) { pathField.setText(path); }				
 
 		    	CheckFiles result = entry.checkResources(path, true);
 				boolean access = result.getValue();
-				l.setText(result.getLabel());
+				messageField.setText(result.getLabel());
 				
 				if(access) entry.getConfig().path = path;
 				
@@ -192,14 +192,14 @@ public class BloodPanel extends GamePanel {
 		});
 		add(openGF, "cell 3 0,grow");		
 		
-		add(l, "cell 0 1 4, grow");
-		l.setVerticalAlignment(JLabel.TOP);
+		add(messageField, "cell 0 1 4, grow");
+		messageField.setVerticalAlignment(JLabel.TOP);
 		
-		launchB = new JButton();
-		launchB.addActionListener(new ActionListener() {
+		launchButton = new JButton();
+		launchButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				launchB.setText("Loading...");
-				launchB.setEnabled(false);
+				launchButton.setText("Loading...");
+				launchButton.setEnabled(false);
 				
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
@@ -208,7 +208,7 @@ public class BloodPanel extends GamePanel {
 				});
 			}
 		});
-		add(launchB, "cell 0 3 3 1,grow");
+		add(launchButton, "cell 0 3 3 1,grow");
 		
 //		JButton launchBloodCP = new JButton("Launch Cryptic Passage standalone");
 //		this.add(launchBloodCP, "cell 0 3 2 1,grow");
@@ -217,24 +217,28 @@ public class BloodPanel extends GamePanel {
 	}
 	
 	@Override
-	public void update() {
-		BuildConfig cfg = entry.getConfig();
-		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+	public void update() {	
 		
-		startButtonStatus(entry.checkResources(path, false).getValue());
-		if (Main.isWindows == false) {
-			pathB.setText(path); }
+		BuildConfig cfg = entry.getConfig();
+		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();		
+
+    	CheckFiles result = entry.checkResources(path, true);
+		boolean access = result.getValue();
+		messageField.setText(result.getLabel());
+		
+		startButtonStatus(access);
+		if (Main.isWindows == false) pathField.setText(path);
 	}
 	
 	public void startButtonStatus(boolean access)
 	{
-		launchB.setEnabled(access);
+		launchButton.setEnabled(access);
 		if(access) {
 			if(((BloodEntry)entry).isDemo)
-				launchB.setText("Play " + entry.appname + " Demo");
-			else launchB.setText("Play " + entry.appname);
+				launchButton.setText("Play " + entry.appname + " Demo");
+			else launchButton.setText("Play " + entry.appname);
 			//launchB.requestFocus();
 		}
-		else launchB.setText(entry.getResourceName() + " resources not found!");
+		else launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
 }

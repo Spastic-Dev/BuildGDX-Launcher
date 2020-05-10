@@ -25,10 +25,12 @@ import java.io.IOException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
@@ -41,6 +43,7 @@ public class LSPPanel extends GamePanel {
 	private JTextField pathField;
 	private JButton launchButton;
 	private JLauncher main;
+	JLabel messageField = new JLabel(); 
 	
 	public LSPPanel(JLauncher main, LSPEntry entry) {
 		super(entry);
@@ -64,10 +67,13 @@ public class LSPPanel extends GamePanel {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
-				pathField.setText(path);  
+				pathField.setText(path);   
 				
-				boolean access = entry.checkResources(path, true);
-				if(access) entry.getConfig().path = path;	
+				CheckFiles result = entry.checkResources(path, true);
+				boolean access = result.getValue();
+				messageField.setText(result.getLabel());
+				
+				if(access) entry.getConfig().path = path;
 				startButtonStatus(access);
 			}
 		});
@@ -88,6 +94,9 @@ public class LSPPanel extends GamePanel {
 			}
 		});
 		add(openGF, "cell 2 0,grow");
+		
+		add(messageField, "cell 0 1 4, grow");
+		messageField.setVerticalAlignment(JLabel.TOP);
 
 		launchButton = new JButton();
 		launchButton.addActionListener(new ActionListener() {
@@ -111,8 +120,12 @@ public class LSPPanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		CheckFiles result = entry.checkResources(path, true);
+		boolean access = result.getValue();
+		messageField.setText(result.getLabel());		
+		
 		pathField.setText(path);
-		startButtonStatus(entry.checkResources(path, false));
+		startButtonStatus(access);
 	}
 	
 	public void startButtonStatus(boolean access)

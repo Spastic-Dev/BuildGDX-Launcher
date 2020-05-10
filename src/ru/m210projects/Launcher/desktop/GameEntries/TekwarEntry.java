@@ -27,6 +27,7 @@ import static ru.m210projects.Build.Strhandler.toLowerCase;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Tekwar.Config;
 import ru.m210projects.Tekwar.Main;
 
@@ -90,12 +91,12 @@ public abstract class TekwarEntry extends GameEntry {
 	}
 
 	@Override
-	public boolean checkResources(String path, boolean errorMessage) {
+	public CheckFiles checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
 		File[] fList = directory.listFiles();
 		if(fList == null)
-			return false;
+			return new CheckFiles(false, null);
 		
 		HashMap<String, File> filesMap = new HashMap<String, File>();
 		for (File file : fList) 
@@ -103,40 +104,38 @@ public abstract class TekwarEntry extends GameEntry {
 		
 		ResFile[] resources = getResourceFiles();
 		
+		String missingFiles = "<html>";
+		
 		isDemo = false;
 		boolean found = true;
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) 
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
-				break;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
-		}
-		
-		if(found) return true;
+		}		
+		if(found) return new CheckFiles(true, null);
 
-		if(errorMessage) 
-			Console.Println(appname + ": trying to find demo version");
+		if(errorMessage) Console.Println(appname + ": trying to find demo version");
 		isDemo = found = true;
 		resources = getDemoResource();
 		for (int i = 0; i < resources.length; i++) {
 			if(resources[i].name.equals("SOUNDS") && filesMap.get(resources[i].name).length() != 2138112) {
 				found = false;
-				if(errorMessage) 
-					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
+				if(errorMessage) Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
 				break;
 			}
 			
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) 
-					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
+				if(errorMessage) Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
 				break;
 			}
+			
 		}
-
-		return found;
+		if(found) return new CheckFiles(true, null);
+		else return new CheckFiles(false, missingFiles + "</html>");
 	}
 
 	@Override

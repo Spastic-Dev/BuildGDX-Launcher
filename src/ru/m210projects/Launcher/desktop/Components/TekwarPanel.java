@@ -25,10 +25,12 @@ import java.io.IOException;
 
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
@@ -38,9 +40,10 @@ import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 public class TekwarPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField pathTW;
-	private JButton launchTW;
+	private JTextField pathField;
+	private JButton launchButton;
 	private JLauncher main;
+	JLabel messageField = new JLabel(); 
 	
 	public TekwarPanel(JLauncher main, TekwarEntry entry) {
 		super(entry);
@@ -51,11 +54,11 @@ public class TekwarPanel extends GamePanel {
 	{
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
-		pathTW = new JTextField();
-		pathTW.setToolTipText("Path to " + entry.getResourceName() + " files");
-		pathTW.setEditable(false);
-		add(pathTW, "cell 0 0,grow");
-		pathTW.setColumns(10);
+		pathField = new JTextField();
+		pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
+		pathField.setEditable(false);
+		add(pathField, "cell 0 0,grow");
+		pathField.setColumns(10);
 
 		JButton browseTW = new JButton("...");
 		browseTW.setToolTipText("Choose folder");
@@ -64,9 +67,12 @@ public class TekwarPanel extends GamePanel {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
-				pathTW.setText(path);  
+				pathField.setText(path);  
 				
-				boolean access = entry.checkResources(path, true);
+				CheckFiles result = entry.checkResources(path, true);
+				boolean access = result.getValue();
+				messageField.setText(result.getLabel());
+				
 				if(access) entry.getConfig().path = path;
 				
 				startButtonStatus(access);
@@ -89,12 +95,15 @@ public class TekwarPanel extends GamePanel {
 			}
 		});
 		add(openGF, "cell 2 0,grow");
+		
+		add(messageField, "cell 0 1 4, grow");
+		messageField.setVerticalAlignment(JLabel.TOP);
 
-		launchTW = new JButton();
-		launchTW.addActionListener(new ActionListener() {
+		launchButton = new JButton();
+		launchButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				launchTW.setText("Loading...");
-				launchTW.setEnabled(false);
+				launchButton.setText("Loading...");
+				launchButton.setEnabled(false);
 				
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
@@ -103,7 +112,7 @@ public class TekwarPanel extends GamePanel {
 				});
 			}
 		});
-		add(launchTW, "cell 0 3 2 1,grow");
+		add(launchButton, "cell 0 3 2 1,grow");
 		
 		add(new SettingsButton(main, entry, null, "Settings"), "cell 2 3,alignx right,growy");
 	}
@@ -112,19 +121,23 @@ public class TekwarPanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
-		pathTW.setText(path);
-		startButtonStatus(entry.checkResources(path, false));
+		CheckFiles result = entry.checkResources(path, true);
+		boolean access = result.getValue();
+		messageField.setText(result.getLabel());		
+		
+		pathField.setText(path);
+		startButtonStatus(access);
 	}
 	
 	public void startButtonStatus(boolean access)
 	{
-		launchTW.setEnabled(access);
+		launchButton.setEnabled(access);
 		if(access) {
 			if(((TekwarEntry)entry).isDemo)
-				launchTW.setText("Play " + entry.appname + " Demo");
-			else launchTW.setText("Play " + entry.appname);
-			launchTW.requestFocus();
+				launchButton.setText("Play " + entry.appname + " Demo");
+			else launchButton.setText("Play " + entry.appname);
+			launchButton.requestFocus();
 		}
-		else launchTW.setText(entry.getResourceName() + " resources not found!");
+		else launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
 }

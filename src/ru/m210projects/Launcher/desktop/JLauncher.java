@@ -42,6 +42,7 @@ import ru.m210projects.Launcher.desktop.Components.RRPanel;
 import ru.m210projects.Launcher.desktop.Components.SWPanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
 import ru.m210projects.Launcher.desktop.Components.TekwarPanel;
+import ru.m210projects.Launcher.desktop.Components.WH2Panel;
 import ru.m210projects.Launcher.desktop.Components.WHPanel;
 import ru.m210projects.Launcher.desktop.Components.Buttons.AboutButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
@@ -56,6 +57,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
 import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class JLauncher extends JFrame {
@@ -133,6 +135,8 @@ public class JLauncher extends JFrame {
 			return new TekwarPanel(this, (TekwarEntry) entry);
 		if(entry.getClass().getSuperclass().equals(WHEntry.class))
 			return new WHPanel(this, (WHEntry) entry);
+		if(entry.getClass().getSuperclass().equals(WH2Entry.class))
+			return new WH2Panel(this, (WH2Entry) entry);
 		if(entry.getClass().getSuperclass().equals(BloodEntry.class))
 			return new BloodPanel(this, (BloodEntry) entry);
 		if(entry.getClass().getSuperclass().equals(DukeEntry.class))

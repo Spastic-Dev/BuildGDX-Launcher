@@ -54,7 +54,7 @@ public abstract class WHEntry extends GameEntry {
 		return "Witchaven";
 	}
 	
-	public ResFile[] getWH2ResourceFiles() {
+	/*public ResFile[] getWH2ResourceFiles() {
 		ResFile[] resources = { 
 			new ResFile("f_songs"), 
 			new ResFile("w_songs"), 
@@ -65,7 +65,7 @@ public abstract class WHEntry extends GameEntry {
 			new ResFile("level1.map"),
 		};
 		return resources;
-	}
+	}*/
 
 	@Override
 	public ResFile[] getResourceFiles() {
@@ -81,7 +81,7 @@ public abstract class WHEntry extends GameEntry {
 		return resources;
 	}
 	
-	@Override
+	/*@Override
 	public boolean checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
@@ -122,7 +122,7 @@ public abstract class WHEntry extends GameEntry {
 		}
 
 		return found;
-	}
+	}*/
 
 	@Override
 	public BuildConfig buildConfig(String path) {

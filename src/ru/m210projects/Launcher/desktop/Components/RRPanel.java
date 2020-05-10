@@ -28,11 +28,13 @@ import java.util.Objects;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
@@ -44,10 +46,11 @@ import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
 public class RRPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField pathB;
-	private JButton launchB;
+	private JTextField pathField;
+	private JButton launchButton;
 	private JLauncher main;
 	JComboBox<ComboItem> gameFoldersList;
+	JLabel messageField = new JLabel(); 
 	
 	public RRPanel(JLauncher main, RREntry entry) {
 		super(entry);
@@ -129,8 +132,10 @@ public class RRPanel extends GamePanel {
 				    public void actionPerformed(ActionEvent e) {
 				    	
 				    	path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
-
-						boolean access = entry.checkResources(path, true);
+				    	
+				    	CheckFiles result = entry.checkResources(path, true);
+						boolean access = result.getValue();
+						messageField.setText(result.getLabel());
 						entry.getConfig().path = path;
 						startButtonStatus(access);
 				    	
@@ -147,11 +152,11 @@ public class RRPanel extends GamePanel {
 			}
 			
 			else {
-				pathB = new JTextField();
-				pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
-				pathB.setEditable(false);
-				add(pathB, "cell 0 0,grow");
-				pathB.setColumns(10);
+				pathField = new JTextField();
+				pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
+				pathField.setEditable(false);
+				add(pathField, "cell 0 0,grow");
+				pathField.setColumns(10);
 			}
 
 		JButton browseTW = new JButton("...");
@@ -164,9 +169,11 @@ public class RRPanel extends GamePanel {
 
 				if (Main.isWindows) { gameFoldersList.addItem(new ComboItem(path, path));
 									gameFoldersList.setSelectedItem(path);}
-				if (Main.isWindows == false) { pathB.setText(path); }
+				if (Main.isWindows == false) { pathField.setText(path); }
 				
-				boolean access = entry.checkResources(path, true);
+				CheckFiles result = entry.checkResources(path, true);
+				boolean access = result.getValue();
+				messageField.setText(result.getLabel());
 				if(access) entry.getConfig().path = path;
 				
 				startButtonStatus(access);
@@ -189,12 +196,15 @@ public class RRPanel extends GamePanel {
 			}
 		});
 		add(openGF, "cell 3 0,grow");
+		
+		add(messageField, "cell 0 1 4, grow");
+		messageField.setVerticalAlignment(JLabel.TOP);
 
-		launchB = new JButton();
-		launchB.addActionListener(new ActionListener() {
+		launchButton = new JButton();
+		launchButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				launchB.setText("Loading...");
-				launchB.setEnabled(false);
+				launchButton.setText("Loading...");
+				launchButton.setEnabled(false);
 				
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
@@ -203,7 +213,7 @@ public class RRPanel extends GamePanel {
 				});
 			}
 		});
-		add(launchB, "cell 0 3 3 1,grow");
+		add(launchButton, "cell 0 3 3 1,grow");
 
 		add(new SettingsButton(main, entry, null, "Settings"), "cell 3 3,alignx right,growy");
 	}
@@ -213,17 +223,20 @@ public class RRPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		
-		startButtonStatus(entry.checkResources(path, false));
-		if (Main.isWindows == false) {
-			pathB.setText(path); }
+		CheckFiles result = entry.checkResources(path, true);
+		boolean access = result.getValue();
+		messageField.setText(result.getLabel());
+		
+		startButtonStatus(access);
+		if (Main.isWindows == false) pathField.setText(path);
 	}
 	
 	public void startButtonStatus(boolean access)
 	{
-		launchB.setEnabled(access);
+		launchButton.setEnabled(access);
 		if(access) {
-			launchB.setText("Play " + entry.appname);
+			launchButton.setText("Play " + entry.appname);
 		}
-		else launchB.setText(entry.getResourceName() + " resources not found!");
+		else launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
 }

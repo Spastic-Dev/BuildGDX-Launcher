@@ -112,27 +112,22 @@ public abstract class BloodEntry extends GameEntry {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
-				found = false;
 			}
 		}
-		//if (filesFound == false) return new CheckFiles(false,missingFiles + "</html>");
 		if(found) return new CheckFiles(true, null);
-		//if(found) return true;
 		
-		if(errorMessage) 
-			Console.Println(appname + ": trying to find demo version");
+		if(errorMessage) Console.Println(appname + ": trying to find demo version");
 		isDemo = found = true;
 		resources = getDemoResource();
-		for (int i = 0; i < resources.length; i++) {
+		for (int i = 0; i < resources.length; i++ ) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
-				//missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
-				found = false;
 			}
+			
 		}
-		if (found == false) return new CheckFiles(false,missingFiles + "</html>");
-		else return new CheckFiles(true, null);
+		if(found) return new CheckFiles(true, null);
+		else return new CheckFiles(false, missingFiles + "</html>");
 	}
 
 	@Override

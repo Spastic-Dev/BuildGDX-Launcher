@@ -47,6 +47,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
 import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
@@ -102,12 +103,30 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
+				new WH2Entry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
 				new LSPEntry() {
 					@Override
 					public void startGame(String gamePath) {
 						launchPort(args, gamePath, this);
 					}
-				}
+				}/*,
+				new LSPEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
+				new LSPEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				}*/
 				
 //				new WH2Entry() {
 //					@Override
