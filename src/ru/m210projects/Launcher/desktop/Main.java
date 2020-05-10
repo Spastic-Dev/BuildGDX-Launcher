@@ -63,7 +63,6 @@ public class Main {
 	public static void main(final String[] args) {
 		DesktopFactory.InitSoundDrivers();
 		fr = new Frame(
-				//test
 				new BloodEntry() {
 					@Override
 					public void startGame(String gamePath) {

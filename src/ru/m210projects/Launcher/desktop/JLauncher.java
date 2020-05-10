@@ -120,7 +120,7 @@ public class JLauncher extends JFrame {
 			buttonLinker.put(entries[i], b);
 			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			if(portableEntry == -1) {
-				buttons.add(b);
+				if (i != 0) { buttons.add(b); }
 				isPortable = false;
 				if(entry.length > 4 && i != entry.length - 1)
 					buttons.add(Box.createVerticalGlue());
