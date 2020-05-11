@@ -19,8 +19,6 @@ package ru.m210projects.Launcher.desktop;
 import java.io.File;
 import javax.swing.UIManager;
 
-import com.formdev.flatlaf.*;
-
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
@@ -37,8 +35,8 @@ public class Frame {
 			return;
 
 		try {
-			//UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-			UIManager.setLookAndFeel( new FlatDarkLaf() );
+			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+			//UIManager.setLookAndFeel( new FlatDarkLaf() );
 		} catch (Exception e) {}
 		
 		frame = new JLauncher("BuildGDX " + Main.appversion, currentEntry, entry);
