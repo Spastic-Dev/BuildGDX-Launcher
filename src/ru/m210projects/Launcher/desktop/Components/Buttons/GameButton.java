@@ -37,6 +37,19 @@ public class GameButton extends JButton {
 		this.logoName = "logo " + num; 
 		this.panelName = "panel " + num;
 		
+		switch (num) {
+			case 1: setText("Blood"); break;
+			case 2: setText("Duke Nukem 3D"); break;
+			case 3: setText("Shadow Warrior"); break;
+			case 4: setText("Redneck Rampage"); break;
+			case 5: setText("RR Rides Again"); break;
+			case 6: setText("Powerslave"); break;
+			case 7: setText("TekWar"); break;
+			case 8: setText("Witchaven"); break;
+			case 9: setText("Witchaven II"); break;
+			case 10: setText("7 Paladins"); break;
+		}
+		
 		URL icon = main.entries[num].getIcon16();
 		if(icon != null)
 			setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(icon)));

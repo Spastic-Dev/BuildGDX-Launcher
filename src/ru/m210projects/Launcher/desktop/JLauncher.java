@@ -16,17 +16,17 @@
 
 package ru.m210projects.Launcher.desktop;
 
-import static ru.m210projects.Launcher.desktop.Main.*;
+import static ru.m210projects.Launcher.desktop.Main.headerPath;
+import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.HashMap;
 
-import javax.swing.Box;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
+import javax.swing.SwingConstants;
 import javax.swing.border.EtchedBorder;
 
 import net.miginfocom.swing.MigLayout;
@@ -96,7 +96,7 @@ public class JLauncher extends JFrame {
 
 		HeaderLogo = new JPanel();
 		HeaderLogo.setBorder(null);
-		add(HeaderLogo, "cell 0 0 2 1,grow");
+		add(HeaderLogo, "cell 1 0 2 1,grow");
 		HeaderLogo.setLayout(cl_HeaderLogo);
 		
 		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/" + headerPath + "/headerbuild.png")), "logoBuild");
@@ -111,8 +111,9 @@ public class JLauncher extends JFrame {
 		RightPanel.setBorder(new EtchedBorder(EtchedBorder.LOWERED, null, null));
 		RightPanel.setLayout(cl_RightPanel);
 		
-		Box buttons = Box.createVerticalBox();
-		buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
+		JPanel buttons = new JPanel();
+		//buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
+		buttons.setLayout(new MigLayout("", "[fill]", ""));
 		
 		for(int i = 0; i < entry.length; i++) {
 			GameButton b = new GameButton(this, i);
@@ -120,10 +121,11 @@ public class JLauncher extends JFrame {
 			buttonLinker.put(entries[i], b);
 			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			if(portableEntry == -1) {
-				if (i != 0) { buttons.add(b); }
+				if (i != 0) { buttons.add(b, "cell 0 " + (i-1) );
+							b.setHorizontalAlignment(SwingConstants.LEFT);}
 				isPortable = false;
-				if(entry.length > 4 && i != entry.length - 1)
-					buttons.add(Box.createVerticalGlue());
+				/*if(entry.length > 4 && i != entry.length - 1)
+					buttons.add(Box.createVerticalGlue());*/
 			}
 		}
 
@@ -133,7 +135,7 @@ public class JLauncher extends JFrame {
 		
 		add(RightPanel, "cell 1 1,grow");
 
-		add(buttons, "cell 0 1,grow");
+		add(buttons, "cell 0 0,grow");
 	}
 	
 	public FramePanel buildPanel(GameEntry entry)
