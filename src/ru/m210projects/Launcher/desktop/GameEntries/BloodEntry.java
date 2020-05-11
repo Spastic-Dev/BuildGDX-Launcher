@@ -41,7 +41,7 @@ public abstract class BloodEntry extends GameEntry {
 
 	@Override
 	public URL getLogo() {
-		return this.getClass().getResource("/" +headerPath + "/headerblooddark.png");
+		return this.getClass().getResource("/" +headerPath + "/headerblood.png");
 	}
 	
 	@Override

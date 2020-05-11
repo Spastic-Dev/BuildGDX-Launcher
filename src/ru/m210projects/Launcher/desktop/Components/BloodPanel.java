@@ -109,7 +109,9 @@ public class BloodPanel extends GamePanel {
 						break;
 				}	
 				
-				path3 = (String) (RegistryWin.readRegistry(path1, path2));
+				path3 = (RegistryWin.readRegistry(path1, path2));
+				
+				if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";
 				
 				if ( path3 != null ) { path3file = new File(path3);
 										if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )

@@ -113,9 +113,11 @@ public class RRPanel extends GamePanel {
 					
 					if ( path3 != null ) {
 						switch(count) {
-						case 2: path3 += "\\Redneck"; break;
+						case 2: path3 += "\\Redneck\\"; break;
 						//case 5: path3 += "\\AGAIN"; break;
-						}			
+						}		
+						
+						if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";	
 						
 						path3file = new File(path3);
 						if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )

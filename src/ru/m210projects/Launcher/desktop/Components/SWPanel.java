@@ -138,12 +138,14 @@ public class SWPanel extends GamePanel {
 					
 					if ( path3 != null ) {
 						switch(count) {
-						case 0: path3 += "\\gameroot"; break;
-						case 5: path3 += "\\gameroot"; break;
-						case 6: path3 += "\\Shadow Warrior"; break;	
-						case 7: path3 += "\\Shadow Warrior"; break;	
-						case 8: path3 += "\\Shadow Warrior"; break;		
-						}			
+						case 0: path3 += "\\gameroot\\"; break;
+						case 5: path3 += "\\gameroot\\"; break;
+						case 6: path3 += "\\Shadow Warrior\\"; break;	
+						case 7: path3 += "\\Shadow Warrior\\"; break;	
+						case 8: path3 += "\\Shadow Warrior\\"; break;		
+						}	
+						
+						if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";
 						
 						path3file = new File(path3);
 						if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )

@@ -128,11 +128,13 @@ public class DukePanel extends GamePanel {
 				
 				if ( path3 != null ) {
 					switch(count) {
-					case 1: path3 += "\\gameroot"; break;
-					case 2: path3 += "\\Duke Nukem 3D"; break;
-					case 5: path3 += "\\Duke Nukem 3D"; break;
-					case 6: path3 += "\\Duke Nukem 3D"; break;		
-					}			
+					case 1: path3 += "\\gameroot\\"; break;
+					case 2: path3 += "\\Duke Nukem 3D\\"; break;
+					case 5: path3 += "\\Duke Nukem 3D\\"; break;
+					case 6: path3 += "\\Duke Nukem 3D\\"; break;		
+					}		
+					
+					if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";
 					
 					path3file = new File(path3);
 					if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
