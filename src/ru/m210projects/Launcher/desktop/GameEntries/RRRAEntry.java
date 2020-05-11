@@ -24,7 +24,7 @@ public abstract class RRRAEntry extends GameEntry {
 
 	@Override
 	public URL getLogo() {
-		return this.getClass().getResource("/" +headerPath + "/headerrr.png");
+		return this.getClass().getResource("/" +headerPath + "/headerra.png");
 	}
 
 	@Override
