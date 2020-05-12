@@ -47,7 +47,7 @@ public class GameButton extends JButton {
 			case 7: setText("TekWar"); break;
 			case 8: setText("Witchaven"); break;
 			case 9: setText("Witchaven II"); break;
-			case 10: setText("7 Paladins"); break;
+			case 10: setText("Seven Paladins"); break;
 		}
 		
 		URL icon = main.entries[num].getIcon16();

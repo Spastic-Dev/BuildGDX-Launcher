@@ -1,5 +1,7 @@
 package ru.m210projects.Launcher.desktop;
 
+
+
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.StringWriter;
@@ -21,8 +23,8 @@ public class RegistryWin {
 			
 			Process process = null;
 			
-			if ( key == "" )  { process = Runtime.getRuntime().exec("reg query " + '"' + location + "\" /ve"); }
-			else { process = Runtime.getRuntime().exec("reg query " + '"' + location + "\" /v " + key); }
+			if ( key == "" )  { process = Runtime.getRuntime().exec("reg query " + "\"" + location + "\" /ve"); }
+			else { process = Runtime.getRuntime().exec("reg query " + "\"" + location + "\" /v " + key); }
 
 			InputStream is = process.getInputStream();
 			StringBuilder sw = new StringBuilder();
