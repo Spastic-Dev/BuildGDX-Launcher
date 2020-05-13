@@ -159,7 +159,7 @@ public class DukePanel extends GamePanel {
 					messageField.setText(result.getLabel());
 					entry.getConfig().path = path;
 					startButtonStatus(access);
-			    	
+					
 			    }
 			});
 			

@@ -38,7 +38,7 @@ import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
-import ru.m210projects.Launcher.desktop.RegistryWin;
+import ru.m210projects.Launcher.desktop.WinReg;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
@@ -134,7 +134,7 @@ public class SWPanel extends GamePanel {
 							break;
 					}	
 					
-					path3 = (RegistryWin.readRegistry(path1, path2));
+					path3 = (WinReg.getRegKey(path1,path2));	
 					
 					if ( path3 != null ) {
 						switch(count) {

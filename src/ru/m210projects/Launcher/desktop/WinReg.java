@@ -10,7 +10,9 @@ public class WinReg {
 
   public static String getRegKey(String path, String key) {
     try {
-      Process process = Runtime.getRuntime().exec(REGQUERY_UTIL + "\"" + path + "\" /v " + "\"" + key + "\"" );
+    	Process process;
+    	if ( key == "" ) process = Runtime.getRuntime().exec(REGQUERY_UTIL + "\"" + path + "\" /ve" );
+    	else process = Runtime.getRuntime().exec(REGQUERY_UTIL + "\"" + path + "\" /v " + "\"" + key + "\"" );
       StreamReader reader = new StreamReader(process.getInputStream());
 
       reader.start();

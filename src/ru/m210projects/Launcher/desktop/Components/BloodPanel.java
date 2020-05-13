@@ -39,6 +39,7 @@ import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.RegistryWin;
+import ru.m210projects.Launcher.desktop.WinReg;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -109,7 +110,7 @@ public class BloodPanel extends GamePanel {
 						break;
 				}	
 				
-				path3 = (RegistryWin.readRegistry(path1, path2));
+				path3 = (WinReg.getRegKey(path1,path2));	
 				
 				if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";
 				
