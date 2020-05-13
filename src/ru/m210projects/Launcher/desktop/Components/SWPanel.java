@@ -74,91 +74,85 @@ public class SWPanel extends GamePanel {
 				int count = 0;
 				while (count < 11) { 
 					
-					String path1 = null, path2 = null, path3 = null, label = null;
-					File path3file = null;
+					String regPath = null, regKey = null, pathToGame = null, label = null;
 					
 					switch (count) {
-					case 0: path1 = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225160"; //Redux Steam
-							path2 = "InstallLocation";
+					case 0: regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225160"; //Redux Steam
+							regKey = "InstallLocation";
 							label = "[Redux Steam] ";
 							break;
 							
-					case 1: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\Games\\1618073558"; //GOG Redux x64
-							path2 = "PATH";
+					case 1: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\Games\\1618073558"; //GOG Redux x64
+							regKey = "PATH";
 							label = "[Redux GOG] ";
 							break;
 							
-					case 2: path1 = "HKLM\\SOFTWARE\\GOG.com\\Games\\1618073558"; //GOG Redux
-							path2 = "PATH";
+					case 2: regPath = "HKLM\\SOFTWARE\\GOG.com\\Games\\1618073558"; //GOG Redux
+							regKey = "PATH";
 							label = "[Redux GOG] ";
 							break;
 							
-					case 3: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\GOGSHADOWARRIOR"; //GOG Complete x64
-							path2 = "PATH";
+					case 3: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\GOGSHADOWARRIOR"; //GOG Complete x64
+							regKey = "PATH";
 							label = "[Complete GOG] ";
 							break;
 							
-					case 4: path1 = "HKLM\\SOFTWARE\\GOG.com\\GOGSHADOWARRIOR"; //GOG Complete
-							path2 = "PATH";
+					case 4: regPath = "HKLM\\SOFTWARE\\GOG.com\\GOGSHADOWARRIOR"; //GOG Complete
+							regKey = "PATH";
 							label = "[Complete GOG] ";
 							break;
 							
-					case 5: path1 = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 238070"; //Classic Steam
-							path2 = "InstallLocation";
+					case 5: regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 238070"; //Classic Steam
+							regKey = "InstallLocation";
 							label = "[Classic Steam] ";
 							break;
 							
-					case 6: path1 = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 358400"; //Anthology Steam
-							path2 = "InstallLocation";
+					case 6: regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 358400"; //Anthology Steam
+							regKey = "InstallLocation";
 							label = "[3DRA Steam] ";
 							break;
 							
-					case 7: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
-							path2 = "";
+					case 7: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
+							regKey = "";
 							label = "[Anthology] ";
 							break;
 							
-					case 8: path1 = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
-							path2 = "";
+					case 8: regPath = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
+							regKey = "";
 							label = "[Anthology] ";
 							break;
 							
-					case 9: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Shadow Warrior"; // Anthology x64
-							path2 = "";
+					case 9: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Shadow Warrior"; // Anthology x64
+							regKey = "";
 							label = "[Anthology] ";
 							break;
 							
-					case 10: path1 = "HKLM\\SOFTWARE\\3DRealms\\Shadow Warrior"; // Anthology
-							path2 = "";
+					case 10: regPath = "HKLM\\SOFTWARE\\3DRealms\\Shadow Warrior"; // Anthology
+							regKey = "";
 							label = "[Anthology] ";
 							break;
 					}	
 					
-					path3 = (WinReg.getRegKey(path1,path2));	
+					pathToGame = (WinReg.getRegKey(regPath,regKey));				
 					
-					if ( path3 != null ) {
+					if ( pathToGame != null && new File(pathToGame).exists() ) {
+						
 						switch(count) {
-						case 0: path3 += "\\gameroot\\"; break;
-						case 5: path3 += "\\gameroot\\"; break;
-						case 6: path3 += "\\Shadow Warrior\\"; break;	
-						case 7: path3 += "\\Shadow Warrior\\"; break;	
-						case 8: path3 += "\\Shadow Warrior\\"; break;		
+						case 0: pathToGame += "\\gameroot\\"; break;
+						case 5: pathToGame += "\\gameroot\\"; break;
+						case 6: pathToGame += "\\Shadow Warrior\\"; break;	
+						case 7: pathToGame += "\\Shadow Warrior\\"; break;	
+						case 8: pathToGame += "\\Shadow Warrior\\"; break;		
 						}	
 						
-						if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";
-						
-						path3file = new File(path3);
-						if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
-						{ if ( Objects.equals(path3, cfg.path )) {
-									gameFoldersList.insertItemAt(new ComboItem(path3, label + path3), 0);
-									gameFoldersList.removeItem(cfgPath);}
-						else { gameFoldersList.addItem(new ComboItem(path3, label + path3)); }
-						}
-	}
-					
+						if (!pathToGame.endsWith("\\")) pathToGame = pathToGame + "\\";
+						if ( Objects.equals(pathToGame, cfg.path )) {
+							gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
+							gameFoldersList.removeItem(cfgPath);}
+						else { gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame)); }
+					}
 					count++;
-					
-				};
+			};
 				
 				gameFoldersList.addActionListener (new ActionListener () {
 				    public void actionPerformed(ActionEvent e) {

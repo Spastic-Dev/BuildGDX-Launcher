@@ -74,47 +74,41 @@ public class NamPanel extends GamePanel {
 			int count = 0;
 			while (count < 3) { 
 				
-				String path1 = null, path2 = null, path3 = null, label = null;
-				File path3file = null;
+				String regPath = null, regKey = null, pathToGame = null, label = null;
 				
 				switch (count) {
-				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 329650"; //Steam
-						path2 = "InstallLocation";
+				case 0: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 329650"; //Steam
+						regKey = "InstallLocation";
 						label = "[Steam] ";
 						break;
 						
-				case 1: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1575726518"; //GOG
-						path2 = "path";
+				case 1: regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1575726518"; //GOG
+						regKey = "path";
 						label = "[GOG] ";
 						break;
 						
-				case 2: path1 = "HKLM\\Software\\GOG.com\\Games\\1575726518"; //GOG
-						path2 = "path";
+				case 2: regPath = "HKLM\\Software\\GOG.com\\Games\\1575726518"; //GOG
+						regKey = "path";
 						label = "[GOG] ";
 						break;
 				}	
 				
-				path3 = (WinReg.getRegKey(path1,path2));	
+				pathToGame = (WinReg.getRegKey(regPath,regKey));				
 				
-				if ( path3 != null ) {
+				if ( pathToGame != null && new File(pathToGame).exists() ) {
+					
 					switch(count) {
-					case 0: path3 += "\\NAM\\"; break;
+					case 0: pathToGame += "\\NAM\\"; break;
 					}	
 					
-					if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";
-					
-					path3file = new File(path3);
-					if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
-					{ if ( Objects.equals(path3, cfg.path )) {
-								gameFoldersList.insertItemAt(new ComboItem(path3, label + path3), 0);
-								gameFoldersList.removeItem(cfgPath);}
-					else { gameFoldersList.addItem(new ComboItem(path3, label + path3)); }
-					}
-}
-				
+					if (!pathToGame.endsWith("\\")) pathToGame = pathToGame + "\\";
+					if ( Objects.equals(pathToGame, cfg.path )) {
+						gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
+						gameFoldersList.removeItem(cfgPath);}
+					else { gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame)); }
+				}
 				count++;
-				
-			};
+		};
 			
 			gameFoldersList.addActionListener (new ActionListener () {
 			    public void actionPerformed(ActionEvent e) {

@@ -74,63 +74,41 @@ public class RRRAPanel extends GamePanel {
 				int count = 3;
 				while (count < 6) { 
 					
-					String path1 = null, path2 = null, path3 = null, label = null;
-					File path3file = null;
+					String regPath = null, regKey = null, pathToGame = null, label = null;
 					
-					switch (count) {
-					/*case 0: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGREDNECKRAMPAGE"; //RR GOG x64
-							path2 = "path";
-							label = "[RR GOG] ";
-							break;
-							
-					case 1: path1 = "HKLM\\Software\\GOG.com\\GOGREDNECKRAMPAGE"; //RR GOG
-							path2 = "path";
-							label = "[RR GOG] ";
-							break;
-							
-					case 2: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 565550"; //RR Steam
-							path2 = "InstallLocation";
-							label = "[RR Steam] ";
-							break;*/
-							
-					case 3: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGCREDNECKRIDESAGAIN"; //RRRA GOG x64
-							path2 = "path";
+					switch (count) {							
+					case 3: regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGCREDNECKRIDESAGAIN"; //RRRA GOG x64
+							regKey = "path";
 							label = "[GOG] ";
 							break;
 							
-					case 4: path1 = "HKLM\\Software\\GOG.com\\GOGCREDNECKRIDESAGAIN"; //GOG Complete
-							path2 = "path";
+					case 4: regPath = "HKLM\\Software\\GOG.com\\GOGCREDNECKRIDESAGAIN"; //GOG Complete
+							regKey = "path";
 							label = "[GOG] ";
 							break;
 							
-					case 5: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 580940"; //RRRA Steam
-							path2 = "InstallLocation";
+					case 5: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 580940"; //RRRA Steam
+							regKey = "InstallLocation";
 							label = "[Steam] ";
 							break;
 					}	
 					
-					path3 = (WinReg.getRegKey(path1,path2));	
+					pathToGame = (WinReg.getRegKey(regPath,regKey));				
 					
-					if ( path3 != null ) {
+					if ( pathToGame != null && new File(pathToGame).exists() ) {
+						
 						switch(count) {
-						//case 2: path3 += "\\Redneck"; break;
-						case 5: path3 += "\\AGAIN\\"; break;
-						}	
-						
-						if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";		
-						
-						path3file = new File(path3);
-						if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
-						{ if ( Objects.equals(path3, cfg.path )) {
-									gameFoldersList.insertItemAt(new ComboItem(path3, label + path3), 0);
-									gameFoldersList.removeItem(cfgPath);}
-						else { gameFoldersList.addItem(new ComboItem(path3, label + path3)); }
+						case 5: pathToGame += "\\AGAIN\\"; break;
 						}
-	}
 					
+						if (!pathToGame.endsWith("\\")) pathToGame = pathToGame + "\\";
+						if ( Objects.equals(pathToGame, cfg.path )) {
+							gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
+							gameFoldersList.removeItem(cfgPath);}
+						else { gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame)); }
+					}
 					count++;
-					
-				};
+			};
 				
 				gameFoldersList.addActionListener (new ActionListener () {
 				    public void actionPerformed(ActionEvent e) {

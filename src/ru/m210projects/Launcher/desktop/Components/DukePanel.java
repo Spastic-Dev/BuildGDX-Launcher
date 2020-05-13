@@ -74,79 +74,73 @@ public class DukePanel extends GamePanel {
 			int count = 0;
 			while (count < 9) { 
 				
-				String path1 = null, path2 = null, path3 = null, label = null;
-				File path3file = null;
+				String regPath = null, regKey = null, pathToGame = null, label = null;
 				
 				switch (count) {
-				case 0: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; //20th Anniversary Steam
-						path2 = "InstallLocation";
+				case 0: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; //20th Anniversary Steam
+						regKey = "InstallLocation";
 						label = "[WT Steam] ";
 						break;
 						
-				case 1: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; //Megaton Steam
-						path2 = "InstallLocation";
+				case 1: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; //Megaton Steam
+						regKey = "InstallLocation";
 						label = "[Megaton Steam] ";
 						break;
 						
-				case 2: path1 = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; //3DR Anthology Steam
-						path2 = "InstallLocation";
+				case 2: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; //3DR Anthology Steam
+						regKey = "InstallLocation";
 						label = "[3DRA Steam] ";
 						break;
 						
-				case 3: path1 = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGDUKE3D"; //GOG
-						path2 = "PATH";
+				case 3: regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGDUKE3D"; //GOG
+						regKey = "PATH";
 						label = "[GOG] ";
 						break;
 						
-				case 4: path1 = "HKLM\\Software\\GOG.com\\GOGDUKE3D"; //GOG x64
-						path2 = "PATH";
+				case 4: regPath = "HKLM\\Software\\GOG.com\\GOGDUKE3D"; //GOG x64
+						regKey = "PATH";
 						label = "[GOG] ";
 						break;
 						
-				case 5: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
-						path2 = "";
+				case 5: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
+						regKey = "";
 						label = "[Anthology] ";
 						break;
 						
-				case 6: path1 = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
-						path2 = "";
+				case 6: regPath = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
+						regKey = "";
 						label = "[Anthology] ";
 						break;
 						
-				case 7: path1 = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Duke Nukem 3D"; // Anthology x64
-						path2 = "";
+				case 7: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Duke Nukem 3D"; // Anthology x64
+						regKey = "";
 						label = "[Anthology] ";
 						break;
 						
-				case 8: path1 = "HKLM\\SOFTWARE\\3DRealms\\Duke Nukem 3D"; // Anthology
-						path2 = "";
+				case 8: regPath = "HKLM\\SOFTWARE\\3DRealms\\Duke Nukem 3D"; // Anthology
+						regKey = "";
 						label = "[Anthology] ";
 						break;
 				}	
 				
-				path3 = (WinReg.getRegKey(path1,path2));				
+				pathToGame = (WinReg.getRegKey(regPath,regKey));				
 				
-				if ( path3 != null ) {
+				if ( pathToGame != null && new File(pathToGame).exists() ) {
+					
 					switch(count) {
-					case 1: path3 += "\\gameroot\\"; break;
-					case 2: path3 += "\\Duke Nukem 3D\\"; break;
-					case 5: path3 += "\\Duke Nukem 3D\\"; break;
-					case 6: path3 += "\\Duke Nukem 3D\\"; break;		
-					}		
-					
-					if ( path3 != null && !path3.endsWith("\\") ) path3 = path3 + "\\";
-					
-					path3file = new File(path3);
-					if ( /*Objects.equals(path3, cfg.path ) == false &*/ path3file.exists() )
-					{ if ( Objects.equals(path3, cfg.path )) {
-								gameFoldersList.insertItemAt(new ComboItem(path3, label + path3), 0);
-								gameFoldersList.removeItem(cfgPath);}
-					else { gameFoldersList.addItem(new ComboItem(path3, label + path3)); }
+					case 1: pathToGame += "\\gameroot\\"; break;
+					case 2: pathToGame += "\\Duke Nukem 3D\\"; break;
+					case 5: pathToGame += "\\Duke Nukem 3D\\"; break;
+					case 6: pathToGame += "\\Duke Nukem 3D\\"; break;		
 					}
-}
-				
-				count++;
-				
+					
+						if (!pathToGame.endsWith("\\")) pathToGame = pathToGame + "\\";
+						if ( Objects.equals(pathToGame, cfg.path )) {
+							gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
+							gameFoldersList.removeItem(cfgPath);}
+						else { gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame)); }
+					}
+					count++;
 			};
 			
 			gameFoldersList.addActionListener (new ActionListener () {
