@@ -45,6 +45,7 @@ public abstract class LSPEntry extends GameEntry {
 	public String[] getIcons() {
 		String icons[] = {
 				iconPath + "/Lot7P/lot7p16.png",
+				iconPath + "/Lot7P/lot7p32.png",
 				iconPath + "/Lot7P/lot7p128.png",
 			};
 			
