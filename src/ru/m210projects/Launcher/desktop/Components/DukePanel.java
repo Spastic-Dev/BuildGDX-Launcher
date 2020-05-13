@@ -30,6 +30,8 @@ import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
+import javax.swing.event.PopupMenuEvent;
+import javax.swing.event.PopupMenuListener;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
@@ -52,6 +54,7 @@ public class DukePanel extends GamePanel {
 	JComboBox<ComboItem> gameFoldersList;
 	JLabel messageField = new JLabel(); 
 	boolean isPortable;
+	boolean Init = false;
 	
 	public DukePanel(JLauncher main, DukeEntry entry, boolean isPortable) {
 		super(entry);
@@ -71,6 +74,12 @@ public class DukePanel extends GamePanel {
 			ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
 			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
 			
+			PopupMenuListener popupMenuListener = new PopupMenuListener() {
+
+				@Override
+				public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
+				
+				if (!Init) {
 			int count = 0;
 			while (count < 9) { 
 				
@@ -141,7 +150,19 @@ public class DukePanel extends GamePanel {
 						else { gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame)); }
 					}
 					count++;
-			};
+					Init = true;
+					};
+				
+					}}
+
+					@Override
+					public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {}
+
+					@Override
+					public void popupMenuCanceled(PopupMenuEvent e) {}
+				};
+				
+				gameFoldersList.addPopupMenuListener(popupMenuListener);
 			
 			gameFoldersList.addActionListener (new ActionListener () {
 			    public void actionPerformed(ActionEvent e) {
