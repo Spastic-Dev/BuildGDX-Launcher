@@ -135,7 +135,7 @@ public class JLauncher extends JFrame {
 		
 		add(RightPanel, "cell 1 1,grow");
 
-		add(buttons, "cell 0 0,grow");
+		if(portableEntry == -1) {add(buttons, "cell 0 0,grow"); }
 	}
 	
 	public FramePanel buildPanel(GameEntry entry)
