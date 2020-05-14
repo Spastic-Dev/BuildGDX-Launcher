@@ -70,8 +70,8 @@ public class SWPanel extends GamePanel {
 			
 			gameFoldersList = new JComboBox<ComboItem>();
 			
-			BuildConfig cfg = entry.getConfig();			
-			ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
+			final BuildConfig cfg = entry.getConfig();			
+			final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
 			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
 			
 			PopupMenuListener popupMenuListener = new PopupMenuListener() {
