@@ -51,10 +51,11 @@ public class BloodPanel extends GamePanel {
 	private JTextField pathField;
 	private JButton launchButton;
 	private JLauncher main;
-	JComboBox<ComboItem> gameFoldersList;
-	JLabel messageField = new JLabel(); 
-	boolean isPortable;
-	boolean Init = false;
+	private JComboBox<ComboItem> gameFoldersList;
+	private JLabel messageField = new JLabel(); 
+	private boolean isPortable;
+	private boolean Init = false;
+	private boolean initialized = false;
 	
 	public BloodPanel(JLauncher main, BloodEntry entry, boolean isPortable) {
 		super(entry);
@@ -240,14 +241,16 @@ public class BloodPanel extends GamePanel {
 	public void update() {	
 		
 		BuildConfig cfg = entry.getConfig();
-		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();		
-
+		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		
+		if (!initialized) {
     	CheckFiles result = entry.checkResources(path, true);
 		boolean access = result.getValue();
 		if (result.getLabel() != null) messageField.setText(result.getLabel());
 		
 		startButtonStatus(access);
 		if ( !Main.isWindows || isPortable ) pathField.setText(path);
+		initialized = true; }
 	}
 	
 	public void startButtonStatus(boolean access)

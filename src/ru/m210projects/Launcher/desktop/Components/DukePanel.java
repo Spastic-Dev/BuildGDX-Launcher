@@ -51,10 +51,11 @@ public class DukePanel extends GamePanel {
 	private JTextField pathField;
 	private JButton launchButton;
 	private JLauncher main;
-	JComboBox<ComboItem> gameFoldersList;
-	JLabel messageField = new JLabel(); 
-	boolean isPortable;
-	boolean Init = false;
+	private JComboBox<ComboItem> gameFoldersList;
+	private JLabel messageField = new JLabel(); 
+	private boolean isPortable;
+	private boolean Init = false;
+	private boolean initialized = false;
 	
 	public DukePanel(JLauncher main, DukeEntry entry, boolean isPortable) {
 		super(entry);
@@ -262,12 +263,14 @@ public class DukePanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		
+		if (!initialized) {
 		CheckFiles result = entry.checkResources(path, true);
 		boolean access = result.getValue();
 		messageField.setText(result.getLabel());
 		
 		startButtonStatus(access);
 		if ( !Main.isWindows || isPortable ) pathField.setText(path);
+		initialized = true; }
 	}
 	
 	public void startButtonStatus(boolean access)

@@ -43,8 +43,9 @@ public class WH2Panel extends GamePanel {
 	private JTextField pathField;
 	private JButton launchButton;
 	private JLauncher main;
-	JLabel messageField = new JLabel(); 
-	boolean isPortable;
+	private JLabel messageField = new JLabel(); 
+	private boolean isPortable;
+	private boolean initialized = false;
 	
 	public WH2Panel(JLauncher main, WH2Entry entry, boolean isPortable) {
 		super(entry);
@@ -123,12 +124,14 @@ public class WH2Panel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();		
 
+		if (!initialized) {
     	CheckFiles result = entry.checkResources(path, true);
 		boolean access = result.getValue();
 		messageField.setText(result.getLabel());		
 		
 		pathField.setText(path);
 		startButtonStatus(access);
+		initialized = true; }
 	}
 	
 	public void startButtonStatus(boolean access)

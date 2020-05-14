@@ -45,6 +45,7 @@ public class WHPanel extends GamePanel {
 	private JLauncher main;
 	JLabel messageField = new JLabel(); 
 	boolean isPortable;
+	boolean initialized = false;
 	
 	public WHPanel(JLauncher main, WHEntry entry, boolean isPortable) {
 		super(entry);
@@ -123,13 +124,15 @@ public class WHPanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();		
-
+		
+		if (!initialized) {
     	CheckFiles result = entry.checkResources(path, true);
 		boolean access = result.getValue();
 		messageField.setText(result.getLabel());		
 		
 		pathField.setText(path);
 		startButtonStatus(access);
+		initialized = true; }
 	}
 	
 	public void startButtonStatus(boolean access)
