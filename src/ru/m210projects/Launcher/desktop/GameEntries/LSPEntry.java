@@ -54,7 +54,7 @@ public abstract class LSPEntry extends GameEntry {
 
 	@Override
 	public String getResourceName() {
-		return "LSP";
+		return "Lot7P";
 	}
 
 	@Override

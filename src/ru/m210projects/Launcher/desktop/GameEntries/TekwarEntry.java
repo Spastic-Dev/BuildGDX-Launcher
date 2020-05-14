@@ -62,7 +62,7 @@ public abstract class TekwarEntry extends GameEntry {
 
 	@Override
 	public String getResourceName() {
-		return "Tekwar";
+		return "TekWar";
 	}
 
 	@Override

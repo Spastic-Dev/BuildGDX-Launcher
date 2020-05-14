@@ -47,7 +47,7 @@ public abstract class WH2Entry extends GameEntry {
 
 	@Override
 	public String getResourceName() {
-		return "Witchaven 2";
+		return "Witchaven II";
 	}
 	
 	public ResFile[] getResourceFiles() {

@@ -117,7 +117,7 @@ public class JLauncher extends JFrame {
 		
 		for(int i = 0; i < entry.length; i++) {
 			GameButton b = new GameButton(this, i);
-			b.setToolTipText(entry[i].appname);
+			//b.setToolTipText(entry[i].appname);
 			buttonLinker.put(entries[i], b);
 			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			if(portableEntry == -1) {
