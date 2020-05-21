@@ -35,6 +35,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
+import ru.m210projects.Launcher.desktop.GetSteamLibraries;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.WinReg;
@@ -81,18 +82,37 @@ public class BloodPanel extends GamePanel {
 				public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 
 					if (!Init) {
-						int count = 0;
+
+						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
+
+								ComboItem[] paths = new ComboItem[] { new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\One Unit Whole Blood\\", "[OUWB Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\One Unit Whole Blood\\"),
+																	new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Blood\\", "[FS Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Blood\\") };
+
+								for (int j=0; j < paths.length; j++) {
+
+									if (new File(paths[j].getValue()).exists()) {
+
+										if (Objects.equals(paths[j].getValue(), cfg.path)) {
+											gameFoldersList.insertItemAt(paths[j], 0);
+											gameFoldersList.removeItem(cfgPath);
+										}
+										else gameFoldersList.addItem(paths[j]);
+									}
+								}
+						}
+
+						int count = 1;
 						while (count < 6) {
 
 							String regPath = null, regKey = null, pathToGame = null, label = null;
 
 							switch (count) {
-							case 0:
+							/*case 0:
 								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030"; // OUWB
 																																// Steam
 								regKey = "InstallLocation";
 								label = "[OUWB Steam] ";
-								break;
+								break;*/
 
 							case 1:
 								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD"; // OUWB GOG x64
@@ -106,12 +126,12 @@ public class BloodPanel extends GamePanel {
 								label = "[OUWB GOG] ";
 								break;
 
-							case 3:
+							/*case 3:
 								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750"; // FS
 																																// Steam
 								regKey = "InstallLocation";
 								label = "[FS Steam] ";
-								break;
+								break;*/
 
 							case 4:
 								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660"; // FS GOG x64
@@ -139,10 +159,8 @@ public class BloodPanel extends GamePanel {
 								}
 							}
 							count++;
-							Init = true;
 						}
-						;
-
+						Init = true;
 					}
 				}
 
@@ -249,7 +267,7 @@ public class BloodPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		openButton.update(path);
-		
+
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
 			boolean access = result.getValue();

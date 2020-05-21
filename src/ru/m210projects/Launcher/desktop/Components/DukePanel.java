@@ -35,6 +35,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
+import ru.m210projects.Launcher.desktop.GetSteamLibraries;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.WinReg;
@@ -81,34 +82,49 @@ public class DukePanel extends GamePanel {
 				public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 
 					if (!Init) {
-						int count = 0;
+
+						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
+
+							ComboItem[] paths = new ComboItem[] { new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Duke Nukem 3D Twentieth Anniversary World Tour\\", "[WT Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Duke Nukem 3D Twentieth Anniversary World Tour\\"),
+																new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Duke Nukem 3D\\gameroot\\", "[Megaton Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Duke Nukem 3D\\gameroot\\"),
+																new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Duke Nukem 3D\\Duke Nukem 3D\\", "[3DRA Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Duke Nukem 3D\\Duke Nukem 3D\\") };
+
+							for (int j=0; j < paths.length; j++) {
+
+								if (new File(paths[j].getValue()).exists()) {
+
+									if (Objects.equals(paths[j].getValue(), cfg.path)) {
+										gameFoldersList.insertItemAt(paths[j], 0);
+										gameFoldersList.removeItem(cfgPath);
+									}
+									else gameFoldersList.addItem(paths[j]);
+								}
+							}
+						}
+
+						int count = 3;
 						while (count < 9) {
 
 							String regPath = null, regKey = null, pathToGame = null, label = null;
 
 							switch (count) {
-							case 0:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; // 20th
-																																// Anniversary
-																																// Steam
+							/*case 0:
+								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; // 20th Anniversary Steam
 								regKey = "InstallLocation";
 								label = "[WT Steam] ";
 								break;
 
 							case 1:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; // Megaton
-																																// Steam
+								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; // Megaton Steam
 								regKey = "InstallLocation";
 								label = "[Megaton Steam] ";
 								break;
 
 							case 2:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; // 3DR
-																																// Anthology
-																																// Steam
+								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; // 3DR Anthology Steam
 								regKey = "InstallLocation";
 								label = "[3DRA Steam] ";
-								break;
+								break;*/
 
 							case 3:
 								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGDUKE3D"; // GOG
@@ -152,12 +168,12 @@ public class DukePanel extends GamePanel {
 							if (pathToGame != null && new File(pathToGame).exists()) {
 
 								switch (count) {
-								case 1:
+								/*case 1:
 									pathToGame += "\\gameroot\\";
 									break;
 								case 2:
 									pathToGame += "\\Duke Nukem 3D\\";
-									break;
+									break;*/
 								case 5:
 									pathToGame += "\\Duke Nukem 3D\\";
 									break;
@@ -178,18 +194,14 @@ public class DukePanel extends GamePanel {
 							count++;
 							Init = true;
 						}
-						;
-
 					}
 				}
 
 				@Override
-				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
-				}
+				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) { }
 
 				@Override
-				public void popupMenuCanceled(PopupMenuEvent e) {
-				}
+				public void popupMenuCanceled(PopupMenuEvent e) { }
 			};
 
 			gameFoldersList.addPopupMenuListener(popupMenuListener);

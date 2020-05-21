@@ -35,6 +35,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
+import ru.m210projects.Launcher.desktop.GetSteamLibraries;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.WinReg;
@@ -82,17 +83,31 @@ public class NamPanel extends GamePanel {
 
 					if (!Init) {
 
-						int count = 0;
+						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
+
+							ComboItem path = new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Nam\\NAM\\", "[Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Nam\\NAM\\");
+
+							if (new File(path.getValue()).exists()) {
+
+								if (Objects.equals(path.getValue(), cfg.path)) {
+									gameFoldersList.insertItemAt(path, 0);
+									gameFoldersList.removeItem(cfgPath);
+								}
+								else gameFoldersList.addItem(path);
+							}
+						}
+
+						int count = 1;
 						while (count < 3) {
 
 							String regPath = null, regKey = null, pathToGame = null, label = null;
 
 							switch (count) {
-							case 0:
+							/*case 0:
 								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 329650"; // Steam
 								regKey = "InstallLocation";
 								label = "[Steam] ";
-								break;
+								break;*/
 
 							case 1:
 								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1575726518"; // GOG
@@ -111,11 +126,11 @@ public class NamPanel extends GamePanel {
 
 							if (pathToGame != null && new File(pathToGame).exists()) {
 
-								switch (count) {
+								/*switch (count) {
 								case 0:
 									pathToGame += "\\NAM\\";
 									break;
-								}
+								}*/
 
 								if (!pathToGame.endsWith("\\"))
 									pathToGame = pathToGame + "\\";
@@ -127,20 +142,16 @@ public class NamPanel extends GamePanel {
 								}
 							}
 							count++;
-							Init = true;
 						}
-						;
-
+						Init = true;
 					}
 				}
 
 				@Override
-				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
-				}
+				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) { }
 
 				@Override
-				public void popupMenuCanceled(PopupMenuEvent e) {
-				}
+				public void popupMenuCanceled(PopupMenuEvent e) { }
 			};
 
 			gameFoldersList.addPopupMenuListener(popupMenuListener);
@@ -233,7 +244,7 @@ public class NamPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		openButton.update(path);
-		
+
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
 			boolean access = result.getValue();

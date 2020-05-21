@@ -57,7 +57,7 @@ public class Main {
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
 	public static final boolean isWindows = System.getProperty("os.name").startsWith("Windows");
-	
+
 	public static Frame fr;
 	public static void main(final String[] args) {
 		DesktopFactory.InitSoundDrivers();
@@ -135,16 +135,18 @@ public class Main {
 					}
 				}
 			);
-		
+
+		GetSteamLibraries.getSteamLibraries();
+
 		if(fr.portableEmulatorPath != null)
 			showMessage("Warning", "portableEmulatorPath is enabled!");
 	}
-	
+
 	private static void launchPort(String[] args, String gamePath, GameEntry entry)
 	{
 		BuildConfiguration appcfg = new BuildConfiguration();
 		BuildConfig cfg = entry.getConfig();
-		
+
 		BuildGdx.compat = new Compat(gamePath, (fr != null && fr.forcePortable) ? gamePath : cfg.cfgPath);
 		BuildGdx.cache = new Cache1D(BuildGdx.compat);
 
@@ -156,7 +158,7 @@ public class Main {
 		appcfg.vsync = cfg.gVSync;
 		appcfg.borderless = cfg.borderless;
 		ApplicationFactory factory = new DesktopFactory(appcfg);
-		
+
 		String apptitle = entry.appname + " " + entry.sversion;
 		String newver = null;
 		if(cfg.checkVersion)
@@ -165,7 +167,7 @@ public class Main {
 			if(newver != null)
 				apptitle += " (new BuildGDX " + newver + ")";
 		}
-		
+
 		appcfg.title = apptitle;
 		String icons[] = entry.getIcons();
 		for(int i = 0; i < icons.length; i++)
@@ -182,7 +184,7 @@ public class Main {
 		if(fr != null)
 			fr.dispose();
 	}
-	
+
 	public static String checkVersion(String filename, String version)
 	{
 		String newver = null;
@@ -198,14 +200,14 @@ public class Main {
 				newver = verstd;
 			}
 		} catch (Exception e) {}
-	
+
 		if(newver != null) {
 			showMessage("Please update!", "New version available: " + newver + "\r\n" + getChangelog());
 		} else Console.Println("You are using the latest version");
-		
+
 		return newver;
 	}
-	
+
 	private static String getVersion(String filename) throws Exception
 	{
 		URL version = new URL("http://m210.ucoz.ru/Files/" + filename);
@@ -214,14 +216,14 @@ public class Main {
         in.close();
 		return inputLine;
 	}
-	
+
 	private static String getChangelog()
 	{
 		String msg = "";
 		try {
 			URL version = new URL("http://m210.ucoz.ru/Files/changelog.gdx");
 			BufferedReader in = new BufferedReader(new InputStreamReader(version.openStream()));
-			
+
 			String inputLine;
 			while((inputLine = in.readLine())!= null)
 				msg += inputLine + "\r\n";
@@ -231,7 +233,7 @@ public class Main {
 		}
 		return msg;
 	}
-	
+
 	private static void showMessage(String header, String message)
 	{
 		JOptionPane frame = new JOptionPane();
@@ -241,7 +243,7 @@ public class Main {
 		frame.setBackground(dlog.getBackground());
 		dlog.setAlwaysOnTop(true);
 		dlog.setVisible(true);
-		
+
 		Console.Println(message, OSDTEXT_GOLD);
 	}
 }

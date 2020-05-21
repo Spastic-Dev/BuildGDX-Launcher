@@ -35,6 +35,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
+import ru.m210projects.Launcher.desktop.GetSteamLibraries;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.WinReg;
@@ -82,18 +83,36 @@ public class SWPanel extends GamePanel {
 
 					if (!Init) {
 
-						int count = 0;
+						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
+
+							ComboItem[] paths = new ComboItem[] { new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Shadow Warrior Classic\\gameroot\\", "[Redux Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Shadow Warrior Classic\\gameroot\\"),
+																new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Shadow Warrior Original\\gameroot\\", "[Classic Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Shadow Warrior Original\\gameroot\\"),
+																new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Shadow Warrior DOS\\Shadow Warrior\\", "[3RDA Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Shadow Warrior DOS\\Shadow Warrior\\") };
+
+							for (int j=0; j < paths.length; j++) {
+
+								if (new File(paths[j].getValue()).exists()) {
+
+									if (Objects.equals(paths[j].getValue(), cfg.path)) {
+										gameFoldersList.insertItemAt(paths[j], 0);
+										gameFoldersList.removeItem(cfgPath);
+									}
+									else gameFoldersList.addItem(paths[j]);
+								}
+							}
+						}
+
+						int count = 1;
 						while (count < 11) {
 
 							String regPath = null, regKey = null, pathToGame = null, label = null;
 
 							switch (count) {
-							case 0:
-								regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225160"; // Redux
-																																// Steam
+							/*case 0:
+								regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225160"; // Redux Steam
 								regKey = "InstallLocation";
 								label = "[Redux Steam] ";
-								break;
+								break;*/
 
 							case 1:
 								regPath = "HKLM\\SOFTWARE\\WOW6432Node\\GOG.com\\Games\\1618073558"; // GOG Redux x64
@@ -119,19 +138,17 @@ public class SWPanel extends GamePanel {
 								label = "[Complete GOG] ";
 								break;
 
-							case 5:
-								regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 238070"; // Classic
-																																// Steam
+							/*case 5:
+								regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 238070"; // Classic Steam
 								regKey = "InstallLocation";
 								label = "[Classic Steam] ";
-								break;
+								break;*/
 
-							case 6:
-								regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 358400"; // Anthology
-																																// Steam
+							/*case 6:
+								regPath = "HKLM\\SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 358400"; // Anthology Steam
 								regKey = "InstallLocation";
 								label = "[3DRA Steam] ";
-								break;
+								break;*/
 
 							case 7:
 								regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
@@ -163,7 +180,7 @@ public class SWPanel extends GamePanel {
 							if (pathToGame != null && new File(pathToGame).exists()) {
 
 								switch (count) {
-								case 0:
+								/*case 0:
 									pathToGame += "\\gameroot\\";
 									break;
 								case 5:
@@ -171,7 +188,7 @@ public class SWPanel extends GamePanel {
 									break;
 								case 6:
 									pathToGame += "\\Shadow Warrior\\";
-									break;
+									break;*/
 								case 7:
 									pathToGame += "\\Shadow Warrior\\";
 									break;
@@ -190,10 +207,8 @@ public class SWPanel extends GamePanel {
 								}
 							}
 							count++;
-							Init = true;
 						}
-						;
-
+						Init = true;
 					}
 				}
 
@@ -295,7 +310,7 @@ public class SWPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		openButton.update(path);
-		
+
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
 			boolean access = result.getValue();
