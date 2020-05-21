@@ -16,14 +16,11 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
-import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.io.IOException;
 
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTextField;
@@ -33,6 +30,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.Components.Buttons.OpenButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
@@ -42,19 +40,19 @@ public class WH2Panel extends GamePanel {
 	private static final long serialVersionUID = 1L;
 	private JTextField pathField;
 	private JButton launchButton;
+	private OpenButton openButton;
 	private JLauncher main;
-	private JLabel messageField = new JLabel(); 
+	private JLabel messageField = new JLabel();
 	private boolean isPortable;
 	private boolean initialized = false;
-	
+
 	public WH2Panel(JLauncher main, WH2Entry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
 		this.isPortable = isPortable;
 	}
 
-	public void init()
-	{
+	public void init() {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
 		pathField = new JTextField();
@@ -67,37 +65,25 @@ public class WH2Panel extends GamePanel {
 		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
-				if(f != null)
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
+						entry.getIcon16());
+				if (f != null)
 					path = f.getAbsolutePath() + File.separator;
-				pathField.setText(path); 
-				
+				pathField.setText(path);
+
 				CheckFiles result = entry.checkResources(path, true);
 				boolean access = result.getValue();
 				messageField.setText(result.getLabel());
-				
+
 				entry.getConfig().path = path;
 				startButtonStatus(access);
 			}
 		});
-		if ( !isPortable ) add(browseTW, "cell 1 0,grow");
+		if (!isPortable)
+			add(browseTW, "cell 1 0,grow");
 
-		JButton openGF = new JButton();
-		openGF.setToolTipText("Open folder");
-		openGF.setIcon(new ImageIcon("res/Games/iconopen.png"));
-		openGF.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {			
-						
-						try {
-							if (System.getProperty("os.name").startsWith("Windows")) { Runtime.getRuntime().exec("explorer " + path);}
-							else { Desktop.getDesktop().open(new File(path)); }							
-						} catch (IOException e1) {
-							e1.printStackTrace();
-						}
-			}
-		});
-		add(openGF, "cell 2 0,grow");
-		
+		add((openButton = new OpenButton()), "cell 2 0,grow");
+
 		add(messageField, "cell 0 1 4, grow");
 		messageField.setVerticalAlignment(JLabel.TOP);
 
@@ -106,7 +92,7 @@ public class WH2Panel extends GamePanel {
 			public void actionPerformed(ActionEvent arg0) {
 				launchButton.setText("Loading...");
 				launchButton.setEnabled(false);
-				
+
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
 						entry.startGame(path);
@@ -115,32 +101,33 @@ public class WH2Panel extends GamePanel {
 			}
 		});
 		add(launchButton, "cell 0 3 2 1,grow");
-		
+
 		add(new SettingsButton(main, entry, null, "Settings"), "cell 2 3,alignx right,growy");
 	}
 
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
-		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();		
-
-		if (!initialized) {
-    	CheckFiles result = entry.checkResources(path, true);
-		boolean access = result.getValue();
-		messageField.setText(result.getLabel());		
+		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		openButton.update(path);
 		
-		pathField.setText(path);
-		startButtonStatus(access);
-		initialized = true; }
+		if (!initialized) {
+			CheckFiles result = entry.checkResources(path, true);
+			boolean access = result.getValue();
+			messageField.setText(result.getLabel());
+
+			pathField.setText(path);
+			startButtonStatus(access);
+			initialized = true;
+		}
 	}
-	
-	public void startButtonStatus(boolean access)
-	{
+
+	public void startButtonStatus(boolean access) {
 		launchButton.setEnabled(access);
-		if(access) {
+		if (access) {
 			launchButton.setText("Play " + entry.getResourceName());
 			launchButton.requestFocus();
-		}
-		else launchButton.setText(entry.getResourceName() + " resources not found!");
+		} else
+			launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
 }
