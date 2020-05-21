@@ -17,15 +17,12 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
-import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
-import java.io.IOException;
 import java.util.Objects;
 
-import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -41,153 +38,184 @@ import ru.m210projects.Launcher.desktop.ComboItem;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.WinReg;
+import ru.m210projects.Launcher.desktop.Components.Buttons.OpenButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class DukePanel extends GamePanel {
-	
+
 	private static final long serialVersionUID = 1L;
 	private JTextField pathField;
 	private JButton launchButton;
+	private OpenButton openButton;
 	private JLauncher main;
 	private JComboBox<ComboItem> gameFoldersList;
-	private JLabel messageField = new JLabel(); 
+	private JLabel messageField = new JLabel();
 	private boolean isPortable;
 	private boolean Init = false;
 	private boolean initialized = false;
-	
+
 	public DukePanel(JLauncher main, DukeEntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
 		this.isPortable = isPortable;
 	}
-	
-	public void init()
-	{
+
+	public void init() {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
-		
-		if (Main.isWindows & !isPortable ) {
-		
-		gameFoldersList = new JComboBox<ComboItem>();
-		
-			final BuildConfig cfg = entry.getConfig();			
-			final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
-			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
-			
+
+		if (Main.isWindows & !isPortable) {
+
+			gameFoldersList = new JComboBox<ComboItem>();
+
+			final BuildConfig cfg = entry.getConfig();
+			final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path);
+			if (cfg.path != null) {
+				gameFoldersList.addItem(cfgPath);
+			}
+
 			PopupMenuListener popupMenuListener = new PopupMenuListener() {
 
 				@Override
 				public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
-				
-				if (!Init) {
-			int count = 0;
-			while (count < 9) { 
-				
-				String regPath = null, regKey = null, pathToGame = null, label = null;
-				
-				switch (count) {
-				case 0: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; //20th Anniversary Steam
-						regKey = "InstallLocation";
-						label = "[WT Steam] ";
-						break;
-						
-				case 1: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; //Megaton Steam
-						regKey = "InstallLocation";
-						label = "[Megaton Steam] ";
-						break;
-						
-				case 2: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; //3DR Anthology Steam
-						regKey = "InstallLocation";
-						label = "[3DRA Steam] ";
-						break;
-						
-				case 3: regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGDUKE3D"; //GOG
-						regKey = "PATH";
-						label = "[GOG] ";
-						break;
-						
-				case 4: regPath = "HKLM\\Software\\GOG.com\\GOGDUKE3D"; //GOG x64
-						regKey = "PATH";
-						label = "[GOG] ";
-						break;
-						
-				case 5: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
-						regKey = "";
-						label = "[Anthology] ";
-						break;
-						
-				case 6: regPath = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
-						regKey = "";
-						label = "[Anthology] ";
-						break;
-						
-				case 7: regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Duke Nukem 3D"; // Anthology x64
-						regKey = "";
-						label = "[Anthology] ";
-						break;
-						
-				case 8: regPath = "HKLM\\SOFTWARE\\3DRealms\\Duke Nukem 3D"; // Anthology
-						regKey = "";
-						label = "[Anthology] ";
-						break;
-				}	
-				
-				pathToGame = (WinReg.getRegKey(regPath,regKey));				
-				
-				if ( pathToGame != null && new File(pathToGame).exists() ) {
-					
-					switch(count) {
-					case 1: pathToGame += "\\gameroot\\"; break;
-					case 2: pathToGame += "\\Duke Nukem 3D\\"; break;
-					case 5: pathToGame += "\\Duke Nukem 3D\\"; break;
-					case 6: pathToGame += "\\Duke Nukem 3D\\"; break;		
-					}
-					
-						if (!pathToGame.endsWith("\\")) pathToGame = pathToGame + "\\";
-						if ( Objects.equals(pathToGame, cfg.path )) {
-							gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
-							gameFoldersList.removeItem(cfgPath);}
-						else { gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame)); }
-					}
-					count++;
-					Init = true;
-					};
-				
-					}}
 
-					@Override
-					public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {}
+					if (!Init) {
+						int count = 0;
+						while (count < 9) {
 
-					@Override
-					public void popupMenuCanceled(PopupMenuEvent e) {}
-				};
-				
-				gameFoldersList.addPopupMenuListener(popupMenuListener);
-			
-			gameFoldersList.addActionListener (new ActionListener () {
-			    public void actionPerformed(ActionEvent e) {
-			    	
-			    	path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
-			    	
-			    	CheckFiles result = entry.checkResources(path, true);
+							String regPath = null, regKey = null, pathToGame = null, label = null;
+
+							switch (count) {
+							case 0:
+								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; // 20th
+																																// Anniversary
+																																// Steam
+								regKey = "InstallLocation";
+								label = "[WT Steam] ";
+								break;
+
+							case 1:
+								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; // Megaton
+																																// Steam
+								regKey = "InstallLocation";
+								label = "[Megaton Steam] ";
+								break;
+
+							case 2:
+								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; // 3DR
+																																// Anthology
+																																// Steam
+								regKey = "InstallLocation";
+								label = "[3DRA Steam] ";
+								break;
+
+							case 3:
+								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGDUKE3D"; // GOG
+								regKey = "PATH";
+								label = "[GOG] ";
+								break;
+
+							case 4:
+								regPath = "HKLM\\Software\\GOG.com\\GOGDUKE3D"; // GOG x64
+								regKey = "PATH";
+								label = "[GOG] ";
+								break;
+
+							case 5:
+								regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology"; // Anthology x64
+								regKey = "";
+								label = "[Anthology] ";
+								break;
+
+							case 6:
+								regPath = "HKLM\\SOFTWARE\\3DRealms\\Anthology"; // Anthology
+								regKey = "";
+								label = "[Anthology] ";
+								break;
+
+							case 7:
+								regPath = "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Duke Nukem 3D"; // Anthology x64
+								regKey = "";
+								label = "[Anthology] ";
+								break;
+
+							case 8:
+								regPath = "HKLM\\SOFTWARE\\3DRealms\\Duke Nukem 3D"; // Anthology
+								regKey = "";
+								label = "[Anthology] ";
+								break;
+							}
+
+							pathToGame = (WinReg.getRegKey(regPath, regKey));
+
+							if (pathToGame != null && new File(pathToGame).exists()) {
+
+								switch (count) {
+								case 1:
+									pathToGame += "\\gameroot\\";
+									break;
+								case 2:
+									pathToGame += "\\Duke Nukem 3D\\";
+									break;
+								case 5:
+									pathToGame += "\\Duke Nukem 3D\\";
+									break;
+								case 6:
+									pathToGame += "\\Duke Nukem 3D\\";
+									break;
+								}
+
+								if (!pathToGame.endsWith("\\"))
+									pathToGame = pathToGame + "\\";
+								if (Objects.equals(pathToGame, cfg.path)) {
+									gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
+									gameFoldersList.removeItem(cfgPath);
+								} else {
+									gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame));
+								}
+							}
+							count++;
+							Init = true;
+						}
+						;
+
+					}
+				}
+
+				@Override
+				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
+				}
+
+				@Override
+				public void popupMenuCanceled(PopupMenuEvent e) {
+				}
+			};
+
+			gameFoldersList.addPopupMenuListener(popupMenuListener);
+
+			gameFoldersList.addActionListener(new ActionListener() {
+				public void actionPerformed(ActionEvent e) {
+
+					path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
+
+					CheckFiles result = entry.checkResources(path, true);
 					boolean access = result.getValue();
 					messageField.setText(result.getLabel());
 					entry.getConfig().path = path;
 					startButtonStatus(access);
-					
-			    }
+
+				}
 			});
-			
-			BoundsPopupMenuListener listener =
-				    new BoundsPopupMenuListener(true, false);
-			gameFoldersList.addPopupMenuListener( listener );
-			gameFoldersList.setPrototypeDisplayValue(new ComboItem("",""));
-		
-		add(gameFoldersList, "cell 0 0,grow");
-		
+
+			BoundsPopupMenuListener listener = new BoundsPopupMenuListener(true, false);
+			gameFoldersList.addPopupMenuListener(listener);
+			gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
+
+			add(gameFoldersList, "cell 0 0,grow");
+
 		}
-		
+
 		else {
 			pathField = new JTextField();
 			pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
@@ -200,43 +228,35 @@ public class DukePanel extends GamePanel {
 		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
-				if(f != null)
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
+						entry.getIcon16());
+				if (f != null)
 					path = f.getAbsolutePath() + File.separator;
 
-				if (Main.isWindows) { ComboItem addedPath;
-									gameFoldersList.addItem( addedPath = new ComboItem(path, path));
-									gameFoldersList.setSelectedItem(addedPath);}
-				if (Main.isWindows == false) { pathField.setText(path); }
-				
+				if (Main.isWindows) {
+					ComboItem addedPath;
+					gameFoldersList.addItem(addedPath = new ComboItem(path, path));
+					gameFoldersList.setSelectedItem(addedPath);
+				}
+				if (Main.isWindows == false) {
+					pathField.setText(path);
+				}
+
 				CheckFiles result = entry.checkResources(path, true);
 				boolean access = result.getValue();
 				messageField.setText(result.getLabel());
-				
+
 				entry.getConfig().path = path;
-				
+
 				startButtonStatus(access);
 			}
 		});
 
-		if ( !isPortable ) add(browseTW, "cell 2 0,grow");
+		if (!isPortable)
+			add(browseTW, "cell 2 0,grow");
 
-		JButton openGF = new JButton();
-		openGF.setToolTipText("Open folder");
-		openGF.setIcon(new ImageIcon("res/Games/iconopen.png"));
-		openGF.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {			
-						
-						try {
-							if (Main.isWindows) { Runtime.getRuntime().exec("explorer " + path);}
-							else { Desktop.getDesktop().open(new File(path)); }
-						} catch (IOException e1) {
-							e1.printStackTrace();
-						}					
-			}
-		});
-		add(openGF, "cell 3 0,grow");	
-		
+		add((openButton = new OpenButton()), "cell 3 0,grow");
+
 		add(messageField, "cell 0 1 4, grow");
 		messageField.setVerticalAlignment(JLabel.TOP);
 
@@ -245,7 +265,7 @@ public class DukePanel extends GamePanel {
 			public void actionPerformed(ActionEvent arg0) {
 				launchButton.setText("Loading...");
 				launchButton.setEnabled(false);
-				
+
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
 						entry.startGame(path);
@@ -262,23 +282,25 @@ public class DukePanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
-		
+		openButton.update(path);
+
 		if (!initialized) {
-		CheckFiles result = entry.checkResources(path, true);
-		boolean access = result.getValue();
-		messageField.setText(result.getLabel());
-		
-		startButtonStatus(access);
-		if ( !Main.isWindows || isPortable ) pathField.setText(path);
-		initialized = true; }
-	}
-	
-	public void startButtonStatus(boolean access)
-	{
-		launchButton.setEnabled(access);
-		if(access) {
-			launchButton.setText("Play " + entry.getResourceName());
+			CheckFiles result = entry.checkResources(path, true);
+			boolean access = result.getValue();
+			messageField.setText(result.getLabel());
+
+			startButtonStatus(access);
+			if (!Main.isWindows || isPortable)
+				pathField.setText(path);
+			initialized = true;
 		}
-		else launchButton.setText(entry.getResourceName() + " resources not found!");
+	}
+
+	public void startButtonStatus(boolean access) {
+		launchButton.setEnabled(access);
+		if (access) {
+			launchButton.setText("Play " + entry.getResourceName());
+		} else
+			launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
 }
