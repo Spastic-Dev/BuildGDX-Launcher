@@ -24,7 +24,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class Frame {
 	
-	protected String portableEmulatorPath = null; //"D:\\Games\\One Unit Whole Blood" + File.separator;
+	protected String portableEmulatorPath = null;
 	public boolean forcePortable = false;
 	
 	private int currentEntry;
@@ -36,6 +36,7 @@ public class Frame {
 
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+			//UIManager.setLookAndFeel( new FlatDarkLaf() );
 		} catch (Exception e) {}
 		
 		frame = new JLauncher("BuildGDX " + Main.appversion, currentEntry, entry);
@@ -64,7 +65,7 @@ public class Frame {
 		// search game in current directory
 		if (checkPortablePath(currentPath)) { // if can't write to current directory, then can't use game in portable mode
 			for (int i = 0; i < entry.length; i++) {
-				if (entry[i].checkResources(currentPath, false)) {
+				if (entry[i].checkResources(currentPath, false).getValue()) {
 					currentEntry = i;
 					break;
 				}

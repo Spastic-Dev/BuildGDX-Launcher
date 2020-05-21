@@ -45,20 +45,29 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.LSPEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
+import ru.m210projects.Launcher.desktop.GameEntries.RRRAEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.08";
+	public static String appversion = "v1.09";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
+	public static final boolean isWindows = System.getProperty("os.name").startsWith("Windows");
 	
 	public static Frame fr;
 	public static void main(final String[] args) {
 		DesktopFactory.InitSoundDrivers();
 		fr = new Frame(
+				new BloodEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
 				new BloodEntry() {
 					@Override
 					public void startGame(String gamePath) {
@@ -71,7 +80,25 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
+				/*new NamEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},*/
+				new SWEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
 				new RREntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				},
+				new RRRAEntry() {
 					@Override
 					public void startGame(String gamePath) {
 						launchPort(args, gamePath, this);
@@ -95,20 +122,18 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
-				new LSPEntry() {
+				new WH2Entry() {
 					@Override
 					public void startGame(String gamePath) {
 						launchPort(args, gamePath, this);
 					}
 				},
-				new SWEntry()
-				
-//				new WH2Entry() {
-//					@Override
-//					public void startGame(String gamePath) {
-//						launchPort(args, gamePath, this);
-//					}
-//				}
+				new LSPEntry() {
+					@Override
+					public void startGame(String gamePath) {
+						launchPort(args, gamePath, this);
+					}
+				}
 			);
 		
 		if(fr.portableEmulatorPath != null)
@@ -138,7 +163,7 @@ public class Main {
 		{
 			newver = checkVersion("buildgdx.ver", appversion);
 			if(newver != null)
-				apptitle += " (new BuildGdx " + newver + ")";
+				apptitle += " (new BuildGDX " + newver + ")";
 		}
 		
 		appcfg.title = apptitle;

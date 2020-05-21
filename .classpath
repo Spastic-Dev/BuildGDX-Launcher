@@ -17,6 +17,7 @@
 	<classpathentry combineaccessrules="false" kind="src" path="/PowerslaveGDX-core"/>
 	<classpathentry kind="lib" path="/BuildGDX-core/libs/gdx-1.9.10.jar"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/LSPGDX-core"/>
+	<classpathentry combineaccessrules="false" kind="src" path="/WangGDX-core"/>
 	<classpathentry combineaccessrules="false" kind="src" path="/BuildGDX-lwjgl2"/>
 	<classpathentry kind="output" path="bin"/>
 </classpath>

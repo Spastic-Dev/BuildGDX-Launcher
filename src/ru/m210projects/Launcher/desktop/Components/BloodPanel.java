@@ -1,5 +1,6 @@
 //This file is part of BuildGDX.
-//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//Copyright (C) 2017-2020  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//                         fgsfds
 //
 //BuildGDX is free software: you can redistribute it and/or modify
 //it under the terms of the GNU General Public License as published by
@@ -16,18 +17,30 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
+import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
+import java.util.Objects;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JTextField;
+import javax.swing.event.PopupMenuEvent;
+import javax.swing.event.PopupMenuListener;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
+import ru.m210projects.Launcher.desktop.CheckFiles;
+import ru.m210projects.Launcher.desktop.ComboItem;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.WinReg;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -35,46 +48,179 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 public class BloodPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField pathB;
-	private JButton launchB;
+	private JTextField pathField;
+	private JButton launchButton;
 	private JLauncher main;
+	private JComboBox<ComboItem> gameFoldersList;
+	private JLabel messageField = new JLabel(); 
+	private boolean isPortable;
+	private boolean Init = false;
+	private boolean initialized = false;
 	
-	public BloodPanel(JLauncher main, BloodEntry entry) {
+	public BloodPanel(JLauncher main, BloodEntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 	
 	public void init()
 	{
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
+		
+		if (Main.isWindows & !isPortable) {
+		
+		gameFoldersList = new JComboBox<ComboItem>();
+		
+			final BuildConfig cfg = entry.getConfig();	
+			final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path );
+			if (cfg.path != null ) { gameFoldersList.addItem(cfgPath); }
+			
+			PopupMenuListener popupMenuListener = new PopupMenuListener() {
 
-		pathB = new JTextField();
-		pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
-		pathB.setEditable(false);
-		add(pathB, "cell 0 0,grow");
-		pathB.setColumns(10);
+			@Override
+			public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
+			
+			if (!Init) {
+			int count = 0;
+			while (count < 6) { 
+				
+				String regPath = null, regKey = null, pathToGame = null, label = null;
+				
+				switch (count) {
+				case 0: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030"; //OUWB Steam
+						regKey = "InstallLocation";
+						label = "[OUWB Steam] ";
+						break;
+						
+				case 1: regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD"; //OUWB GOG x64
+						regKey = "PATH";
+						label = "[OUWB GOG] ";
+						break;
+						
+				case 2: regPath = "HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD"; //OUWB GOG x64
+						regKey = "PATH";
+						label = "[OUWB GOG] ";
+						break;
+						
+				case 3: regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750"; //FS Steam
+						regKey = "InstallLocation";
+						label = "[FS Steam] ";
+						break;
+						
+				case 4: regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660"; //FS GOG x64
+						regKey = "path";
+						label = "[FS GOG] ";
+						break;
+						
+				case 5: regPath = "HKLM\\Software\\GOG.com\\Games\\1374469660"; //FS GOG
+						regKey = "path";
+						label = "[FS GOG] ";
+						break;
+				}	
+				
+				pathToGame = (WinReg.getRegKey(regPath,regKey));	
+				
+				if ( pathToGame != null && new File(pathToGame).exists() ) {
+					if (!pathToGame.endsWith("\\")) pathToGame = pathToGame + "\\";
+					if ( Objects.equals(pathToGame, cfg.path )) {
+						gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
+						gameFoldersList.removeItem(cfgPath);}
+					else { gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame)); }
+				}
+				count++;
+				Init = true;
+				};
+			
+				}}
 
+				@Override
+				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {}
+
+				@Override
+				public void popupMenuCanceled(PopupMenuEvent e) {}
+			};
+			
+			gameFoldersList.addPopupMenuListener(popupMenuListener);
+			
+			gameFoldersList.addActionListener (new ActionListener () {
+			    public void actionPerformed(ActionEvent e) {
+			    	
+			    	path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
+			    	
+			    	CheckFiles result = entry.checkResources(path, true);
+					boolean access = result.getValue();
+					messageField.setText(result.getLabel());
+					entry.getConfig().path = path;
+					startButtonStatus(access);
+			    	
+			    }
+			});
+			
+			BoundsPopupMenuListener listener =
+				    new BoundsPopupMenuListener(true, false);
+			gameFoldersList.addPopupMenuListener( listener );
+			gameFoldersList.setPrototypeDisplayValue(new ComboItem("",""));
+		
+		add(gameFoldersList, "cell 0 0,grow");
+		
+		}		
+		
+		else {
+			pathField = new JTextField();
+			pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
+			pathField.setEditable(false);
+			add(pathField, "cell 0 0,grow");
+			pathField.setColumns(10);
+		}
+		
 		JButton browseTW = new JButton("...");
+		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
-				pathB.setText(path);  
+
+				if (Main.isWindows) { ComboItem addedPath;
+										gameFoldersList.addItem( addedPath = new ComboItem(path, path));
+										gameFoldersList.setSelectedItem(addedPath);}
+				if (Main.isWindows == false) { pathField.setText(path); }				
+
+		    	CheckFiles result = entry.checkResources(path, true);
+				boolean access = result.getValue();
+				messageField.setText(result.getLabel());
 				
-				boolean access = entry.checkResources(path, true);
 				if(access) entry.getConfig().path = path;
 				
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 1 0,grow");
+		if ( !isPortable ) add(browseTW, "cell 2 0,grow");
 
-		launchB = new JButton();
-		launchB.addActionListener(new ActionListener() {
+		JButton openGF = new JButton();
+		openGF.setToolTipText("Open folder");
+		openGF.setIcon(new ImageIcon("res/Games/iconopen.png"));
+		openGF.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {			
+						
+						try {
+							if (Main.isWindows) { Runtime.getRuntime().exec("explorer " + path);}
+							else { Desktop.getDesktop().open(new File(path)); }
+						} catch (IOException e1) {
+							e1.printStackTrace();
+						}					
+			}
+		});
+		add(openGF, "cell 3 0,grow");		
+		
+		add(messageField, "cell 0 1 4, grow");
+		messageField.setVerticalAlignment(JLabel.TOP);
+		
+		launchButton = new JButton();
+		launchButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				launchB.setText("Loading...");
-				launchB.setEnabled(false);
+				launchButton.setText("Loading...");
+				launchButton.setEnabled(false);
 				
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
@@ -83,31 +229,39 @@ public class BloodPanel extends GamePanel {
 				});
 			}
 		});
-		add(launchB, "cell 0 2 2 1,grow");
+		add(launchButton, "cell 0 3 3 1,grow");
 		
 //		JButton launchBloodCP = new JButton("Launch Cryptic Passage standalone");
 //		this.add(launchBloodCP, "cell 0 3 2 1,grow");
 		
-		add(new SettingsButton(main, entry, null, "Settings"), "cell 0 2,alignx right,growy");
+		add(new SettingsButton(main, entry, null, "Settings"), "cell 3 3,alignx right,growy");
 	}
-
+	
 	@Override
-	public void update() {
+	public void update() {	
+		
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
-		pathB.setText(path);
-		startButtonStatus(entry.checkResources(path, false));
+		
+		if (!initialized) {
+    	CheckFiles result = entry.checkResources(path, true);
+		boolean access = result.getValue();
+		if (result.getLabel() != null) messageField.setText(result.getLabel());
+		
+		startButtonStatus(access);
+		if ( !Main.isWindows || isPortable ) pathField.setText(path);
+		initialized = true; }
 	}
 	
 	public void startButtonStatus(boolean access)
 	{
-		launchB.setEnabled(access);
+		launchButton.setEnabled(access);
 		if(access) {
 			if(((BloodEntry)entry).isDemo)
-				launchB.setText("Play " + entry.appname + " Demo");
-			else launchB.setText("Play " + entry.appname);
-			launchB.requestFocus();
+				launchButton.setText("Play " + entry.getResourceName() + " Demo");
+			else launchButton.setText("Play " + entry.getResourceName());
+			//launchButton.requestFocus();
 		}
-		else launchB.setText(entry.getResourceName() + " resources not found!");
+		else launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
 }

@@ -16,17 +16,17 @@
 
 package ru.m210projects.Launcher.desktop;
 
-import static ru.m210projects.Launcher.desktop.Main.*;
+import static ru.m210projects.Launcher.desktop.Main.headerPath;
+import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.HashMap;
 
-import javax.swing.Box;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import javax.swing.border.EmptyBorder;
+import javax.swing.SwingConstants;
 import javax.swing.border.EtchedBorder;
 
 import net.miginfocom.swing.MigLayout;
@@ -37,10 +37,14 @@ import ru.m210projects.Launcher.desktop.Components.FramePanel;
 import ru.m210projects.Launcher.desktop.Components.GamePanel;
 import ru.m210projects.Launcher.desktop.Components.ImagePanel;
 import ru.m210projects.Launcher.desktop.Components.LSPPanel;
+import ru.m210projects.Launcher.desktop.Components.NamPanel;
 import ru.m210projects.Launcher.desktop.Components.PSPanel;
 import ru.m210projects.Launcher.desktop.Components.RRPanel;
+import ru.m210projects.Launcher.desktop.Components.RRRAPanel;
+import ru.m210projects.Launcher.desktop.Components.SWPanel;
 import ru.m210projects.Launcher.desktop.Components.Settings;
 import ru.m210projects.Launcher.desktop.Components.TekwarPanel;
+import ru.m210projects.Launcher.desktop.Components.WH2Panel;
 import ru.m210projects.Launcher.desktop.Components.WHPanel;
 import ru.m210projects.Launcher.desktop.Components.Buttons.AboutButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.FrameButton;
@@ -51,9 +55,13 @@ import ru.m210projects.Launcher.desktop.GameEntries.DisabledEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.LSPEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.NamEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
+import ru.m210projects.Launcher.desktop.GameEntries.RRRAEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class JLauncher extends JFrame {
@@ -68,6 +76,8 @@ public class JLauncher extends JFrame {
 	
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
+	
+	public boolean isPortable = true;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
@@ -86,7 +96,7 @@ public class JLauncher extends JFrame {
 
 		HeaderLogo = new JPanel();
 		HeaderLogo.setBorder(null);
-		add(HeaderLogo, "cell 0 0 2 1,grow");
+		add(HeaderLogo, "cell 1 0 2 1,grow");
 		HeaderLogo.setLayout(cl_HeaderLogo);
 		
 		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/" + headerPath + "/headerbuild.png")), "logoBuild");
@@ -101,18 +111,21 @@ public class JLauncher extends JFrame {
 		RightPanel.setBorder(new EtchedBorder(EtchedBorder.LOWERED, null, null));
 		RightPanel.setLayout(cl_RightPanel);
 		
-		Box buttons = Box.createVerticalBox();
-		buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
+		JPanel buttons = new JPanel();
+		//buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
+		buttons.setLayout(new MigLayout("", "[fill]", ""));
 		
 		for(int i = 0; i < entry.length; i++) {
 			GameButton b = new GameButton(this, i);
-			b.setToolTipText(entry[i].appname);
+			//b.setToolTipText(entry[i].appname);
 			buttonLinker.put(entries[i], b);
 			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			if(portableEntry == -1) {
-				buttons.add(b);
-				if(entry.length > 4 && i != entry.length - 1)
-					buttons.add(Box.createVerticalGlue());
+				if (i != 0) { buttons.add(b, "cell 0 " + (i-1) );
+							b.setHorizontalAlignment(SwingConstants.LEFT);}
+				isPortable = false;
+				/*if(entry.length > 4 && i != entry.length - 1)
+					buttons.add(Box.createVerticalGlue());*/
 			}
 		}
 
@@ -122,25 +135,33 @@ public class JLauncher extends JFrame {
 		
 		add(RightPanel, "cell 1 1,grow");
 
-		add(buttons, "cell 0 1,grow");
+		if(portableEntry == -1) {add(buttons, "cell 0 0,grow"); }
 	}
 	
 	public FramePanel buildPanel(GameEntry entry)
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
-			return new TekwarPanel(this, (TekwarEntry) entry);
+			return new TekwarPanel(this, (TekwarEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(WHEntry.class))
-			return new WHPanel(this, (WHEntry) entry);
+			return new WHPanel(this, (WHEntry) entry, isPortable);
+		if(entry.getClass().getSuperclass().equals(WH2Entry.class))
+			return new WH2Panel(this, (WH2Entry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(BloodEntry.class))
-			return new BloodPanel(this, (BloodEntry) entry);
+			return new BloodPanel(this, (BloodEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(DukeEntry.class))
-			return new DukePanel(this, (DukeEntry) entry);
+			return new DukePanel(this, (DukeEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(RREntry.class))
-			return new RRPanel(this, (RREntry) entry);
+			return new RRPanel(this, (RREntry) entry, isPortable);
+		if(entry.getClass().getSuperclass().equals(RRRAEntry.class))
+			return new RRRAPanel(this, (RRRAEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(PSlaveEntry.class))
-			return new PSPanel(this, (PSlaveEntry) entry);
+			return new PSPanel(this, (PSlaveEntry) entry, isPortable);
 		if(entry.getClass().getSuperclass().equals(LSPEntry.class))
-			return new LSPPanel(this, (LSPEntry) entry);
+			return new LSPPanel(this, (LSPEntry) entry, isPortable);
+		if(entry.getClass().getSuperclass().equals(SWEntry.class))
+			return new SWPanel(this, (SWEntry) entry, isPortable);
+		if(entry.getClass().getSuperclass().equals(NamEntry.class))
+			return new NamPanel(this, (NamEntry) entry, isPortable);
 
 		if(entry.getClass().getSuperclass().equals(DisabledEntry.class)) {
 			GameButton button = buttonLinker.get(entry);

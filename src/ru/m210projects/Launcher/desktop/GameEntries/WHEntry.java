@@ -1,15 +1,11 @@
 package ru.m210projects.Launcher.desktop.GameEntries;
 
-import static ru.m210projects.Build.Strhandler.toLowerCase;
 import static ru.m210projects.Launcher.desktop.Main.appversion;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
-import java.io.File;
 import java.net.URL;
-import java.util.HashMap;
 
-import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Witchaven.Config;
@@ -54,7 +50,7 @@ public abstract class WHEntry extends GameEntry {
 		return "Witchaven";
 	}
 	
-	public ResFile[] getWH2ResourceFiles() {
+	/*public ResFile[] getWH2ResourceFiles() {
 		ResFile[] resources = { 
 			new ResFile("f_songs"), 
 			new ResFile("w_songs"), 
@@ -65,7 +61,7 @@ public abstract class WHEntry extends GameEntry {
 			new ResFile("level1.map"),
 		};
 		return resources;
-	}
+	}*/
 
 	@Override
 	public ResFile[] getResourceFiles() {
@@ -81,7 +77,7 @@ public abstract class WHEntry extends GameEntry {
 		return resources;
 	}
 	
-	@Override
+	/*@Override
 	public boolean checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
@@ -122,7 +118,7 @@ public abstract class WHEntry extends GameEntry {
 		}
 
 		return found;
-	}
+	}*/
 
 	@Override
 	public BuildConfig buildConfig(String path) {

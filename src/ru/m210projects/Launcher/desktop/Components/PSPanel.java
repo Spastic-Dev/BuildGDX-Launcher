@@ -16,16 +16,21 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
+import java.awt.Desktop;
 import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.IOException;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
+import javax.swing.JLabel;
 import javax.swing.JTextField;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
@@ -35,46 +40,73 @@ import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 public class PSPanel extends GamePanel {
 
 	private static final long serialVersionUID = 1L;
-	private JTextField pathB;
-	private JButton launchB;
+	private JTextField pathField;
+	private JButton launchButton;
 	private JLauncher main;
+	private JLabel messageField = new JLabel(); 
+	private boolean isPortable;
+	private boolean initialized = false;
 	
-	public PSPanel(JLauncher main, PSlaveEntry entry) {
+	public PSPanel(JLauncher main, PSlaveEntry entry, boolean isPortable) {
 		super(entry);
 		this.main = main;
+		this.isPortable = isPortable;
 	}
 	
 	public void init()
 	{
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
-		pathB = new JTextField();
-		pathB.setToolTipText("Path to " + entry.getResourceName() + " files");
-		pathB.setEditable(false);
-		add(pathB, "cell 0 0,grow");
-		pathB.setColumns(10);
+		pathField = new JTextField();
+		pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
+		pathField.setEditable(false);
+		add(pathField, "cell 0 0,grow");
+		pathField.setColumns(10);
 
 		JButton browseTW = new JButton("...");
+		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(), entry.getIcon16());
 				if(f != null)
 					path = f.getAbsolutePath() + File.separator;
-				pathB.setText(path);  
+				pathField.setText(path);  
 				
-				boolean access = entry.checkResources(path, true);
-				if(access) entry.getConfig().path = path;
+				CheckFiles result = entry.checkResources(path, true);
+				boolean access = result.getValue();
+				messageField.setText(result.getLabel());
+				
+				entry.getConfig().path = path;
 				
 				startButtonStatus(access);
 			}
 		});
-		add(browseTW, "cell 1 0,grow");
+		if ( !isPortable ) add(browseTW, "cell 1 0,grow");
 
-		launchB = new JButton();
-		launchB.addActionListener(new ActionListener() {
+		JButton openGF = new JButton();
+		openGF.setToolTipText("Open folder");
+		openGF.setIcon(new ImageIcon("res/Games/iconopen.png"));
+		openGF.addActionListener(new ActionListener() {
+			public void actionPerformed(ActionEvent e) {			
+						
+						try {
+							if (System.getProperty("os.name").startsWith("Windows")) { Runtime.getRuntime().exec("explorer " + path);}
+							else { Desktop.getDesktop().open(new File(path)); }
+						} catch (IOException e1) {
+							e1.printStackTrace();
+						}					
+			}
+		});
+		add(openGF, "cell 2 0,grow");
+		
+		add(messageField, "cell 0 1 4, grow");
+		messageField.setVerticalAlignment(JLabel.TOP);
+
+		launchButton = new JButton();
+		launchButton.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				launchB.setText("Loading...");
-				launchB.setEnabled(false);
+				launchButton.setText("Loading...");
+				launchButton.setEnabled(false);
 				
 				EventQueue.invokeLater(new Runnable() {
 					public void run() {
@@ -83,27 +115,34 @@ public class PSPanel extends GamePanel {
 				});
 			}
 		});
-		add(launchB, "cell 0 2 2 1,grow");
+		add(launchButton, "cell 0 3 2 1,grow");
 
-		add(new SettingsButton(main, entry, null, "Settings"), "cell 0 2,alignx right,growy");
+		add(new SettingsButton(main, entry, null, "Settings"), "cell 2 3,alignx right,growy");
 	}
 
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
-		pathB.setText(path);
-		startButtonStatus(entry.checkResources(path, false));
+		
+		if (!initialized) {
+		CheckFiles result = entry.checkResources(path, true);
+		boolean access = result.getValue();
+		messageField.setText(result.getLabel());		
+		
+		pathField.setText(path);
+		startButtonStatus(access);
+		initialized = true; }
 	}
 	
 	public void startButtonStatus(boolean access)
 	{
-		launchB.setEnabled(access);
+		launchButton.setEnabled(access);
 		if(access) {
-			launchB.setText("Play " + entry.appname);
-			launchB.requestFocus();
+			launchButton.setText("Play " + entry.getResourceName());
+			launchButton.requestFocus();
 		}
-		else launchB.setText(entry.getResourceName() + " resources not found!");
+		else launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
 
 }

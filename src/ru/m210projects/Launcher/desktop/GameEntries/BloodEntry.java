@@ -29,6 +29,7 @@ import ru.m210projects.Blood.Main;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 
 public abstract class BloodEntry extends GameEntry {
 
@@ -90,16 +91,18 @@ public abstract class BloodEntry extends GameEntry {
 	}
 	
 	@Override
-	public boolean checkResources(String path, boolean errorMessage) {
+	public CheckFiles checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
 		File[] fList = directory.listFiles();
 		if(fList == null)
-			return false;
+			return new CheckFiles(false, null);
 		
 		HashMap<String, File> filesMap = new HashMap<String, File>();
 		for (File file : fList) 
 			filesMap.put(toLowerCase(file.getName()), file);
+		
+		String missingFiles = "<html>";
 		
 		isDemo = false;
 		boolean found = true;
@@ -107,27 +110,24 @@ public abstract class BloodEntry extends GameEntry {
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) 
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
-				break;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
 		}
-		if(found) return true;
+		if(found) return new CheckFiles(true, null);
 		
-		if(errorMessage) 
-			Console.Println(appname + ": trying to find demo version");
+		if(errorMessage) Console.Println(appname + ": trying to find demo version");
 		isDemo = found = true;
 		resources = getDemoResource();
-		for (int i = 0; i < resources.length; i++) {
+		for (int i = 0; i < resources.length; i++ ) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) 
-					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
-				break;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
 			}
+			
 		}
-
-		return found;
+		if(found) return new CheckFiles(true, null);
+		else return new CheckFiles(false, missingFiles + "</html>");
 	}
 
 	@Override

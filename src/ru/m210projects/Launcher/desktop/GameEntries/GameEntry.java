@@ -26,6 +26,7 @@ import java.util.HashMap;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 
 public abstract class GameEntry {
 	
@@ -80,29 +81,39 @@ public abstract class GameEntry {
         return homePath;
     }
 	
-	public boolean checkResources(String path, boolean errorMessage) {
+	public CheckFiles checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
 		
 		File[] fList = directory.listFiles();
 		if(fList == null)
-			return false;
+			return new CheckFiles(false, null);
 		
 		HashMap<String, File> filesMap = new HashMap<String, File>();
 		for (File file : fList) 
 			filesMap.put(toLowerCase(file.getName()), file);
 		
+		/*ResFile[] resources = getResourceFiles();
+			for (int i = 0; i < resources.length; i++) {
+				if (filesMap.get(resources[i].name) == null) {
+					if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					return new CheckFiles(false,resources[i].name.toUpperCase() + " is missing");
+				}
+			}*/
+		
+		String missingFiles = "<html>";
+		boolean filesFound = true;
+		
 		ResFile[] resources = getResourceFiles();
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
-				if(errorMessage) 
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
-				return false;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
+				filesFound = false;
 			}
 		}
-
-		return true;
+		if (filesFound == false) return new CheckFiles(false,missingFiles + "</html>");
+		else return new CheckFiles(true, null);
 	}
-
 	
 	public BuildConfig getConfig()
 	{

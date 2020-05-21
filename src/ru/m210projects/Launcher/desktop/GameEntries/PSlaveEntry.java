@@ -69,6 +69,8 @@ public abstract class PSlaveEntry extends GameEntry {
 	public String[] getIcons() {
 		String icons[] = {
 			iconPath + "/PS/ps16.png",
+			iconPath + "/PS/ps32.png",
+			iconPath + "/PS/ps128.png",
 		};
 		
 		return icons;
