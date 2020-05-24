@@ -35,6 +35,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
+import ru.m210projects.Launcher.desktop.GetSteamLibraries;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.WinReg;
@@ -83,7 +84,7 @@ public class RRPanel extends GamePanel {
 					if (!Init) {
 
 						int count = 0;
-						while (count < 3) {
+						while (count < 2) {
 
 							String regPath = null, regKey = null, pathToGame = null, label = null;
 
@@ -100,23 +101,23 @@ public class RRPanel extends GamePanel {
 								label = "[GOG] ";
 								break;
 
-							case 2:
+							/*case 2:
 								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 565550"; // RR
 																																// Steam
 								regKey = "InstallLocation";
 								label = "[Steam] ";
-								break;
+								break;*/
 							}
 
 							pathToGame = (WinReg.getRegKey(regPath, regKey));
 
 							if (pathToGame != null && new File(pathToGame).exists()) {
 
-								switch (count) {
+								/*switch (count) {
 								case 2:
 									pathToGame += "\\Redneck\\";
 									break;
-								}
+								}*/
 
 								if (!pathToGame.endsWith("\\"))
 									pathToGame = pathToGame + "\\";
@@ -128,20 +129,30 @@ public class RRPanel extends GamePanel {
 								}
 							}
 							count++;
-							Init = true;
 						}
-						;
 
+						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
+
+							ComboItem path = new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Redneck Rampage\\Redneck\\", "[Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Redneck Rampage\\Redneck\\");
+
+							if (new File(path.getValue()).exists()) {
+
+								if (Objects.equals(path.getValue(), cfg.path)) {
+									gameFoldersList.insertItemAt(path, 0);
+									gameFoldersList.removeItem(cfgPath);
+								}
+								else gameFoldersList.addItem(path);
+							}
+						}
+						Init = true;
 					}
 				}
 
 				@Override
-				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
-				}
+				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) { }
 
 				@Override
-				public void popupMenuCanceled(PopupMenuEvent e) {
-				}
+				public void popupMenuCanceled(PopupMenuEvent e) { }
 			};
 
 			gameFoldersList.addPopupMenuListener(popupMenuListener);
@@ -233,7 +244,7 @@ public class RRPanel extends GamePanel {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
 		openButton.update(path);
-		
+
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
 			boolean access = result.getValue();
