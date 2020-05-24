@@ -96,7 +96,7 @@ public class DirectoryBrowser extends JDialog {
 
 		this.setTitle("Select " + name + " folder");
 		this.setIconImage(icon);
-		this.setResizable(false);
+		this.setResizable(true);
 
 		List<String> pathtree = new ArrayList<String>();
 		pathList(path, pathtree);
