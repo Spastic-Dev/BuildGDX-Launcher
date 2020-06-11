@@ -16,6 +16,7 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
+import java.awt.Dimension;
 import java.awt.Frame;
 import java.awt.Image;
 import java.awt.Point;
@@ -173,8 +174,9 @@ public class DirectoryBrowser extends JDialog {
 		});
 		this.add(bt2, "cell 0 1,alignx right");
 
+		this.setMinimumSize(new Dimension(300, 300));
 		this.pack();
-		
+
 		Point p = f.getLocation();
 		this.setLocation(p.x + (f.getWidth() - this.getWidth()) / 2, p.y + (f.getHeight() - this.getHeight()) / 2);
 	}
