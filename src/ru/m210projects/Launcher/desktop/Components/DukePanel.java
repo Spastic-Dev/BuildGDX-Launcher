@@ -102,7 +102,7 @@ public class DukePanel extends GamePanel {
 							}
 						}
 
-						int count = 3;
+						int count = 1;
 						while (count < 9) {
 
 							String regPath = null, regKey = null, pathToGame = null, label = null;
@@ -112,19 +112,19 @@ public class DukePanel extends GamePanel {
 								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 434050"; // 20th Anniversary Steam
 								regKey = "InstallLocation";
 								label = "[WT Steam] ";
-								break;
+								break;*/
 
 							case 1:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 225140"; // Megaton Steam
+								regPath = "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1"; // Zoom x64
 								regKey = "InstallLocation";
-								label = "[Megaton Steam] ";
+								label = "[Zoom] ";
 								break;
 
 							case 2:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 359850"; // 3DR Anthology Steam
+								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1"; // Zoom
 								regKey = "InstallLocation";
-								label = "[3DRA Steam] ";
-								break;*/
+								label = "[Zoom] ";
+								break;
 
 							case 3:
 								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGDUKE3D"; // GOG
