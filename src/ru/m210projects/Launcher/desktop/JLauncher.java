@@ -67,16 +67,16 @@ import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 public class JLauncher extends JFrame {
 
 	private static final long serialVersionUID = 1L;
-	
+
 	private CardLayout cl_HeaderLogo;
 	private CardLayout cl_RightPanel;
 	private JPanel RightPanel, HeaderLogo;
 	public Settings settingsPanel;
 	public AboutButton about;
-	
+
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
-	
+
 	public boolean isPortable = true;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
@@ -86,35 +86,35 @@ public class JLauncher extends JFrame {
 		setLayout(new MigLayout("", "[][grow 1]", "[::100px,fill][grow,top][bottom]"));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/" + iconPath + "/build32.png")));
-	
+
 		this.entries = entry;
 		buttonLinker = new HashMap<GameEntry, GameButton>(entry.length);
-		
+
 		// Logos
-		
+
 		cl_HeaderLogo = new CardLayout();
 
 		HeaderLogo = new JPanel();
 		HeaderLogo.setBorder(null);
 		add(HeaderLogo, "cell 1 0 2 1,grow");
 		HeaderLogo.setLayout(cl_HeaderLogo);
-		
+
 		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/" + headerPath + "/headerbuild.png")), "logoBuild");
 		for(int i = 0; i < entry.length; i++)
 			HeaderLogo.add(new ImagePanel(entry[i].getLogo()), "logo " + i);
 		HeaderLogo.setPreferredSize(new Dimension(380, 100));
 
 		// Right Panel
-		
+
 		cl_RightPanel = new CardLayout();
 		RightPanel = new JPanel();
 		RightPanel.setBorder(new EtchedBorder(EtchedBorder.LOWERED, null, null));
 		RightPanel.setLayout(cl_RightPanel);
-		
+
 		JPanel buttons = new JPanel();
 		//buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
 		buttons.setLayout(new MigLayout("", "[fill]", ""));
-		
+
 		for(int i = 0; i < entry.length; i++) {
 			GameButton b = new GameButton(this, i);
 			//b.setToolTipText(entry[i].appname);
@@ -132,12 +132,12 @@ public class JLauncher extends JFrame {
 		RightPanel.add(settingsPanel = new Settings(this, portableEntry != -1 ? entries[portableEntry] : null), "Settings");
 		RightPanel.add(new About(), "About");
 		add(about = new AboutButton(this, "logoBuild", "About"), "cell 1 2,alignx right,growy");
-		
+
 		add(RightPanel, "cell 1 1,grow");
 
 		if(portableEntry == -1) {add(buttons, "cell 0 0,grow"); }
 	}
-	
+
 	public FramePanel buildPanel(GameEntry entry)
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
@@ -168,15 +168,17 @@ public class JLauncher extends JFrame {
 			button.setEnabled(false);
 			return new GamePanel(entry) {
 				private static final long serialVersionUID = 1L;
+				@Override
 				public void init() {}
+				@Override
 				public void update() {}
 			};
 		}
-		
+
 		System.err.println("GamePanel not found for " + entry.appname);
 		return null;
 	}
-	
+
 	public void showPanel(FrameButton button)
 	{
 		button.requestFocus();
@@ -189,7 +191,7 @@ public class JLauncher extends JFrame {
 			about.setAction(true);
 		else about.setAction(false);
 	}
-	
+
 	public void showEntry(GameEntry entry)
 	{
 		if(entry == null)
@@ -200,11 +202,11 @@ public class JLauncher extends JFrame {
 		button.requestFocus();
 		cl_RightPanel.show(RightPanel, button.panelName);
 		cl_HeaderLogo.show(HeaderLogo, button.logoName);
-		
+
 		about.setEntry(entry);
 		about.setAction(false);
 	}
-	
+
 	public void start()
 	{
 		pack();
