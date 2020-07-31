@@ -43,6 +43,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.LSPEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.NamEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RREntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RRRAEntry;
@@ -53,7 +54,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.14";
+	public static String appversion = "v1.15";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
 	public static final boolean isWindows = System.getProperty("os.name").startsWith("Windows");
@@ -68,24 +69,18 @@ public class Main {
 						launchPort(args, gamePath, this);
 					}
 				},
-				new BloodEntry() {
-					@Override
-					public void startGame(String gamePath) {
-						launchPort(args, gamePath, this);
-					}
-				},
 				new DukeEntry() {
 					@Override
 					public void startGame(String gamePath) {
 						launchPort(args, gamePath, this);
 					}
 				},
-				/*new NamEntry() {
+				new NamEntry() {
 					@Override
 					public void startGame(String gamePath) {
 						launchPort(args, gamePath, this);
 					}
-				},*/
+				},
 				new SWEntry() {
 					@Override
 					public void startGame(String gamePath) {

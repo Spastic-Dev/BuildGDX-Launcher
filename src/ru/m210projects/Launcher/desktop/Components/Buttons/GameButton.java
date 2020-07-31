@@ -27,38 +27,28 @@ import javax.swing.JButton;
 import ru.m210projects.Launcher.desktop.JLauncher;
 
 public class GameButton extends JButton {
-	
+
 	private static final long serialVersionUID = 1L;
-	
+
 	public String logoName, panelName;
 
 	public GameButton(final JLauncher main, final int num)
 	{
-		this.logoName = "logo " + num; 
+		this.logoName = "logo " + num;
 		this.panelName = "panel " + num;
-		
-		switch (num) {
-			case 1: setText("Blood"); break;
-			case 2: setText("Duke Nukem 3D"); break;
-			case 3: setText("Shadow Warrior"); break;
-			case 4: setText("Redneck Rampage"); break;
-			case 5: setText("RR Rides Again"); break;
-			case 6: setText("Powerslave"); break;
-			case 7: setText("TekWar"); break;
-			case 8: setText("Witchaven"); break;
-			case 9: setText("Witchaven II"); break;
-			case 10: setText("Seven Paladins"); break;
-		}
-		
+
+		setText(main.entries[num].getName());
+
 		URL icon = main.entries[num].getIcon16();
 		if(icon != null)
 			setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(icon)));
-		
+
 		addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent e) {
 				main.showEntry(main.entries[num]);
 			}
 		});
 	}
-	
+
 }

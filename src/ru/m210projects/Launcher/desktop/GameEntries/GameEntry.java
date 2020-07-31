@@ -29,13 +29,13 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 
 public abstract class GameEntry {
-	
+
 	public final String appname;
 	public final String sversion;
-	
+
 	protected BuildConfig currentConfig;
 	protected String homePath;
-	
+
 	protected static String currentPath;
 
 	public GameEntry(String appname, String sversion)
@@ -43,21 +43,21 @@ public abstract class GameEntry {
 		this.appname = appname;
 		this.sversion = sversion;
 	}
-	
+
 	public abstract URL getLogo();
-	
+
 	public abstract URL getIcon16();
 
 	public abstract String getResourceName();
-	
+
 	public abstract ResFile[] getResourceFiles();
-	
+
 	public abstract String[] getIcons();
-	
+
 	public static String getDirPath() {
 		if(currentPath != null)
 			return currentPath;
-		
+
 		currentPath = System.getProperty("user.dir") + File.separator;
 		String OS = System.getProperty("os.name");
 		if ((OS.indexOf("nix") >= 0 || OS.indexOf("nux") >= 0 || OS.indexOf("aix") > 0)) {
@@ -72,26 +72,26 @@ public abstract class GameEntry {
 	public String getHomePath() {
 		if(homePath != null)
 			return homePath;
-		
+
 		homePath = System.getProperty("user.home") + File.separator + "M210Projects" + File.separator + appname + File.separator;
 		File f = new File(homePath);
-        if(!f.exists() && !f.mkdirs() && !f.isDirectory()) 
+        if(!f.exists() && !f.mkdirs() && !f.isDirectory())
         	Console.Println("Can't create path \"" + homePath + '"', OSDTEXT_RED);
-            
+
         return homePath;
     }
-	
+
 	public CheckFiles checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
-		
+
 		File[] fList = directory.listFiles();
 		if(fList == null)
 			return new CheckFiles(false, null);
-		
+
 		HashMap<String, File> filesMap = new HashMap<String, File>();
-		for (File file : fList) 
+		for (File file : fList)
 			filesMap.put(toLowerCase(file.getName()), file);
-		
+
 		/*ResFile[] resources = getResourceFiles();
 			for (int i = 0; i < resources.length; i++) {
 				if (filesMap.get(resources[i].name) == null) {
@@ -99,10 +99,10 @@ public abstract class GameEntry {
 					return new CheckFiles(false,resources[i].name.toUpperCase() + " is missing");
 				}
 			}*/
-		
+
 		String missingFiles = "<html>";
 		boolean filesFound = true;
-		
+
 		ResFile[] resources = getResourceFiles();
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
@@ -114,25 +114,29 @@ public abstract class GameEntry {
 		if (filesFound == false) return new CheckFiles(false,missingFiles + "</html>");
 		else return new CheckFiles(true, null);
 	}
-	
+
 	public BuildConfig getConfig()
 	{
 		if(currentConfig == null) {
 			buildConfig(getHomePath());
 		}
-		
+
 		return currentConfig;
 	}
-	
+
 	public void setConfig(BuildConfig cfg)
 	{
 		currentConfig = cfg;
 	}
-	
+
+	public String getName() {
+		return getResourceName();
+	}
+
 	public abstract BuildConfig buildConfig(String path);
-	
+
 	public abstract BuildGame getGame(String[] args);
-	
+
 	public abstract void startGame(String gamePath);
 
 }

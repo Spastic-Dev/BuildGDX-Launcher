@@ -40,7 +40,7 @@ public abstract class LSPEntry extends GameEntry {
 	public URL getIcon16() {
 		return this.getClass().getResource("/" +iconPath + "/Lot7P/lot7p16.png");
 	}
-	
+
 	@Override
 	public String[] getIcons() {
 		String icons[] = {
@@ -48,7 +48,7 @@ public abstract class LSPEntry extends GameEntry {
 				iconPath + "/Lot7P/lot7p32.png",
 				iconPath + "/Lot7P/lot7p128.png",
 			};
-			
+
 			return icons;
 	}
 
@@ -58,13 +58,18 @@ public abstract class LSPEntry extends GameEntry {
 	}
 
 	@Override
+	public String getName() {
+		return "Seven Paladins";
+	}
+
+	@Override
 	public ResFile[] getResourceFiles() {
-		ResFile[] resources = { 	
-			new ResFile("l0art000.dat"), 
+		ResFile[] resources = {
+			new ResFile("l0art000.dat"),
 			new ResFile("l1art000.dat"),
 			new ResFile("lmart000.dat"),
-			new ResFile("palette.dat"), 
-			new ResFile("tables.dat") 
+			new ResFile("palette.dat"),
+			new ResFile("tables.dat")
 		};
 		return resources;
 	}

@@ -121,8 +121,10 @@ public class JLauncher extends JFrame {
 			buttonLinker.put(entries[i], b);
 			RightPanel.add(buildPanel(entry[i]), "panel " + i);
 			if(portableEntry == -1) {
-				if (i != 0) { buttons.add(b, "cell 0 " + (i-1) );
-							b.setHorizontalAlignment(SwingConstants.LEFT);}
+
+				buttons.add(b, "cell 0 " + i );
+				b.setHorizontalAlignment(SwingConstants.LEFT);
+
 				isPortable = false;
 				/*if(entry.length > 4 && i != entry.length - 1)
 					buttons.add(Box.createVerticalGlue());*/

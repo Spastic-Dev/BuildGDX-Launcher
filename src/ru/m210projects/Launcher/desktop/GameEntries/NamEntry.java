@@ -32,7 +32,7 @@ public abstract class NamEntry extends GameEntry {
 	public NamEntry() {
 		super("NamGDX", appversion);
 	}
-	
+
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headernam.png");
@@ -50,15 +50,15 @@ public abstract class NamEntry extends GameEntry {
 
 	@Override
 	public ResFile[] getResourceFiles() {
-		ResFile[] resources = { 	
+		ResFile[] resources = {
 			new ResFile("nam.grp"),
 			new ResFile("game.con")
 		};
 		return resources;
 	}
-	
+
 	public ResFile[] getNapalmFiles() {
-		ResFile[] resources = { 	
+		ResFile[] resources = {
 			new ResFile("napalm.grp"),
 			new ResFile("game.con")
 		};
@@ -69,10 +69,10 @@ public abstract class NamEntry extends GameEntry {
 	public String[] getIcons() {
 		String icons[] = {
 			iconPath + "/Nam/nam16.png",
-			iconPath + "/Nam/nam32.png",
-			iconPath + "/Nam/nam128.png",
+//			iconPath + "/Nam/nam32.png",
+//			iconPath + "/Nam/nam128.png",
 		};
-		
+
 		return icons;
 	}
 
@@ -83,6 +83,6 @@ public abstract class NamEntry extends GameEntry {
 
 	@Override
 	public BuildGame getGame(String[] args) {
-		return new Main(getConfig(), appname, sversion, true);
+		return new Main(getConfig(), appname, sversion, 1, true);
 	}
 }
