@@ -136,32 +136,32 @@ public class JLauncher extends JFrame {
 		if(portableEntry == -1) {add(buttons, "cell 0 0,grow"); }
 	}
 
-	public FramePanel buildPanel(GameEntry entry, boolean isPortable)
+	private FramePanel buildPanel(GameEntry entry, boolean isPortable)
 	{
-		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
+		if(entry instanceof TekwarEntry)
 			return new TekwarPanel(this, (TekwarEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(WHEntry.class))
+		if(entry instanceof WHEntry)
 			return new WHPanel(this, (WHEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(WH2Entry.class))
+		if(entry instanceof WH2Entry)
 			return new WH2Panel(this, (WH2Entry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(BloodEntry.class))
+		if(entry instanceof BloodEntry)
 			return new BloodPanel(this, (BloodEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(DukeEntry.class))
+		if(entry instanceof DukeEntry)
 			return new DukePanel(this, (DukeEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(RREntry.class))
+		if(entry instanceof RREntry)
 			return new RRPanel(this, (RREntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(RRRAEntry.class))
+		if(entry instanceof RRRAEntry)
 			return new RRRAPanel(this, (RRRAEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(PSlaveEntry.class))
+		if(entry instanceof PSlaveEntry)
 			return new PSPanel(this, (PSlaveEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(LSPEntry.class))
+		if(entry instanceof LSPEntry)
 			return new LSPPanel(this, (LSPEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(SWEntry.class))
+		if(entry instanceof SWEntry)
 			return new SWPanel(this, (SWEntry) entry, isPortable);
-		if(entry.getClass().getSuperclass().equals(NamEntry.class))
+		if(entry instanceof NamEntry)
 			return new NamPanel(this, (NamEntry) entry, isPortable);
 
-		if(entry.getClass().getSuperclass().equals(DisabledEntry.class)) {
+		if(entry instanceof DisabledEntry) {
 			GameButton button = buttonLinker.get(entry);
 			button.setEnabled(false);
 			return new GamePanel(entry) {
