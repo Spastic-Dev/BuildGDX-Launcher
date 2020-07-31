@@ -77,8 +77,6 @@ public class JLauncher extends JFrame {
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
 
-	public boolean isPortable = true;
-
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
 		setTitle(title);
@@ -119,13 +117,11 @@ public class JLauncher extends JFrame {
 			GameButton b = new GameButton(this, i);
 			//b.setToolTipText(entry[i].appname);
 			buttonLinker.put(entries[i], b);
-			RightPanel.add(buildPanel(entry[i]), "panel " + i);
+			RightPanel.add(buildPanel(entry[i], portableEntry != -1), "panel " + i);
 			if(portableEntry == -1) {
-
 				buttons.add(b, "cell 0 " + i );
 				b.setHorizontalAlignment(SwingConstants.LEFT);
 
-				isPortable = false;
 				/*if(entry.length > 4 && i != entry.length - 1)
 					buttons.add(Box.createVerticalGlue());*/
 			}
@@ -140,7 +136,7 @@ public class JLauncher extends JFrame {
 		if(portableEntry == -1) {add(buttons, "cell 0 0,grow"); }
 	}
 
-	public FramePanel buildPanel(GameEntry entry)
+	public FramePanel buildPanel(GameEntry entry, boolean isPortable)
 	{
 		if(entry.getClass().getSuperclass().equals(TekwarEntry.class))
 			return new TekwarPanel(this, (TekwarEntry) entry, isPortable);

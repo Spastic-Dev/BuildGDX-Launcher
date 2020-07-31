@@ -63,6 +63,7 @@ public class BloodPanel extends GamePanel {
 		this.isPortable = isPortable;
 	}
 
+	@Override
 	public void init() {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
@@ -176,6 +177,7 @@ public class BloodPanel extends GamePanel {
 			gameFoldersList.addPopupMenuListener(popupMenuListener);
 
 			gameFoldersList.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 
 					path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
@@ -208,6 +210,7 @@ public class BloodPanel extends GamePanel {
 		JButton browseTW = new JButton("...");
 		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
@@ -243,11 +246,13 @@ public class BloodPanel extends GamePanel {
 
 		launchButton = new JButton();
 		launchButton.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				launchButton.setText("Loading...");
 				launchButton.setEnabled(false);
 
 				EventQueue.invokeLater(new Runnable() {
+					@Override
 					public void run() {
 						entry.startGame(path);
 					}
