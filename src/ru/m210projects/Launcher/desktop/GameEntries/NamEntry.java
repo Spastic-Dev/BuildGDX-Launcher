@@ -16,16 +16,21 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Build.Strhandler.toLowerCase;
 import static ru.m210projects.Launcher.desktop.Main.appversion;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
+import java.io.File;
 import java.net.URL;
+import java.util.HashMap;
 
+import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Duke3D.Config;
 import ru.m210projects.Duke3D.Main;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 
 public abstract class NamEntry extends GameEntry {
 
@@ -63,6 +68,47 @@ public abstract class NamEntry extends GameEntry {
 			new ResFile("game.con")
 		};
 		return resources;
+	}
+
+	@Override
+	public CheckFiles checkResources(String path, boolean errorMessage) {
+		File directory = new File(path);
+
+		File[] fList = directory.listFiles();
+		if(fList == null)
+			return new CheckFiles(false, null);
+
+		HashMap<String, File> filesMap = new HashMap<String, File>();
+		for (File file : fList)
+			filesMap.put(toLowerCase(file.getName()), file);
+
+		ResFile[] resources = getResourceFiles();
+
+		String missingFiles = "<html>";
+
+		boolean found = true;
+		for (int i = 0; i < resources.length; i++) {
+			if (filesMap.get(resources[i].name) == null) {
+				found = false;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
+			}
+		}
+		if(found) return new CheckFiles(true, null);
+
+		if(errorMessage) Console.Println(appname + ": trying to find another version");
+
+		resources = getNapalmFiles();
+		found = true;
+		for (int i = 0; i < resources.length; i++) {
+			if (filesMap.get(resources[i].name) == null) {
+				found = false;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
+			}
+		}
+		if(found) return new CheckFiles(true, null);
+		else return new CheckFiles(false, missingFiles + "</html>");
 	}
 
 	@Override
