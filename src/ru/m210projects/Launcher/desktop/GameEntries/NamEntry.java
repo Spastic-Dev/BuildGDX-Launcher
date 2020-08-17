@@ -115,8 +115,8 @@ public abstract class NamEntry extends GameEntry {
 	public String[] getIcons() {
 		String icons[] = {
 			iconPath + "/Nam/nam16.png",
-//			iconPath + "/Nam/nam32.png",
-//			iconPath + "/Nam/nam128.png",
+			iconPath + "/Nam/nam32.png",
+			iconPath + "/Nam/nam128.png",
 		};
 
 		return icons;
