@@ -23,7 +23,6 @@ import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.HashMap;
-import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -64,8 +63,6 @@ import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
-import ru.m210projects.Launcher.desktop.GameServices.GameLabel;
-import ru.m210projects.Launcher.desktop.GameServices.Service;
 
 public class JLauncher extends JFrame {
 
@@ -145,11 +142,6 @@ public class JLauncher extends JFrame {
 
 		if (portableEntry == -1) {
 			add(buttons, "cell 0 0,grow");
-		}
-
-		// TODO:
-		for (GameLabel label : services.getPaths(entry[0])) {
-			System.err.println(label.label + " " + label.path);
 		}
 	}
 

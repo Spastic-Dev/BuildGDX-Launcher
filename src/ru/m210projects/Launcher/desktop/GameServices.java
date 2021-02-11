@@ -150,14 +150,15 @@ public class GameServices {
 
 		if (steamLibraries != null && steamLibraries.size() > 0) {
 			String[] paths = steamGamePaths.get(entry);
-			for (int i = 0; i < steamLibraries.size(); i++) {
-				for (String s : paths) {
-					int index = s.indexOf(":\\");
-					String label = s.substring(0, index);
-					String path = steamLibraries.get(i) + File.separator + s.substring(index + 2).trim()
-							+ File.separator;
-					if (new File(path).exists()) {
-						result.add(new GameLabel(label, path));
+			if (paths != null) {
+				for (int i = 0; i < steamLibraries.size(); i++) {
+					for (String s : paths) {
+						int index = s.indexOf(":\\");
+						String label = s.substring(0, index);
+						String path = steamLibraries.get(i) + s.substring(index + 2).trim() + File.separator;
+						if (new File(path).exists()) {
+							result.add(new GameLabel(label, path));
+						}
 					}
 				}
 			}
@@ -165,14 +166,20 @@ public class GameServices {
 
 		if (gogLibraries != null && gogGamePaths.size() > 0) {
 			String[] paths = gogGamePaths.get(entry);
-			for (int i = 0; i < gogLibraries.size(); i++) {
-				for (String s : paths) {
-					if (platform == Platform.Windows) {
-						String pathToGame = (WinReg.getRegKey(gogLibraries.get(i) + "\\" + s, "path"));
-						if (pathToGame != null && new File(pathToGame).exists()) {
-							if (!pathToGame.endsWith("\\"))
-								pathToGame = pathToGame + "\\";
-							result.add(new GameLabel("GOG", pathToGame));
+			if (paths != null) {
+				for (int i = 0; i < gogLibraries.size(); i++) {
+					for (String s : paths) {
+						int index = s.indexOf(":\\");
+						String label = s.substring(0, index);
+						String path = s.substring(index + 2).trim();
+
+						if (platform == Platform.Windows) {
+							String pathToGame = (WinReg.getRegKey(gogLibraries.get(i) + "\\" + path, "path"));
+							if (pathToGame != null && new File(pathToGame).exists()) {
+								if (!pathToGame.endsWith("\\"))
+									pathToGame = pathToGame + "\\";
+								result.add(new GameLabel(label, pathToGame));
+							}
 						}
 					}
 				}
