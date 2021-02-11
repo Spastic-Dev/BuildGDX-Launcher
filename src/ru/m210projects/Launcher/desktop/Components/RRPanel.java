@@ -35,6 +35,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
+import ru.m210projects.Launcher.desktop.GameServices.Service;
 import ru.m210projects.Launcher.desktop.GetSteamLibraries;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
@@ -61,6 +62,9 @@ public class RRPanel extends GamePanel {
 		super(entry);
 		this.main = main;
 		this.isPortable = isPortable;
+
+		main.services.registerGame(Service.Steam, entry,
+				"[Steam]:\\" + "common" + File.separator + "Redneck Rampage" + File.separator + "Redneck");
 	}
 
 	@Override

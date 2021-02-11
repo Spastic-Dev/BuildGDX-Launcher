@@ -43,6 +43,7 @@ import ru.m210projects.Launcher.desktop.Components.Buttons.OpenButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
+import ru.m210projects.Launcher.desktop.GameServices.Service;
 
 public class BloodPanel extends GamePanel {
 
@@ -61,6 +62,13 @@ public class BloodPanel extends GamePanel {
 		super(entry);
 		this.main = main;
 		this.isPortable = isPortable;
+
+		main.services.registerGame(Service.GOG, entry, //
+				"[OUWB GOG]:\\" + "GOGONEUNITONEBLOOD", //
+				"[FS GOG]:\\" + "Games\\1374469660"); //
+		main.services.registerGame(Service.Steam, entry,
+				"[OUWB Steam]:\\" + "common" + File.separator + "One Unit Whole Blood", //
+				"[FS Steam]:\\" + "common" + File.separator + "Blood"); //
 	}
 
 	@Override
@@ -84,22 +92,28 @@ public class BloodPanel extends GamePanel {
 
 					if (!Init) {
 
-						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
+						for (int i = 0; i < GetSteamLibraries.steamLibraries.size(); i++) {
 
-								ComboItem[] paths = new ComboItem[] { new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\One Unit Whole Blood\\", "[OUWB Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\One Unit Whole Blood\\"),
-																	new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Blood\\", "[FS Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Blood\\") };
+							ComboItem[] paths = new ComboItem[] {
+									new ComboItem(
+											GetSteamLibraries.steamLibraries.get(i) + "common\\One Unit Whole Blood\\",
+											"[OUWB Steam] " + GetSteamLibraries.steamLibraries.get(i)
+													+ "common\\One Unit Whole Blood\\"),
+									new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Blood\\",
+											"[FS Steam] " + GetSteamLibraries.steamLibraries.get(i)
+													+ "common\\Blood\\") };
 
-								for (int j=0; j < paths.length; j++) {
+							for (int j = 0; j < paths.length; j++) {
 
-									if (new File(paths[j].getValue()).exists()) {
+								if (new File(paths[j].getValue()).exists()) {
 
-										if (Objects.equals(paths[j].getValue(), cfg.path)) {
-											gameFoldersList.insertItemAt(paths[j], 0);
-											gameFoldersList.removeItem(cfgPath);
-										}
-										else gameFoldersList.addItem(paths[j]);
-									}
+									if (Objects.equals(paths[j].getValue(), cfg.path)) {
+										gameFoldersList.insertItemAt(paths[j], 0);
+										gameFoldersList.removeItem(cfgPath);
+									} else
+										gameFoldersList.addItem(paths[j]);
 								}
+							}
 						}
 
 						int count = 1;
@@ -108,12 +122,12 @@ public class BloodPanel extends GamePanel {
 							String regPath = null, regKey = null, pathToGame = null, label = null;
 
 							switch (count) {
-							/*case 0:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030"; // OUWB
-																																// Steam
-								regKey = "InstallLocation";
-								label = "[OUWB Steam] ";
-								break;*/
+							/*
+							 * case 0: regPath =
+							 * "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030"
+							 * ; // OUWB // Steam regKey = "InstallLocation"; label = "[OUWB Steam] ";
+							 * break;
+							 */
 
 							case 1:
 								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD"; // OUWB GOG x64
@@ -127,12 +141,11 @@ public class BloodPanel extends GamePanel {
 								label = "[OUWB GOG] ";
 								break;
 
-							/*case 3:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750"; // FS
-																																// Steam
-								regKey = "InstallLocation";
-								label = "[FS Steam] ";
-								break;*/
+							/*
+							 * case 3: regPath =
+							 * "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750"
+							 * ; // FS // Steam regKey = "InstallLocation"; label = "[FS Steam] "; break;
+							 */
 
 							case 4:
 								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660"; // FS GOG x64

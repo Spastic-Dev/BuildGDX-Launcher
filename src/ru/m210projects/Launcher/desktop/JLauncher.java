@@ -23,6 +23,7 @@ import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.util.HashMap;
+import java.util.List;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
@@ -63,6 +64,8 @@ import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
+import ru.m210projects.Launcher.desktop.GameServices.GameLabel;
+import ru.m210projects.Launcher.desktop.GameServices.Service;
 
 public class JLauncher extends JFrame {
 
@@ -76,6 +79,7 @@ public class JLauncher extends JFrame {
 
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
+	public GameServices services;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
@@ -83,10 +87,13 @@ public class JLauncher extends JFrame {
 		setResizable(false);
 		setLayout(new MigLayout("", "[][grow 1]", "[::100px,fill][grow,top][bottom]"));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/" + iconPath + "/build32.png")));
+		setIconImage(
+				Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/" + iconPath + "/build32.png")));
 
 		this.entries = entry;
 		buttonLinker = new HashMap<GameEntry, GameButton>(entry.length);
+
+		services = new GameServices(Main.platform);
 
 		// Logos
 
@@ -98,7 +105,7 @@ public class JLauncher extends JFrame {
 		HeaderLogo.setLayout(cl_HeaderLogo);
 
 		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/" + headerPath + "/headerbuild.png")), "logoBuild");
-		for(int i = 0; i < entry.length; i++)
+		for (int i = 0; i < entry.length; i++)
 			HeaderLogo.add(new ImagePanel(entry[i].getLogo()), "logo " + i);
 		HeaderLogo.setPreferredSize(new Dimension(380, 100));
 
@@ -110,66 +117,79 @@ public class JLauncher extends JFrame {
 		RightPanel.setLayout(cl_RightPanel);
 
 		JPanel buttons = new JPanel();
-		//buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
+		// buttons.setBorder(new EmptyBorder(0, 0, 0, 0));
 		buttons.setLayout(new MigLayout("", "[fill]", ""));
 
-		for(int i = 0; i < entry.length; i++) {
+		for (int i = 0; i < entry.length; i++) {
 			GameButton b = new GameButton(this, i);
-			//b.setToolTipText(entry[i].appname);
+			// b.setToolTipText(entry[i].appname);
 			buttonLinker.put(entries[i], b);
 			RightPanel.add(buildPanel(entry[i], portableEntry != -1), "panel " + i);
-			if(portableEntry == -1) {
-				buttons.add(b, "cell 0 " + i );
+			if (portableEntry == -1) {
+				buttons.add(b, "cell 0 " + i);
 				b.setHorizontalAlignment(SwingConstants.LEFT);
 
-				/*if(entry.length > 4 && i != entry.length - 1)
-					buttons.add(Box.createVerticalGlue());*/
+				/*
+				 * if(entry.length > 4 && i != entry.length - 1)
+				 * buttons.add(Box.createVerticalGlue());
+				 */
 			}
 		}
 
-		RightPanel.add(settingsPanel = new Settings(this, portableEntry != -1 ? entries[portableEntry] : null), "Settings");
+		RightPanel.add(settingsPanel = new Settings(this, portableEntry != -1 ? entries[portableEntry] : null),
+				"Settings");
 		RightPanel.add(new About(), "About");
 		add(about = new AboutButton(this, "logoBuild", "About"), "cell 1 2,alignx right,growy");
 
 		add(RightPanel, "cell 1 1,grow");
 
-		if(portableEntry == -1) {add(buttons, "cell 0 0,grow"); }
+		if (portableEntry == -1) {
+			add(buttons, "cell 0 0,grow");
+		}
+
+		// TODO:
+		for (GameLabel label : services.getPaths(entry[0])) {
+			System.err.println(label.label + " " + label.path);
+		}
 	}
 
-	private FramePanel buildPanel(GameEntry entry, boolean isPortable)
-	{
-		if(entry instanceof TekwarEntry)
+	private FramePanel buildPanel(GameEntry entry, boolean isPortable) {
+		if (entry instanceof TekwarEntry)
 			return new TekwarPanel(this, (TekwarEntry) entry, isPortable);
-		if(entry instanceof WHEntry)
+		if (entry instanceof WHEntry)
 			return new WHPanel(this, (WHEntry) entry, isPortable);
-		if(entry instanceof WH2Entry)
+		if (entry instanceof WH2Entry)
 			return new WH2Panel(this, (WH2Entry) entry, isPortable);
-		if(entry instanceof BloodEntry)
+		if (entry instanceof BloodEntry)
 			return new BloodPanel(this, (BloodEntry) entry, isPortable);
-		if(entry instanceof DukeEntry)
+		if (entry instanceof DukeEntry)
 			return new DukePanel(this, (DukeEntry) entry, isPortable);
-		if(entry instanceof RREntry)
+		if (entry instanceof RREntry)
 			return new RRPanel(this, (RREntry) entry, isPortable);
-		if(entry instanceof RRRAEntry)
+		if (entry instanceof RRRAEntry)
 			return new RRRAPanel(this, (RRRAEntry) entry, isPortable);
-		if(entry instanceof PSlaveEntry)
+		if (entry instanceof PSlaveEntry)
 			return new PSPanel(this, (PSlaveEntry) entry, isPortable);
-		if(entry instanceof LSPEntry)
+		if (entry instanceof LSPEntry)
 			return new LSPPanel(this, (LSPEntry) entry, isPortable);
-		if(entry instanceof SWEntry)
+		if (entry instanceof SWEntry)
 			return new SWPanel(this, (SWEntry) entry, isPortable);
-		if(entry instanceof NamEntry)
+		if (entry instanceof NamEntry)
 			return new NamPanel(this, (NamEntry) entry, isPortable);
 
-		if(entry instanceof DisabledEntry) {
+		if (entry instanceof DisabledEntry) {
 			GameButton button = buttonLinker.get(entry);
 			button.setEnabled(false);
 			return new GamePanel(entry) {
 				private static final long serialVersionUID = 1L;
+
 				@Override
-				public void init() {}
+				public void init() {
+				}
+
 				@Override
-				public void update() {}
+				public void update() {
+				}
 			};
 		}
 
@@ -177,22 +197,21 @@ public class JLauncher extends JFrame {
 		return null;
 	}
 
-	public void showPanel(FrameButton button)
-	{
+	public void showPanel(FrameButton button) {
 		button.requestFocus();
-		if(button.panelName != null)
+		if (button.panelName != null)
 			cl_RightPanel.show(RightPanel, button.panelName);
-		if(button.logoName != null)
+		if (button.logoName != null)
 			cl_HeaderLogo.show(HeaderLogo, button.logoName);
 
-		if(button == about || button instanceof SettingsButton)
+		if (button == about || button instanceof SettingsButton)
 			about.setAction(true);
-		else about.setAction(false);
+		else
+			about.setAction(false);
 	}
 
-	public void showEntry(GameEntry entry)
-	{
-		if(entry == null)
+	public void showEntry(GameEntry entry) {
+		if (entry == null)
 			return;
 
 		settingsPanel.setEntry(entry);
@@ -205,8 +224,7 @@ public class JLauncher extends JFrame {
 		about.setAction(false);
 	}
 
-	public void start()
-	{
+	public void start() {
 		pack();
 		setLocationRelativeTo(null);
 		setVisible(true);
