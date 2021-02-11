@@ -63,6 +63,7 @@ public class RRPanel extends GamePanel {
 		this.isPortable = isPortable;
 	}
 
+	@Override
 	public void init() {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
@@ -101,23 +102,20 @@ public class RRPanel extends GamePanel {
 								label = "[GOG] ";
 								break;
 
-							/*case 2:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 565550"; // RR
-																																// Steam
-								regKey = "InstallLocation";
-								label = "[Steam] ";
-								break;*/
+							/*
+							 * case 2: regPath =
+							 * "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 565550"
+							 * ; // RR // Steam regKey = "InstallLocation"; label = "[Steam] "; break;
+							 */
 							}
 
 							pathToGame = (WinReg.getRegKey(regPath, regKey));
 
 							if (pathToGame != null && new File(pathToGame).exists()) {
 
-								/*switch (count) {
-								case 2:
-									pathToGame += "\\Redneck\\";
-									break;
-								}*/
+								/*
+								 * switch (count) { case 2: pathToGame += "\\Redneck\\"; break; }
+								 */
 
 								if (!pathToGame.endsWith("\\"))
 									pathToGame = pathToGame + "\\";
@@ -131,17 +129,18 @@ public class RRPanel extends GamePanel {
 							count++;
 						}
 
-						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
-
-							ComboItem path = new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Redneck Rampage\\Redneck\\", "[Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Redneck Rampage\\Redneck\\");
+						for (int i = 0; i < GetSteamLibraries.steamLibraries.size(); i++) {
+							String dirpath = GetSteamLibraries.steamLibraries.get(i) + "common" + File.separator
+									+ "Redneck Rampage" + File.separator + "Redneck" + File.separator;
+							ComboItem path = new ComboItem(dirpath, "[Steam] " + dirpath);
 
 							if (new File(path.getValue()).exists()) {
 
 								if (Objects.equals(path.getValue(), cfg.path)) {
 									gameFoldersList.insertItemAt(path, 0);
 									gameFoldersList.removeItem(cfgPath);
-								}
-								else gameFoldersList.addItem(path);
+								} else
+									gameFoldersList.addItem(path);
 							}
 						}
 						Init = true;
@@ -149,15 +148,18 @@ public class RRPanel extends GamePanel {
 				}
 
 				@Override
-				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) { }
+				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
+				}
 
 				@Override
-				public void popupMenuCanceled(PopupMenuEvent e) { }
+				public void popupMenuCanceled(PopupMenuEvent e) {
+				}
 			};
 
 			gameFoldersList.addPopupMenuListener(popupMenuListener);
 
 			gameFoldersList.addActionListener(new ActionListener() {
+				@Override
 				public void actionPerformed(ActionEvent e) {
 
 					path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
@@ -176,7 +178,6 @@ public class RRPanel extends GamePanel {
 			gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
 
 			add(gameFoldersList, "cell 0 0,grow");
-
 		}
 
 		else {
@@ -190,6 +191,7 @@ public class RRPanel extends GamePanel {
 		JButton browseTW = new JButton("...");
 		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
@@ -223,11 +225,13 @@ public class RRPanel extends GamePanel {
 
 		launchButton = new JButton();
 		launchButton.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				launchButton.setText("Loading...");
 				launchButton.setEnabled(false);
 
 				EventQueue.invokeLater(new Runnable() {
+					@Override
 					public void run() {
 						entry.startGame(path);
 					}
