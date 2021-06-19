@@ -21,6 +21,7 @@ import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.util.ArrayList;
 import java.util.Objects;
 
 import javax.swing.JButton;
@@ -35,14 +36,14 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 import ru.m210projects.Launcher.desktop.ComboItem;
-import ru.m210projects.Launcher.desktop.GetSteamLibraries;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.Main;
-import ru.m210projects.Launcher.desktop.WinReg;
 import ru.m210projects.Launcher.desktop.Components.Buttons.OpenButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
-import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.RRRAEntry;
+import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
+import ru.m210projects.Launcher.desktop.GameServices.GameLabel;
+import ru.m210projects.Launcher.desktop.GameServices.Service;
 
 public class RRRAPanel extends GamePanel {
 
@@ -61,154 +62,108 @@ public class RRRAPanel extends GamePanel {
 		super(entry);
 		this.main = main;
 		this.isPortable = isPortable;
+
+		main.services.registerGame(Service.GOG, entry,
+				"[GOG]:\\" + "GOGCREDNECKRIDESAGAIN");
+
+		main.services.registerGame(Service.Steam, entry,
+				"[Steam]:\\" + "common" + File.separator + "Redneck Rampage Rides Again" + File.separator + "AGAIN");
 	}
 
+	@Override
 	public void init() {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
-		if (Main.isWindows & !isPortable) {
+		if (!isPortable) {
+			final ArrayList<GameLabel> labels = main.services.getPaths(entry);
+			if (labels.size() > 0) {
+				gameFoldersList = new JComboBox<ComboItem>();
+				final BuildConfig cfg = entry.getConfig();
+				final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path);
+				if (cfg.path != null) {
+					gameFoldersList.addItem(cfgPath);
+				}
 
-			gameFoldersList = new JComboBox<ComboItem>();
-
-			final BuildConfig cfg = entry.getConfig();
-			final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path);
-			if (cfg.path != null) {
-				gameFoldersList.addItem(cfgPath);
-			}
-
-			PopupMenuListener popupMenuListener = new PopupMenuListener() {
-
-				@Override
-				public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
-
-					if (!Init) {
-
-						int count = 3;
-						while (count < 5) {
-
-							String regPath = null, regKey = null, pathToGame = null, label = null;
-
-							switch (count) {
-							case 3:
-								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGCREDNECKRIDESAGAIN"; // RRRA GOG x64
-								regKey = "path";
-								label = "[GOG] ";
-								break;
-
-							case 4:
-								regPath = "HKLM\\Software\\GOG.com\\GOGCREDNECKRIDESAGAIN"; // GOG Complete
-								regKey = "path";
-								label = "[GOG] ";
-								break;
-
-							/*case 5:
-								regPath = "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 580940"; // RRRA
-																																// Steam
-								regKey = "InstallLocation";
-								label = "[Steam] ";
-								break;*/
-							}
-
-							pathToGame = (WinReg.getRegKey(regPath, regKey));
-
-							if (pathToGame != null && new File(pathToGame).exists()) {
-
-								/*switch (count) {
-								case 5:
-									pathToGame += "\\AGAIN\\";
-									break;
-								}*/
-
-								if (!pathToGame.endsWith("\\"))
-									pathToGame = pathToGame + "\\";
-								if (Objects.equals(pathToGame, cfg.path)) {
-									gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
-									gameFoldersList.removeItem(cfgPath);
-								} else {
-									gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame));
-								}
-							}
-							count++;
-						}
-
-						for (int i=0; i < GetSteamLibraries.steamLibraries.size(); i ++) {
-
-							ComboItem path = new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Redneck Rampage Rides Again\\AGAIN\\", "[Steam] " + GetSteamLibraries.steamLibraries.get(i) + "common\\Redneck Rampage Rides Again\\AGAIN\\");
-
-							if (new File(path.getValue()).exists()) {
-
-								if (Objects.equals(path.getValue(), cfg.path)) {
+				PopupMenuListener popupMenuListener = new PopupMenuListener() {
+					@Override
+					public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
+						if (!Init) {
+							for (GameLabel label : labels) {
+								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
+								if (Objects.equals(label.path, cfg.path)) {
 									gameFoldersList.insertItemAt(path, 0);
 									gameFoldersList.removeItem(cfgPath);
-								}
-								else gameFoldersList.addItem(path);
+								} else
+									gameFoldersList.addItem(path);
 							}
+
+							Init = true;
+
 						}
-						Init = true;
 					}
-				}
 
-				@Override
-				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) { }
+					@Override
+					public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
+					}
 
-				@Override
-				public void popupMenuCanceled(PopupMenuEvent e) { }
-			};
+					@Override
+					public void popupMenuCanceled(PopupMenuEvent e) {
+					}
+				};
 
-			gameFoldersList.addPopupMenuListener(popupMenuListener);
+				gameFoldersList.addPopupMenuListener(popupMenuListener);
+				gameFoldersList.addActionListener(new ActionListener() {
+					@Override
+					public void actionPerformed(ActionEvent e) {
+						path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
 
-			gameFoldersList.addActionListener(new ActionListener() {
-				public void actionPerformed(ActionEvent e) {
+						CheckFiles result = entry.checkResources(path, true);
+						boolean access = result.getValue();
+						messageField.setText(result.getLabel());
+						entry.getConfig().path = path;
+						startButtonStatus(access);
 
-					path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
+					}
+				});
 
-					CheckFiles result = entry.checkResources(path, true);
-					boolean access = result.getValue();
-					messageField.setText(result.getLabel());
-					entry.getConfig().path = path;
-					startButtonStatus(access);
+				BoundsPopupMenuListener listener = new BoundsPopupMenuListener(true, false);
+				gameFoldersList.addPopupMenuListener(listener);
+				gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
 
-				}
-			});
-
-			BoundsPopupMenuListener listener = new BoundsPopupMenuListener(true, false);
-			gameFoldersList.addPopupMenuListener(listener);
-			gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
-
-			add(gameFoldersList, "cell 0 0,grow");
-
-		}
-
-		else {
-			pathField = new JTextField();
-			pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
-			pathField.setEditable(false);
-			add(pathField, "cell 0 0,grow");
-			pathField.setColumns(10);
+				add(gameFoldersList, "cell 0 0,grow");
+			} else {
+				pathField = new JTextField();
+				pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
+				pathField.setEditable(false);
+				add(pathField, "cell 0 0,grow");
+				pathField.setColumns(10);
+			}
 		}
 
 		JButton browseTW = new JButton("...");
 		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
 				if (f != null)
 					path = f.getAbsolutePath() + File.separator;
 
-				if (Main.isWindows) {
+				if (gameFoldersList != null) {
 					ComboItem addedPath;
 					gameFoldersList.addItem(addedPath = new ComboItem(path, path));
 					gameFoldersList.setSelectedItem(addedPath);
-				}
-				if (Main.isWindows == false) {
+				} else if (pathField != null) {
 					pathField.setText(path);
 				}
 
 				CheckFiles result = entry.checkResources(path, true);
 				boolean access = result.getValue();
 				messageField.setText(result.getLabel());
-				entry.getConfig().path = path;
+
+				if (access)
+					entry.getConfig().path = path;
 
 				startButtonStatus(access);
 			}
@@ -223,11 +178,13 @@ public class RRRAPanel extends GamePanel {
 
 		launchButton = new JButton();
 		launchButton.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				launchButton.setText("Loading...");
 				launchButton.setEnabled(false);
 
 				EventQueue.invokeLater(new Runnable() {
+					@Override
 					public void run() {
 						entry.startGame(path);
 					}
@@ -248,10 +205,11 @@ public class RRRAPanel extends GamePanel {
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
 			boolean access = result.getValue();
-			messageField.setText(result.getLabel());
+			if (result.getLabel() != null)
+				messageField.setText(result.getLabel());
 
 			startButtonStatus(access);
-			if (!Main.isWindows || isPortable)
+			if (pathField != null)
 				pathField.setText(path);
 			initialized = true;
 		}

@@ -123,7 +123,7 @@ public class GameServices {
 		case Windows:
 			String[] gogpaths = { "HKLM\\Software\\WOW6432Node\\GOG.com", "HKLM\\Software\\GOG.com" };
 			for (String path : gogpaths) {
-				if (WinReg.getRegKey(path, "PATH") != null) {
+				if (WinReg.getRegKey(path, "") != null) {
 					if (gogLibraries == null)
 						gogLibraries = new ArrayList<String>();
 					gogLibraries.add(path);

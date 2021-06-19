@@ -66,6 +66,7 @@ public class BloodPanel extends GamePanel {
 		main.services.registerGame(Service.GOG, entry, //
 				"[OUWB GOG]:\\" + "GOGONEUNITONEBLOOD", //
 				"[FS GOG]:\\" + "Games\\1374469660"); //
+
 		main.services.registerGame(Service.Steam, entry,
 				"[OUWB Steam]:\\" + "common" + File.separator + "One Unit Whole Blood", //
 				"[FS Steam]:\\" + "common" + File.separator + "Blood"); //
@@ -140,151 +141,6 @@ public class BloodPanel extends GamePanel {
 				pathField.setColumns(10);
 			}
 		}
-
-//		if (Main.isWindows & !isPortable) {
-//
-//			gameFoldersList = new JComboBox<ComboItem>();
-//
-//			final BuildConfig cfg = entry.getConfig();
-//			final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path);
-//			if (cfg.path != null) {
-//				gameFoldersList.addItem(cfgPath);
-//			}
-//
-//			PopupMenuListener popupMenuListener = new PopupMenuListener() {
-//
-//				@Override
-//				public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
-//
-//					if (!Init) {
-//
-//						for (int i = 0; i < GetSteamLibraries.steamLibraries.size(); i++) {
-//
-//							ComboItem[] paths = new ComboItem[] {
-//									new ComboItem(
-//											GetSteamLibraries.steamLibraries.get(i) + "common\\One Unit Whole Blood\\",
-//											"[OUWB Steam] " + GetSteamLibraries.steamLibraries.get(i)
-//													+ "common\\One Unit Whole Blood\\"),
-//									new ComboItem(GetSteamLibraries.steamLibraries.get(i) + "common\\Blood\\",
-//											"[FS Steam] " + GetSteamLibraries.steamLibraries.get(i)
-//													+ "common\\Blood\\") };
-//
-//							for (int j = 0; j < paths.length; j++) {
-//
-//								if (new File(paths[j].getValue()).exists()) {
-//
-//									if (Objects.equals(paths[j].getValue(), cfg.path)) {
-//										gameFoldersList.insertItemAt(paths[j], 0);
-//										gameFoldersList.removeItem(cfgPath);
-//									} else
-//										gameFoldersList.addItem(paths[j]);
-//								}
-//							}
-//						}
-//
-//						int count = 1;
-//						while (count < 6) {
-//
-//							String regPath = null, regKey = null, pathToGame = null, label = null;
-//
-//							switch (count) {
-//							/*
-//							 * case 0: regPath =
-//							 * "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 299030"
-//							 * ; // OUWB // Steam regKey = "InstallLocation"; label = "[OUWB Steam] ";
-//							 * break;
-//							 */
-//
-//							case 1:
-//								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\GOGONEUNITONEBLOOD"; // OUWB GOG x64
-//								regKey = "PATH";
-//								label = "[OUWB GOG] ";
-//								break;
-//
-//							case 2:
-//								regPath = "HKLM\\Software\\GOG.com\\GOGONEUNITONEBLOOD"; // OUWB GOG x64
-//								regKey = "PATH";
-//								label = "[OUWB GOG] ";
-//								break;
-//
-//							/*
-//							 * case 3: regPath =
-//							 * "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\Steam App 1010750"
-//							 * ; // FS // Steam regKey = "InstallLocation"; label = "[FS Steam] "; break;
-//							 */
-//
-//							case 4:
-//								regPath = "HKLM\\Software\\WOW6432Node\\GOG.com\\Games\\1374469660"; // FS GOG x64
-//								regKey = "path";
-//								label = "[FS GOG] ";
-//								break;
-//
-//							case 5:
-//								regPath = "HKLM\\Software\\GOG.com\\Games\\1374469660"; // FS GOG
-//								regKey = "path";
-//								label = "[FS GOG] ";
-//								break;
-//							}
-//
-//							pathToGame = (WinReg.getRegKey(regPath, regKey));
-//
-//							if (pathToGame != null && new File(pathToGame).exists()) {
-//								if (!pathToGame.endsWith("\\"))
-//									pathToGame = pathToGame + "\\";
-//								if (Objects.equals(pathToGame, cfg.path)) {
-//									gameFoldersList.insertItemAt(new ComboItem(pathToGame, label + pathToGame), 0);
-//									gameFoldersList.removeItem(cfgPath);
-//								} else {
-//									gameFoldersList.addItem(new ComboItem(pathToGame, label + pathToGame));
-//								}
-//							}
-//							count++;
-//						}
-//						Init = true;
-//					}
-//				}
-//
-//				@Override
-//				public void popupMenuWillBecomeInvisible(PopupMenuEvent e) {
-//				}
-//
-//				@Override
-//				public void popupMenuCanceled(PopupMenuEvent e) {
-//				}
-//			};
-//
-//			gameFoldersList.addPopupMenuListener(popupMenuListener);
-//
-//			gameFoldersList.addActionListener(new ActionListener() {
-//				@Override
-//				public void actionPerformed(ActionEvent e) {
-//
-//					path = ((ComboItem) gameFoldersList.getSelectedItem()).getValue();
-//
-//					CheckFiles result = entry.checkResources(path, true);
-//					boolean access = result.getValue();
-//					messageField.setText(result.getLabel());
-//					entry.getConfig().path = path;
-//					startButtonStatus(access);
-//
-//				}
-//			});
-//
-//			BoundsPopupMenuListener listener = new BoundsPopupMenuListener(true, false);
-//			gameFoldersList.addPopupMenuListener(listener);
-//			gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
-//
-//			add(gameFoldersList, "cell 0 0,grow");
-//
-//		}
-//
-//		else {
-//			pathField = new JTextField();
-//			pathField.setToolTipText("Path to " + entry.getResourceName() + " files");
-//			pathField.setEditable(false);
-//			add(pathField, "cell 0 0,grow");
-//			pathField.setColumns(10);
-//		}
 
 		JButton browseTW = new JButton("...");
 		browseTW.setToolTipText("Choose folder");
@@ -371,7 +227,6 @@ public class BloodPanel extends GamePanel {
 				launchButton.setText("Play " + entry.getResourceName() + " Demo");
 			else
 				launchButton.setText("Play " + entry.getResourceName());
-			// launchButton.requestFocus();
 		} else
 			launchButton.setText(entry.getResourceName() + " resources not found!");
 	}
