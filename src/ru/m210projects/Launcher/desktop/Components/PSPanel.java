@@ -65,6 +65,9 @@ public class PSPanel extends GamePanel {
 
 		main.services.registerGame(Service.GOG, entry,
 				"[GOG]:\\" + "Games\\2132611980");
+
+		main.services.registerGame(Service.Steam, entry,
+				"[Steam]:\\" + "common" + File.separator + "PowerslaveCE" + File.separator + "PWRSLAVE");
 	}
 
 	@Override
