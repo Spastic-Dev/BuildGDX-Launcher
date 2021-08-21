@@ -89,25 +89,41 @@ public class GameServices {
 
 			steamLibraries = new ArrayList<String>();
 			steamLibraries.add(steamInstall);
+			System.out.println(steamInstall);
 
 			String pathToVdf = steamLibraries.get(0) + "libraryfolders.vdf";
 			Scanner input = null;
 			try {
 				input = new Scanner(new File(pathToVdf));
-				while (input.hasNextLine()) {
-					String message = input.nextLine();
-					if (message.startsWith("\t\"") && Character.isDigit(message.charAt(2))) {
-						String[] sentences = message.split("\t");
-						for (String s : sentences) {
-							if (s.startsWith("\"") && !Character.isDigit(s.charAt(1))) {
-								s = s.replace("\"", "");
-								s = s.replace("\\\\", "\\");
-								s = s + "\\steamapps\\";
-								steamLibraries.add(s);
-							}
+				String message = input.nextLine();
+				if (message.equals("\"LibraryFolders\"")) {
+					while (input.hasNextLine()) {
+						message = input.nextLine();
+						if (message.startsWith("\t\"") && Character.isDigit(message.charAt(2))) {
+							String[] sentences = message.split("\t");
+							String s = sentences[sentences.length-1];
+							s = s.replace("\"", "");
+							s = s.replace("\\\\", "\\");
+							s = s + "\\steamapps\\";
+							steamLibraries.add(s);
+							System.out.println(s);
 						}
 					}
-				}
+				 }
+				else if (message.equals("\"libraryfolders\"")) {
+					while (input.hasNextLine()) {
+						message = input.nextLine();
+						if (message.startsWith("\t\t\"path\"")) {
+							String[] sentences = message.split("\t");
+							String s = sentences[sentences.length-1];
+							s = s.replace("\"", "");
+							s = s.replace("\\\\", "\\");
+							s = s + "\\steamapps\\";
+							steamLibraries.add(s);
+							System.out.println(s);
+						}
+					}
+				 }
 				input.close();
 			} catch (Exception e) {
 				e.printStackTrace();
