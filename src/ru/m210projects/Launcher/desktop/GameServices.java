@@ -40,11 +40,13 @@ public class GameServices {
 	private ArrayList<String> gogLibraries;
 	private HashMap<GameEntry, String[]> steamGamePaths = new HashMap<GameEntry, String[]>();
 	private HashMap<GameEntry, String[]> gogGamePaths = new HashMap<GameEntry, String[]>();
+	private HashMap<GameEntry, String[]> otherGamePaths = new HashMap<GameEntry, String[]>();
+
 	private ArrayList<GameLabel> result = new ArrayList<GameLabel>();
 	private Platform platform;
 
 	public enum Service {
-		Steam, GOG
+		Steam, GOG, Other
 	}
 
 	public GameServices(Platform platform) {
@@ -143,6 +145,8 @@ public class GameServices {
 			steamGamePaths.put(entry, path);
 		else if (service == Service.GOG)
 			gogGamePaths.put(entry, path);
+		else if (service == Service.Other)
+			otherGamePaths.put(entry, path);
 	}
 
 	public ArrayList<GameLabel> getPaths(GameEntry entry) {
@@ -176,12 +180,35 @@ public class GameServices {
 						if (platform == Platform.Windows) {
 							String pathToGame = (WinReg.getRegKey(gogLibraries.get(i) + "\\" + path, "path"));
 							if (pathToGame != null && new File(pathToGame).exists()) {
-								if (!pathToGame.endsWith("\\"))
-									pathToGame = pathToGame + "\\";
+								if (!pathToGame.endsWith(File.separator))
+									pathToGame = pathToGame + File.separator;
 //								if (pathToGame.contains("Witchaven II")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN2\\"; }
 //								else if (pathToGame.contains("Witchaven")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN\\"; }
 								result.add(new GameLabel(label, pathToGame));
 							}
+						}
+					}
+				}
+			}
+		}
+
+		if (otherGamePaths.size() > 0) {
+			String[] paths = otherGamePaths.get(entry);
+			if (paths != null) {
+				for (String s : paths) {
+					int index = s.indexOf(":\\");
+					String label = s.substring(0, index);
+					String path = s.substring(index + 2).trim();
+
+					if (platform == Platform.Windows) {
+						String regKey = ""; // [Antology]
+						if(label.equals("[Zoom]"))
+							regKey = "InstallLocation";
+						String pathToGame = (WinReg.getRegKey(path, regKey));
+						if (pathToGame != null && new File(pathToGame).exists()) {
+							if (!pathToGame.endsWith(File.separator))
+								pathToGame = pathToGame + File.separator;
+							result.add(new GameLabel(label, pathToGame));
 						}
 					}
 				}

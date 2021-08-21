@@ -63,13 +63,21 @@ public class DukePanel extends GamePanel {
 		this.main = main;
 		this.isPortable = isPortable;
 
-		main.services.registerGame(Service.GOG, entry,
-				"[GOG]:\\" + "GOGDUKE3D");
+		main.services.registerGame(Service.GOG, entry, "[GOG]:\\" + "GOGDUKE3D");
 
 		main.services.registerGame(Service.Steam, entry,
 				"[WT Steam]:\\" + "common" + File.separator + "Duke Nukem 3D Twentieth Anniversary World Tour",
-				"[Megaton Steam Steam]:\\" + "common" + File.separator + "Duke Nukem 3D" + File.separator + "gameroot",
+				"[Megaton Steam]:\\" + "common" + File.separator + "Duke Nukem 3D" + File.separator + "gameroot",
 				"[3DRA Steam]:\\" + "common" + File.separator + "Duke Nukem 3D" + File.separator + "Duke Nukem 3D");
+
+		main.services.registerGame(Service.Other, entry, "[Zoom]:\\"
+				+ "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",
+				"[Zoom]:\\"
+						+ "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",
+				"[Anthology]:\\" + "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology",
+				"[Anthology]:\\" + "HKLM\\SOFTWARE\\3DRealms\\Anthology",
+				"[Anthology]:\\" + "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Duke Nukem 3D",
+				"[Anthology]:\\" + "HKLM\\SOFTWARE\\3DRealms\\Duke Nukem 3D");
 	}
 
 	@Override
@@ -91,6 +99,9 @@ public class DukePanel extends GamePanel {
 					public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 						if (!Init) {
 							for (GameLabel label : labels) {
+								if (label.label.equals("[Anthology]") && !label.path.endsWith("Duke Nukem 3D\\"))
+									label.path += "Duke Nukem 3D\\";
+
 								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
 								if (Objects.equals(label.path, cfg.path)) {
 									gameFoldersList.insertItemAt(path, 0);
