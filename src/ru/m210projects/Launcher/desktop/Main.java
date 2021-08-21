@@ -122,8 +122,6 @@ public class Main {
 			}
 		});
 
-		GetSteamLibraries.getSteamLibraries(platform);
-
 		if (fr.portableEmulatorPath != null)
 			showMessage("Warning", "portableEmulatorPath is enabled!");
 	}

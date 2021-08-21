@@ -178,8 +178,8 @@ public class GameServices {
 							if (pathToGame != null && new File(pathToGame).exists()) {
 								if (!pathToGame.endsWith("\\"))
 									pathToGame = pathToGame + "\\";
-								if (pathToGame.contains("Witchaven II")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN2\\"; }
-								else if (pathToGame.contains("Witchaven")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN\\"; }
+//								if (pathToGame.contains("Witchaven II")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN2\\"; }
+//								else if (pathToGame.contains("Witchaven")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN\\"; }
 								result.add(new GameLabel(label, pathToGame));
 							}
 						}

@@ -89,6 +89,9 @@ public class WHPanel extends GamePanel {
 					public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 						if (!Init) {
 							for (GameLabel label : labels) {
+								if(label.label.equals("[GOG]"))
+									label.path += "Enhanced\\GAME\\WHAVEN\\";
+
 								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
 								if (Objects.equals(label.path, cfg.path)) {
 									gameFoldersList.insertItemAt(path, 0);
