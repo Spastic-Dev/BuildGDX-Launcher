@@ -67,7 +67,7 @@ public class WH2Panel extends GamePanel {
 				"[GOG]:\\" + "Games\\1073977251");
 
 		main.services.registerGame(Service.Steam, entry,
-				"[Steam]:\\" + "common" + File.separator + "Witchaven II Blood Vengeance" + File.separator + "Enhanced" + File.separator + "GAME" + File.separator + "WHAVEN2");
+				"[Steam]:\\" + "Witchaven II Blood Vengeance" + File.separator + "Enhanced" + File.separator + "GAME" + File.separator + "WHAVEN2");
 	}
 
 	@Override

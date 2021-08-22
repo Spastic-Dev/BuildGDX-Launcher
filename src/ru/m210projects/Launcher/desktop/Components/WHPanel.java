@@ -67,7 +67,7 @@ public class WHPanel extends GamePanel {
 				"[GOG]:\\" + "Games\\1315510047");
 
 		main.services.registerGame(Service.Steam, entry,
-				"[Steam]:\\" + "common" + File.separator + "Witchaven" + File.separator + "Enhanced" + File.separator + "GAME" + File.separator + "WHAVEN");
+				"[Steam]:\\" + "Witchaven" + File.separator + "Enhanced" + File.separator + "GAME" + File.separator + "WHAVEN");
 	}
 
 	@Override

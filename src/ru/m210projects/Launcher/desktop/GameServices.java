@@ -88,10 +88,10 @@ public class GameServices {
 			System.out.println("Found Steam folder");
 
 			steamLibraries = new ArrayList<String>();
-			steamLibraries.add(steamInstall);
-			System.out.println(steamInstall);
+			steamLibraries.add(steamInstall + "common" + File.separator);
+			System.out.println(steamLibraries.get(0));
 
-			String pathToVdf = steamLibraries.get(0) + "libraryfolders.vdf";
+			String pathToVdf = steamInstall + "libraryfolders.vdf";
 			Scanner input = null;
 			try {
 				input = new Scanner(new File(pathToVdf));
@@ -103,8 +103,8 @@ public class GameServices {
 							String[] sentences = message.split("\t");
 							String s = sentences[sentences.length-1];
 							s = s.replace("\"", "");
-							s = s.replace("\\\\", "\\");
-							s = s + "\\steamapps\\";
+							s = s.replace("\\\\", File.separator);
+							s = s + File.separator + "steamapps" + File.separator + "common" + File.separator;
 							steamLibraries.add(s);
 							System.out.println(s);
 						}
@@ -117,8 +117,8 @@ public class GameServices {
 							String[] sentences = message.split("\t");
 							String s = sentences[sentences.length-1];
 							s = s.replace("\"", "");
-							s = s.replace("\\\\", "\\");
-							s = s + "\\steamapps\\";
+							s = s.replace("\\\\", File.separator);
+							s = s + File.separator + "steamapps" + File.separator + "common" + File.separator;
 							steamLibraries.add(s);
 							System.out.println(s);
 						}

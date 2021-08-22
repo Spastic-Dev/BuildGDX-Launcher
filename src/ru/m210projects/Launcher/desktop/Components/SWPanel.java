@@ -68,9 +68,9 @@ public class SWPanel extends GamePanel {
 				"[Complete GOG]:\\" + "GOGSHADOWARRIOR");
 
 		main.services.registerGame(Service.Steam, entry,
-				"[Redux Steam]:\\" + "common" + File.separator + "Shadow Warrior Classic" + File.separator + "gameroot",
-				"[Classic Steam]:\\" + "common" + File.separator + "Shadow Warrior Original" + File.separator + "gameroot",
-				"[3RDA Steam]:\\" + "common" + File.separator + "Shadow Warrior DOS" + File.separator + "Shadow Warrior");
+				"[Redux Steam]:\\" + "Shadow Warrior Classic" + File.separator + "gameroot",
+				"[Classic Steam]:\\" + "Shadow Warrior Original" + File.separator + "gameroot",
+				"[3RDA Steam]:\\" + "Shadow Warrior DOS" + File.separator + "Shadow Warrior");
 	}
 
 	@Override

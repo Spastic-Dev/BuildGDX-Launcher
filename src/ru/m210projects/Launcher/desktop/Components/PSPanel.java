@@ -67,7 +67,7 @@ public class PSPanel extends GamePanel {
 				"[GOG]:\\" + "Games\\2132611980");
 
 		main.services.registerGame(Service.Steam, entry,
-				"[Steam]:\\" + "common" + File.separator + "PowerslaveCE" + File.separator + "PWRSLAVE");
+				"[Steam]:\\" + "PowerslaveCE" + File.separator + "PWRSLAVE");
 	}
 
 	@Override

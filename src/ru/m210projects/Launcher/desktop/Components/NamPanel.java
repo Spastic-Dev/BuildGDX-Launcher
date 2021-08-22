@@ -67,7 +67,7 @@ public class NamPanel extends GamePanel {
 				"[GOG]:\\" + "Games\\1575726518");
 
 		main.services.registerGame(Service.Steam, entry,
-				"[Steam]:\\" + "common" + File.separator + "Nam" + File.separator + "NAM");
+				"[Steam]:\\" + "Nam" + File.separator + "NAM");
 	}
 
 	@Override

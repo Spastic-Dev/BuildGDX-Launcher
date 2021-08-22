@@ -68,8 +68,8 @@ public class BloodPanel extends GamePanel {
 				"[FS GOG]:\\" + "Games\\1374469660"); //
 
 		main.services.registerGame(Service.Steam, entry,
-				"[OUWB Steam]:\\" + "common" + File.separator + "One Unit Whole Blood", //
-				"[FS Steam]:\\" + "common" + File.separator + "Blood"); //
+				"[OUWB Steam]:\\" + "One Unit Whole Blood", //
+				"[FS Steam]:\\" + "Blood"); //
 	}
 
 	@Override

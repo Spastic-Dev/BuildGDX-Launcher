@@ -66,9 +66,9 @@ public class DukePanel extends GamePanel {
 		main.services.registerGame(Service.GOG, entry, "[GOG]:\\" + "GOGDUKE3D");
 
 		main.services.registerGame(Service.Steam, entry,
-				"[WT Steam]:\\" + "common" + File.separator + "Duke Nukem 3D Twentieth Anniversary World Tour",
-				"[Megaton Steam]:\\" + "common" + File.separator + "Duke Nukem 3D" + File.separator + "gameroot",
-				"[3DRA Steam]:\\" + "common" + File.separator + "Duke Nukem 3D" + File.separator + "Duke Nukem 3D");
+				"[WT Steam]:\\" + "Duke Nukem 3D Twentieth Anniversary World Tour",
+				"[Megaton Steam]:\\" + "Duke Nukem 3D" + File.separator + "gameroot",
+				"[3DRA Steam]:\\" + "Duke Nukem 3D" + File.separator + "Duke Nukem 3D");
 
 		main.services.registerGame(Service.Other, entry, "[Zoom]:\\"
 				+ "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",

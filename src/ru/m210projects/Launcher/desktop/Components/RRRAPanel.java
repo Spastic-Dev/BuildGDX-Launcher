@@ -67,7 +67,7 @@ public class RRRAPanel extends GamePanel {
 				"[GOG]:\\" + "GOGCREDNECKRIDESAGAIN");
 
 		main.services.registerGame(Service.Steam, entry,
-				"[Steam]:\\" + "common" + File.separator + "Redneck Rampage Rides Again" + File.separator + "AGAIN");
+				"[Steam]:\\" + "Redneck Rampage Rides Again" + File.separator + "AGAIN");
 	}
 
 	@Override
