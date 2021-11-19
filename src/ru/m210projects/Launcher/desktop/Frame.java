@@ -23,45 +23,45 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class Frame {
-	
+
 	protected String portableEmulatorPath = null;
 	public boolean forcePortable = false;
-	
+
 	private int currentEntry;
 	private JLauncher frame;
 
 	public Frame(GameEntry... entry) {
-		if(checkPortable(entry)) 
+		if(checkPortable(entry))
 			return;
 
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
 			//UIManager.setLookAndFeel( new FlatDarkLaf() );
-		} catch (Exception e) {}
-		
+		} catch (Throwable e) {}
+
 		frame = new JLauncher("BuildGDX " + Main.appversion, currentEntry, entry);
 		frame.start();
-		
-		if(currentEntry != -1) 
+
+		if(currentEntry != -1)
 			frame.showEntry(entry[currentEntry]);
 	}
-	
+
 	public void dispose()
 	{
 		if(frame != null)
 			frame.dispose();
 	}
-	
+
 	public JLauncher getFrame()
 	{
 		return frame;
 	}
-	
+
 	private boolean checkPortable(GameEntry... entry)
 	{
 		String currentPath = (portableEmulatorPath != null) ? portableEmulatorPath : GameEntry.getDirPath();
 		currentEntry = -1;
-		
+
 		// search game in current directory
 		if (checkPortablePath(currentPath)) { // if can't write to current directory, then can't use game in portable mode
 			for (int i = 0; i < entry.length; i++) {
@@ -75,17 +75,17 @@ public class Frame {
 		if(currentEntry != -1) {
 			BuildConfig currentConfig = entry[currentEntry].buildConfig(currentPath);
 			currentConfig.path = currentPath;
-			
+
 			if(!currentConfig.startup)
 			{
 				entry[currentEntry].startGame(currentPath);
 				return true;
 			}
 		}
-		
+
 		return false;
 	}
-	
+
 //	private boolean checkResources(HashMap<String, File> files, GameEntry entry) {
 //		ResFile[] resources = entry.getResourceFiles();
 //		for (int i = 0; i < resources.length; i++) {
@@ -120,7 +120,7 @@ public class Frame {
 					return true;
 			}
 		}
-		
+
 		File f = new File(path + "tmp_check.write");
 		if (f.exists())
 			return f.delete();
