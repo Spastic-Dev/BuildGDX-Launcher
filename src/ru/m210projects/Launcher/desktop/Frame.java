@@ -31,17 +31,28 @@ public class Frame {
 	private JLauncher frame;
 
 	public Frame(GameEntry... entry) {
+<<<<<<< HEAD
 		if(checkPortable(entry))
+=======
+		if (checkPortable(entry))
+>>>>>>> 43b4541662ea57322cb3a9d3fef2b6ebbad0e2f4
 			return;
 
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+<<<<<<< HEAD
 			//UIManager.setLookAndFeel( new FlatDarkLaf() );
 		} catch (Throwable e) {}
+=======
+			// UIManager.setLookAndFeel( new FlatDarkLaf() );
+		} catch (Exception e) {
+		}
+>>>>>>> 43b4541662ea57322cb3a9d3fef2b6ebbad0e2f4
 
 		frame = new JLauncher("BuildGDX " + Main.appversion, currentEntry, entry);
 		frame.start();
 
+<<<<<<< HEAD
 		if(currentEntry != -1)
 			frame.showEntry(entry[currentEntry]);
 	}
@@ -59,11 +70,28 @@ public class Frame {
 
 	private boolean checkPortable(GameEntry... entry)
 	{
+=======
+		if (currentEntry != -1)
+			frame.showEntry(entry[currentEntry]);
+	}
+
+	public void dispose() {
+		if (frame != null)
+			frame.dispose();
+	}
+
+	public JLauncher getFrame() {
+		return frame;
+	}
+
+	private boolean checkPortable(GameEntry... entry) {
+>>>>>>> 43b4541662ea57322cb3a9d3fef2b6ebbad0e2f4
 		String currentPath = (portableEmulatorPath != null) ? portableEmulatorPath : GameEntry.getDirPath();
 		currentEntry = -1;
 
 		// search game in current directory
-		if (checkPortablePath(currentPath)) { // if can't write to current directory, then can't use game in portable mode
+		if (checkPortablePath(currentPath)) { // if can't write to current directory, then can't use game in portable
+												// mode
 			for (int i = 0; i < entry.length; i++) {
 				if (entry[i].checkResources(currentPath, false).getValue()) {
 					currentEntry = i;
@@ -72,12 +100,16 @@ public class Frame {
 			}
 		}
 
-		if(currentEntry != -1) {
+		if (currentEntry != -1) {
 			BuildConfig currentConfig = entry[currentEntry].buildConfig(currentPath);
 			currentConfig.path = currentPath;
 
+<<<<<<< HEAD
 			if(!currentConfig.startup)
 			{
+=======
+			if (!currentConfig.startup) {
+>>>>>>> 43b4541662ea57322cb3a9d3fef2b6ebbad0e2f4
 				entry[currentEntry].startGame(currentPath);
 				return true;
 			}
@@ -115,9 +147,9 @@ public class Frame {
 		File[] fList = directory.listFiles();
 		if (fList != null) {
 			for (File file : fList) {
-				if(file.getName().toLowerCase().equals("portable"))
+				if (file.getName().toLowerCase().equals("portable"))
 					forcePortable = true;
-					return true;
+				return true;
 			}
 		}
 
