@@ -78,7 +78,7 @@ public class SWPanel extends GamePanel {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
 		if (!isPortable) {
-			final ArrayList<GameLabel> labels = main.services.getPaths(entry);
+			final ArrayList<GameLabel> labels = new ArrayList<>(main.services.getPaths(entry));
 			if (labels.size() > 0) {
 				gameFoldersList = new JComboBox<ComboItem>();
 				final BuildConfig cfg = entry.getConfig();

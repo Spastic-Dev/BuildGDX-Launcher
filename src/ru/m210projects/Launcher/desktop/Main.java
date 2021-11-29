@@ -56,7 +56,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
 
 public class Main {
 
-	public static String appversion = "v1.16f";
+	public static String appversion = "v1.16g";
 	public static final String headerPath = "Headers";
 	public static final String iconPath = "Games";
 	public static final Platform platform = getPlatform();
@@ -226,7 +226,7 @@ public class Main {
 		Console.Println(message, OSDTEXT_GOLD);
 	}
 
-	public static Platform getPlatform() {
+	private static Platform getPlatform() {
 		Platform platform;
 		final String osName = System.getProperty("os.name");
 		if (osName.startsWith("Windows"))
