@@ -24,14 +24,13 @@ import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class Frame {
 
-	protected String portableEmulatorPath = null;
 	public boolean forcePortable = false;
 
 	private int currentEntry;
 	private JLauncher frame;
 
-	public Frame(GameEntry... entry) {
-		if(checkPortable(entry))
+	public Frame(String path, boolean showSettings, GameEntry... entry) {
+		if(checkPortable(path, showSettings, entry))
 			return;
 
 		try {
@@ -57,9 +56,9 @@ public class Frame {
 		return frame;
 	}
 
-	private boolean checkPortable(GameEntry... entry)
+	private boolean checkPortable(String path, boolean showSettings, GameEntry... entry)
 	{
-		String currentPath = (portableEmulatorPath != null) ? portableEmulatorPath : GameEntry.getDirPath();
+		String currentPath = (path != null) ? path : GameEntry.getDirPath();
 		currentEntry = -1;
 
 		// search game in current directory
@@ -76,7 +75,7 @@ public class Frame {
 			BuildConfig currentConfig = entry[currentEntry].buildConfig(currentPath);
 			currentConfig.path = currentPath;
 
-			if(!currentConfig.startup)
+			if(!currentConfig.startup || (path != null && !showSettings))
 			{
 				entry[currentEntry].startGame(currentPath);
 				return true;

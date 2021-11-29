@@ -65,7 +65,18 @@ public class Main {
 
 	public static void main(final String[] args) {
 		DesktopFactory.InitSoundDrivers();
-		fr = new Frame(new BloodEntry() {
+		String path = null;
+
+		boolean isSilent = false;
+		for(int i = 0; i < args.length; i++) {
+			String s = args[i];
+			if(s.equals("-path") && (i + 1) < args.length) {
+				path = args[++i];
+			} else if(s.equals("-silent"))
+				isSilent = true;
+		}
+
+		fr = new Frame(path, !isSilent, new BloodEntry() {
 			@Override
 			public void startGame(String gamePath) {
 				launchPort(args, gamePath, this);
@@ -121,9 +132,6 @@ public class Main {
 				launchPort(args, gamePath, this);
 			}
 		});
-
-		if (fr.portableEmulatorPath != null)
-			showMessage("Warning", "portableEmulatorPath is enabled!");
 	}
 
 	private static void launchPort(String[] args, String gamePath, GameEntry entry) {
