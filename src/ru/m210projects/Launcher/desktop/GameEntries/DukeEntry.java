@@ -32,7 +32,7 @@ public abstract class DukeEntry extends GameEntry {
 	public DukeEntry() {
 		super("DukeGDX", appversion);
 	}
-	
+
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headerduke.png");
@@ -50,7 +50,7 @@ public abstract class DukeEntry extends GameEntry {
 
 	@Override
 	public ResFile[] getResourceFiles() {
-		ResFile[] resources = { 	
+		ResFile[] resources = {
 			new ResFile("duke3d.grp")
 		};
 		return resources;
@@ -63,7 +63,7 @@ public abstract class DukeEntry extends GameEntry {
 			iconPath + "/Duke3D/duke32.png",
 			iconPath + "/Duke3D/duke128.png",
 		};
-		
+
 		return icons;
 	}
 
@@ -74,6 +74,6 @@ public abstract class DukeEntry extends GameEntry {
 
 	@Override
 	public BuildGame getGame(String[] args) {
-		return new Main(getConfig(), appname, sversion, true);
+		return new Main(getConfig(), appname, sversion, 0, true);
 	}
 }

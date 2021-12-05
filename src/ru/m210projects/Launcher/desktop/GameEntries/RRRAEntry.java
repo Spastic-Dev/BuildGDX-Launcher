@@ -34,12 +34,12 @@ public abstract class RRRAEntry extends GameEntry {
 
 	@Override
 	public String getResourceName() {
-		return "Redneck Rides Again";
+		return "RR Rides Again";
 	}
 
 	@Override
 	public ResFile[] getResourceFiles() {
-		ResFile[] resources = { 	
+		ResFile[] resources = {
 				new ResFile("redneck.grp")
 			};
 			return resources;
@@ -52,42 +52,42 @@ public abstract class RRRAEntry extends GameEntry {
 			iconPath + "/RRRA/rr32.png",
 			iconPath + "/RRRA/rr128.png",
 		};
-		
+
 		return icons;
 	}
-	
+
 	@Override
 	public CheckFiles checkResources(String path, boolean errorMessage) {
 		File directory = new File(path);
-		
+
 		File[] fList = directory.listFiles();
 		if(fList == null)
 			return new CheckFiles(false, null);
-		
+
 		HashMap<String, File> filesMap = new HashMap<String, File>();
-		for (File file : fList) 
+		for (File file : fList)
 			filesMap.put(toLowerCase(file.getName()), file);
-		
+
 		ResFile[] resources = getResourceFiles();
-		
+
 		String missingFiles = "<html>";
-		
+
 		//System.out.println("test");
-		
+
 		boolean found = true;
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
-			}		
-			
+			}
+
 			else {
-				
+
 			if(resources[i].name.equals("redneck.grp") && filesMap.get(resources[i].name).length() == 141174222 ) {
 				found = false;
 				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is wrong!");
-				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is wrong<br>";				
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is wrong<br>";
 			}
 		}	}
 		if(found) return new CheckFiles(true, null);

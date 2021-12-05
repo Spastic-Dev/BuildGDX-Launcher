@@ -55,17 +55,17 @@ import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class Settings extends FramePanel {
-	
+
 	private static final long serialVersionUID = 1L;
 //	private JLauncher main;
 	public GameEntry entry;
 	public GameEntry portableEntry;
 	public BuildConfig portableConfig;
-	
+
 	public JComboBox<String> comboSound;
 	public JComboBox<String> comboResolution;
 	public JComboBox<String> comboMidi;
-	
+
 	public JComboBox<String> comboRenderer;
 	public JCheckBox chckbxFullscreen;
 	public JCheckBox chckbxBorderless;
@@ -76,34 +76,34 @@ public class Settings extends FramePanel {
 	public JButton btnOpenFolder;
 //	public JButton backButton;
 	public JTextField Soundbox;
-	
+
 	public Settings(JLauncher main, GameEntry portableEntry) {
 		super(true);
 		this.portableEntry = portableEntry;
 //		this.main = main;
-		
-		if(portableEntry != null) {
+
+		if (portableEntry != null) {
 			this.entry = portableEntry;
 			portableConfig = portableEntry.getConfig();
-			if(portableConfig.userfolder) checkConfig(true);
+			if (portableConfig.userfolder)
+				checkConfig(true);
 		}
 	}
 
-	public void init()
-	{
+	@Override
+	public void init() {
 		DesktopFactory.InitVideoModes();
-		
+
 		this.setLayout(new MigLayout("", "[left][grow]", "[][][][][][][][]"));
 		this.add(new JLabel("Resolution:"), "cell 0 0");
 
 		comboResolution = new JComboBox<String>();
-		for(int i = 0; i < validmodes.size(); i++)
+		for (int i = 0; i < validmodes.size(); i++)
 			comboResolution.addItem(strvmodes[i]);
 		comboResolution.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
-				if(e.getStateChange() == ItemEvent.SELECTED)
-				{
+				if (e.getStateChange() == ItemEvent.SELECTED) {
 					DisplayMode mode = getmode(comboResolution.getSelectedIndex());
 					entry.getConfig().ScreenWidth = mode.width;
 					entry.getConfig().ScreenHeight = mode.height;
@@ -118,81 +118,90 @@ public class Settings extends FramePanel {
 		comboRenderer = new JComboBox<String>();
 		comboRenderer.addItem(RenderType.Software.getName());
 		comboRenderer.addItem(RenderType.Polymost.getName());
+		comboRenderer.addItem(RenderType.PolyGDX.getName());
 		comboRenderer.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	if(e.getStateChange() == ItemEvent.SELECTED) {
-			    	switch(comboRenderer.getSelectedIndex()) {
-			    	case 0:
-			    		entry.getConfig().renderType = RenderType.Software;
-			    		break;
-			    	case 1:
-			    		entry.getConfig().renderType = RenderType.Polymost;
-			    		break;
-			    	}
-		    	}
-		    }
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				if (e.getStateChange() == ItemEvent.SELECTED) {
+					switch (comboRenderer.getSelectedIndex()) {
+					case 0:
+						entry.getConfig().renderType = RenderType.Software;
+						break;
+					case 1:
+						entry.getConfig().renderType = RenderType.Polymost;
+						break;
+					case 2:
+						entry.getConfig().renderType = RenderType.PolyGDX;
+						break;
+					}
+				}
+			}
 		});
-		
+
 		this.add(comboRenderer, "cell 1 1,growx");
-		
+
 		chckbxFullscreen = new JCheckBox("Fullscreen");
 		chckbxFullscreen.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	if(e.getStateChange() == 1)
-		    		entry.getConfig().fullscreen = 1;
-		    	else entry.getConfig().fullscreen = 0;
-		    }
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				if (e.getStateChange() == 1)
+					entry.getConfig().fullscreen = 1;
+				else
+					entry.getConfig().fullscreen = 0;
+			}
 		});
 		this.add(chckbxFullscreen, "flowx,cell 1 2,alignx right");
 
 		chckbxBorderless = new JCheckBox("Borderless");
 		chckbxBorderless.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	if(e.getStateChange() == 1)
-		    		entry.getConfig().borderless = true;
-		    	else entry.getConfig().borderless = false;
-		    }
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				if (e.getStateChange() == 1)
+					entry.getConfig().borderless = true;
+				else
+					entry.getConfig().borderless = false;
+			}
 		});
 		this.add(chckbxBorderless, "cell 1 2,alignx right");
 
 		this.add(new JLabel("Sound:"), "cell 0 3");
 
 		comboSound = new JComboBox<String>();
-		
-		
+
 		List<String> names = new ArrayList<String>();
 		BuildAudio.getDeviceslList(Driver.Sound, names);
-		for(int i = 0; i < names.size(); i++) {
-			if(names.get(i).equals(DummySound.name))
+		for (int i = 0; i < names.size(); i++) {
+			if (names.get(i).equals(DummySound.name))
 				comboSound.addItem("None");
-			else comboSound.addItem(names.get(i));
+			else
+				comboSound.addItem(names.get(i));
 		}
 		comboSound.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
-				if(e.getStateChange() == ItemEvent.SELECTED) {
+				if (e.getStateChange() == ItemEvent.SELECTED) {
 					entry.getConfig().snddrv = comboSound.getSelectedIndex();
 				}
 			}
 		});
 		this.add(comboSound, "cell 1 3,growx");
-		
+
 		this.add(new JLabel("Midi:"), "cell 0 4");
 
 		comboMidi = new JComboBox<String>();
 		comboMidi.addItem("None");
 		List<MidiDevice> devices = MidiMusicModule.getDevices();
-		for(int i = 0; i < devices.size(); i++) {
+		for (int i = 0; i < devices.size(); i++) {
 			String name = devices.get(i).getDeviceInfo().getName();
 			comboMidi.addItem(name);
 		}
-		
-		comboMidi.addItemListener(new ItemListener(){
+
+		comboMidi.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
-				if(e.getStateChange() == ItemEvent.SELECTED) {
+				if (e.getStateChange() == ItemEvent.SELECTED) {
 					int midiDevice = comboMidi.getSelectedIndex();
-					if(midiDevice != 0) {
+					if (midiDevice != 0) {
 						entry.getConfig().midiSynth = midiDevice - 1;
 						entry.getConfig().middrv = 1;
 					} else {
@@ -213,21 +222,23 @@ public class Settings extends FramePanel {
 
 		JButton browseSoundbox = new JButton("...");
 		browseSoundbox.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent e) {
 				Soundbox.setText("");
 				entry.getConfig().soundBank = null;
-				
+
 				JFileChooser fileChooser = new JFileChooser();
 				fileChooser.setAcceptAllFileFilterUsed(false);
 				fileChooser.setCurrentDirectory(new File(GameEntry.getDirPath()));
 				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("SoundFont bank (*.sf2)", "sf2"));
-				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("Downloadable Sounds bank (*.dls)", "dls"));
-				
+				fileChooser
+						.addChoosableFileFilter(new FileNameExtensionFilter("Downloadable Sounds bank (*.dls)", "dls"));
+
 				int returnVal = fileChooser.showOpenDialog(null);
 				if (returnVal == JFileChooser.APPROVE_OPTION) {
 					File file = fileChooser.getSelectedFile();
-					if(file != null) {
-						Soundbox.setText(file.getAbsolutePath());  
+					if (file != null) {
+						Soundbox.setText(file.getAbsolutePath());
 						entry.getConfig().soundBank = file;
 					}
 				}
@@ -237,6 +248,7 @@ public class Settings extends FramePanel {
 
 		JButton clearSoundbox = new JButton("x");
 		clearSoundbox.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent e) {
 				Soundbox.setText("");
 				entry.getConfig().soundBank = null;
@@ -246,12 +258,14 @@ public class Settings extends FramePanel {
 
 		btnOpenFolder = new JButton("Open folder...");
 		btnOpenFolder.addActionListener(new ActionListener() {
+			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				try {
-					File file = new File (entry.getConfig().cfgPath);
+					File file = new File(entry.getConfig().cfgPath);
 					Desktop desktop = Desktop.getDesktop();
 					desktop.open(file);
-					} catch (Exception e) { e.printStackTrace();
+				} catch (Exception e) {
+					e.printStackTrace();
 				}
 			}
 		});
@@ -259,10 +273,11 @@ public class Settings extends FramePanel {
 
 		chckbxUseHomeFolder = new JCheckBox("Use \"home\" directory");
 		chckbxUseHomeFolder.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	checkConfig(e.getStateChange() == 1);
-		    	update();
-		    }
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				checkConfig(e.getStateChange() == 1);
+				update();
+			}
 		});
 		this.add(chckbxUseHomeFolder, "cell 0 6 2 1");
 
@@ -270,33 +285,36 @@ public class Settings extends FramePanel {
 
 		chckbxEnableAutoloadFolder = new JCheckBox("Enable \"autoload\" folder");
 		chckbxEnableAutoloadFolder.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	entry.getConfig().autoloadFolder = e.getStateChange() == 1;
-		    }
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				entry.getConfig().autoloadFolder = e.getStateChange() == 1;
+			}
 		});
 		settingsBox.add(chckbxEnableAutoloadFolder);
 
 //		JCheckBox chckbxUseSteam = new JCheckBox("Use Steam or GOG installs by default");
 //		settingsBox.add(chckbxUseSteam);
-		
+
 		chckbxCheckForUpdates = new JCheckBox("Check for updates on startup");
 		chckbxCheckForUpdates.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	entry.getConfig().checkVersion = e.getStateChange() == 1;
-		    }
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				entry.getConfig().checkVersion = e.getStateChange() == 1;
+			}
 		});
 		settingsBox.add(chckbxCheckForUpdates);
-		
+
 		chckbxAlwaysShowThis = new JCheckBox("Always show this window at startup");
 		chckbxAlwaysShowThis.addItemListener(new ItemListener() {
-		    public void itemStateChanged(ItemEvent e) {
-		    	entry.getConfig().startup = e.getStateChange() == 1;
-		    }
+			@Override
+			public void itemStateChanged(ItemEvent e) {
+				entry.getConfig().startup = e.getStateChange() == 1;
+			}
 		});
 		settingsBox.add(chckbxAlwaysShowThis);
 
 		this.add(settingsBox, "cell 0 7 2 1");
-		
+
 //		backButton = new JButton();
 //		backButton.setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(this.getClass().getResource("/" + iconPath + "/iconback.png"))));
 //		backButton.addActionListener(new ActionListener() {
@@ -306,26 +324,24 @@ public class Settings extends FramePanel {
 //		});
 //		this.add(backButton, "cell 1 7,alignx right,aligny bottom");
 	}
-	
-	public void checkConfig(boolean userHome)
-	{
-		if(portableEntry != null && portableEntry == entry) {
-    		if(portableConfig.userfolder != (userHome)) {
-	    		portableConfig.userfolder = userHome;
-	    		//Нужно сохранить cfg.userfolder флаг в файл
-	    		portableConfig.saveConfig(new Compat(null, null), portableConfig.path);
-    		}
-    		
-    		if(userHome) {
-        		BuildConfig cfg = portableEntry.buildConfig(portableEntry.getHomePath());
-        		cfg.userfolder = true;
-        	}
-        	else {
-        		portableEntry.setConfig(portableConfig);
-        	}
-    	}
+
+	public void checkConfig(boolean userHome) {
+		if (portableEntry != null && portableEntry == entry) {
+			if (portableConfig.userfolder != (userHome)) {
+				portableConfig.userfolder = userHome;
+				// пїЅпїЅпїЅпїЅпїЅ пїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅпїЅ cfg.userfolder пїЅпїЅпїЅпїЅ пїЅ пїЅпїЅпїЅпїЅ
+				portableConfig.saveConfig(new Compat(null, null), portableConfig.path);
+			}
+
+			if (userHome) {
+				BuildConfig cfg = portableEntry.buildConfig(portableEntry.getHomePath());
+				cfg.userfolder = true;
+			} else {
+				portableEntry.setConfig(portableConfig);
+			}
+		}
 	}
-	
+
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
@@ -333,41 +349,45 @@ public class Settings extends FramePanel {
 		int xdim = cfg.ScreenWidth;
 		int ydim = cfg.ScreenHeight;
 		int index = getmodeindex(xdim, ydim);
-		if(index == -1) {
+		if (index == -1) {
 			comboResolution.setEditable(true);
-			try { 
+			try {
 				chckbxFullscreen.setEnabled(false);
-				comboResolution.setSelectedItem(xdim + " x " + ydim + " 32bpp"); 
-			} catch(Exception e) {}
+				comboResolution.setSelectedItem(xdim + " x " + ydim + " 32bpp");
+			} catch (Exception e) {
+			}
 			comboResolution.setEditable(false);
 		} else {
 			comboResolution.setSelectedIndex(index);
 			chckbxFullscreen.setEnabled(true);
 		}
-		
-		if(cfg.renderType == RenderType.Software)
+
+		if (cfg.renderType == RenderType.Software)
 			comboRenderer.setSelectedIndex(0);
-		else if(cfg.renderType == RenderType.Polymost)
+		else if (cfg.renderType == RenderType.Polymost)
 			comboRenderer.setSelectedIndex(1);
+		else if (cfg.renderType == RenderType.PolyGDX)
+			comboRenderer.setSelectedIndex(2);
 		else {
-			//unknown renderer
+			// unknown renderer
 			cfg.renderType = RenderType.Software;
 			comboRenderer.setSelectedIndex(0);
 		}
-		
+
 		chckbxFullscreen.setSelected(cfg.fullscreen == 1);
-		
-		if(cfg.snddrv >= 0 && cfg.snddrv < comboSound.getItemCount())
+
+		if (cfg.snddrv >= 0 && cfg.snddrv < comboSound.getItemCount())
 			comboSound.setSelectedIndex(cfg.snddrv);
-		else comboSound.setSelectedIndex(0);
-			
-		if(cfg.middrv != 0) {
-			if(cfg.midiSynth + 1 >= comboMidi.getItemCount())
+		else
+			comboSound.setSelectedIndex(0);
+
+		if (cfg.middrv != 0) {
+			if (cfg.midiSynth + 1 >= comboMidi.getItemCount())
 				cfg.midiSynth = 0;
 			comboMidi.setSelectedIndex(cfg.midiSynth + 1);
-		}
-		else comboMidi.setSelectedIndex(0);
-		
+		} else
+			comboMidi.setSelectedIndex(0);
+
 		chckbxEnableAutoloadFolder.setSelected(cfg.autoloadFolder);
 		chckbxCheckForUpdates.setSelected(cfg.checkVersion);
 
@@ -377,24 +397,24 @@ public class Settings extends FramePanel {
 		chckbxUseHomeFolder.setSelected(portableEntry == null || (canUseHomeFolder && portableConfig.userfolder));
 
 		btnOpenFolder.setEnabled(!canUseHomeFolder || (portableConfig.userfolder));
-		
-		if(!btnOpenFolder.isEnabled()) 
-    		btnOpenFolder.setText("Portable mode");
-    	else 
-    		btnOpenFolder.setText("Open folder...");
-		
+
+		if (!btnOpenFolder.isEnabled())
+			btnOpenFolder.setText("Portable mode");
+		else
+			btnOpenFolder.setText("Open folder...");
+
 		chckbxAlwaysShowThis.setEnabled(portableEntry != null);
 		chckbxAlwaysShowThis.setSelected(cfg.startup);
-		
+
 		chckbxBorderless.setSelected(cfg.borderless);
 
-		if(cfg.soundBank != null)
+		if (cfg.soundBank != null)
 			Soundbox.setText(cfg.soundBank.getAbsolutePath());
-		else Soundbox.setText("");
+		else
+			Soundbox.setText("");
 	}
-	
-	public void setEntry(GameEntry entry)
-	{
+
+	public void setEntry(GameEntry entry) {
 		this.entry = entry;
 	}
 

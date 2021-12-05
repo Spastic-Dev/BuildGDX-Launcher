@@ -42,19 +42,24 @@ public abstract class PSlaveEntry extends GameEntry {
 	public URL getIcon16() {
 		return this.getClass().getResource("/" +iconPath + "/PS/ps16.png");
 	}
-	
+
 	@Override
 	public String getResourceName() {
 		return "Powerslave/Exhumed";
 	}
 
 	@Override
+	public String getName() {
+		return "Powerslave";
+	}
+
+	@Override
 	public ResFile[] getResourceFiles() {
-		ResFile[] resources = { 	
+		ResFile[] resources = {
 			new ResFile("stuff.dat"),
 //			new ResFile("book.mov")
 		};
-		
+
 //		ResFile[] resources = { 	 //beta
 //			new ResFile("palette.dat"),
 //			new ResFile("tables.dat"),
@@ -72,7 +77,7 @@ public abstract class PSlaveEntry extends GameEntry {
 			iconPath + "/PS/ps32.png",
 			iconPath + "/PS/ps128.png",
 		};
-		
+
 		return icons;
 	}
 

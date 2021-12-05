@@ -16,23 +16,28 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
+import static ru.m210projects.Build.Strhandler.toLowerCase;
 import static ru.m210projects.Launcher.desktop.Main.appversion;
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
+import java.io.File;
 import java.net.URL;
+import java.util.HashMap;
 
+import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Duke3D.Config;
 import ru.m210projects.Duke3D.Main;
+import ru.m210projects.Launcher.desktop.CheckFiles;
 
 public abstract class NamEntry extends GameEntry {
 
 	public NamEntry() {
 		super("NamGDX", appversion);
 	}
-	
+
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headernam.png");
@@ -50,19 +55,60 @@ public abstract class NamEntry extends GameEntry {
 
 	@Override
 	public ResFile[] getResourceFiles() {
-		ResFile[] resources = { 	
+		ResFile[] resources = {
 			new ResFile("nam.grp"),
 			new ResFile("game.con")
 		};
 		return resources;
 	}
-	
+
 	public ResFile[] getNapalmFiles() {
-		ResFile[] resources = { 	
+		ResFile[] resources = {
 			new ResFile("napalm.grp"),
 			new ResFile("game.con")
 		};
 		return resources;
+	}
+
+	@Override
+	public CheckFiles checkResources(String path, boolean errorMessage) {
+		File directory = new File(path);
+
+		File[] fList = directory.listFiles();
+		if(fList == null)
+			return new CheckFiles(false, null);
+
+		HashMap<String, File> filesMap = new HashMap<String, File>();
+		for (File file : fList)
+			filesMap.put(toLowerCase(file.getName()), file);
+
+		ResFile[] resources = getResourceFiles();
+
+		String missingFiles = "<html>";
+
+		boolean found = true;
+		for (int i = 0; i < resources.length; i++) {
+			if (filesMap.get(resources[i].name) == null) {
+				found = false;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
+			}
+		}
+		if(found) return new CheckFiles(true, null);
+
+		if(errorMessage) Console.Println(appname + ": trying to find another version");
+
+		resources = getNapalmFiles();
+		found = true;
+		for (int i = 0; i < resources.length; i++) {
+			if (filesMap.get(resources[i].name) == null) {
+				found = false;
+				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
+			}
+		}
+		if(found) return new CheckFiles(true, null);
+		else return new CheckFiles(false, missingFiles + "</html>");
 	}
 
 	@Override
@@ -72,7 +118,7 @@ public abstract class NamEntry extends GameEntry {
 			iconPath + "/Nam/nam32.png",
 			iconPath + "/Nam/nam128.png",
 		};
-		
+
 		return icons;
 	}
 
@@ -83,6 +129,6 @@ public abstract class NamEntry extends GameEntry {
 
 	@Override
 	public BuildGame getGame(String[] args) {
-		return new Main(getConfig(), appname, sversion, true);
+		return new Main(getConfig(), appname, sversion, 1, true);
 	}
 }

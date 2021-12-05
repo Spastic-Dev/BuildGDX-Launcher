@@ -52,8 +52,7 @@ public abstract class WH2Entry extends GameEntry {
 	
 	public ResFile[] getResourceFiles() {
 		ResFile[] resources = { 
-			new ResFile("f_songs"), 
-			new ResFile("w_songs"), 
+			new ResFile("f_songs"),
 			new ResFile("joesnd"), 
 			new ResFile("tiles000.art"),
 			new ResFile("tables.dat"), 
