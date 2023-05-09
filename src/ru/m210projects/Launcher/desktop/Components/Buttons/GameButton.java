@@ -40,8 +40,9 @@ public class GameButton extends JButton {
 		setText(main.entries[num].getName());
 
 		URL icon = main.entries[num].getIcon16();
-		if(icon != null)
+		if(icon != null) {
 			setIcon(new ImageIcon(Toolkit.getDefaultToolkit().createImage(icon)));
+		}
 
 		addActionListener(new ActionListener() {
 			@Override

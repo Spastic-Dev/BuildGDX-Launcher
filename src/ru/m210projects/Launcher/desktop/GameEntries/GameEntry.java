@@ -55,28 +55,32 @@ public abstract class GameEntry {
 	public abstract String[] getIcons();
 
 	public static String getDirPath() {
-		if(currentPath != null)
+		if(currentPath != null) {
 			return currentPath;
+		}
 
 		currentPath = System.getProperty("user.dir") + File.separator;
 		String OS = System.getProperty("os.name");
 		if ((OS.indexOf("nix") >= 0 || OS.indexOf("nux") >= 0 || OS.indexOf("aix") > 0)) {
 			String parent = System.getProperty("java.class.path");
-			if (parent != null)
+			if (parent != null) {
 				currentPath = new File(parent).getAbsolutePath() + File.separator;
+			}
 		}
 
 		return currentPath;
 	}
 
 	public String getHomePath() {
-		if(homePath != null)
+		if(homePath != null) {
 			return homePath;
+		}
 
 		homePath = System.getProperty("user.home") + File.separator + "M210Projects" + File.separator + appname + File.separator;
 		File f = new File(homePath);
-        if(!f.exists() && !f.mkdirs() && !f.isDirectory())
-        	Console.Println("Can't create path \"" + homePath + '"', OSDTEXT_RED);
+        if(!f.exists() && !f.mkdirs() && !f.isDirectory()) {
+			Console.Println("Can't create path \"" + homePath + '"', OSDTEXT_RED);
+		}
 
         return homePath;
     }
@@ -85,12 +89,14 @@ public abstract class GameEntry {
 		File directory = new File(path);
 
 		File[] fList = directory.listFiles();
-		if(fList == null)
+		if(fList == null) {
 			return new CheckFiles(false, null);
+		}
 
 		HashMap<String, File> filesMap = new HashMap<String, File>();
-		for (File file : fList)
+		for (File file : fList) {
 			filesMap.put(toLowerCase(file.getName()), file);
+		}
 
 		/*ResFile[] resources = getResourceFiles();
 			for (int i = 0; i < resources.length; i++) {
@@ -106,13 +112,18 @@ public abstract class GameEntry {
 		ResFile[] resources = getResourceFiles();
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
-				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				if(errorMessage) {
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 				filesFound = false;
 			}
 		}
-		if (filesFound == false) return new CheckFiles(false,missingFiles + "</html>");
-		else return new CheckFiles(true, null);
+		if (filesFound == false) {
+			return new CheckFiles(false,missingFiles + "</html>");
+		} else {
+			return new CheckFiles(true, null);
+		}
 	}
 
 	public BuildConfig getConfig()

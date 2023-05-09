@@ -52,18 +52,22 @@ public class DirectoryBrowser extends JDialog {
 
 	public void pathList(String path, List<String> list) {
 		int pos = 0;
-		while (pos < path.length() && (path.charAt(pos) != '/' && path.charAt(pos) != File.separatorChar))
+		while (pos < path.length() && (path.charAt(pos) != '/' && path.charAt(pos) != File.separatorChar)) {
 			pos++;
+		}
 		String out = path.substring(0, pos);
-		if (!out.isEmpty())
+		if (!out.isEmpty()) {
 			list.add(out);
-		if (pos < path.length())
+		}
+		if (pos < path.length()) {
 			pathList(path.substring(pos + 1), list);
+		}
 	}
 
 	public int expandTree(JTree tree, DefaultTreeModel model, Object parent, List<String> pathtree, int pos) {
-		if (parent instanceof FileTreeNode)
+		if (parent instanceof FileTreeNode) {
 			scanChildren(model, (FileTreeNode) parent);
+		}
 
 		for (int i = 0; i < model.getChildCount(parent); i++) {
 			Object node = model.getChild(parent, i);
@@ -80,8 +84,9 @@ public class DirectoryBrowser extends JDialog {
 					pos = ++pos + index;
 					tree.expandRow(pos);
 					pathtree.remove(0);
-					if (pathtree.size() > 0)
+					if (pathtree.size() > 0) {
 						pos = expandTree(tree, model, node, pathtree, pos);
+					}
 				}
 				break;
 			}
@@ -126,8 +131,9 @@ public class DirectoryBrowser extends JDialog {
 					FileTreeNode dn = (FileTreeNode) o;
 					scanChildren(model, dn);
 					selected = dn.file;
-				} else
+				} else {
 					selected = null;
+				}
 			}
 
 			@Override
@@ -143,8 +149,9 @@ public class DirectoryBrowser extends JDialog {
 					FileTreeNode dn = (FileTreeNode) o;
 					scanChildren(model, dn);
 					selected = dn.file;
-				} else
+				} else {
 					selected = null;
+				}
 			}
 		});
 		int pos = expandTree(tree, model, model.getRoot(), pathtree, 0);
@@ -192,11 +199,13 @@ public class DirectoryBrowser extends JDialog {
 	}
 
 	private void scanChildren(DefaultTreeModel model, FileTreeNode n) {
-		if (n.isScan)
+		if (n.isScan) {
 			return;
+		}
 		File[] fs = n.file.listFiles();
-		if (fs == null)
+		if (fs == null) {
 			return;
+		}
 		for (File ff : fs) {
 			if (ff.isDirectory()) {
 				model.insertNodeInto(new FileTreeNode(ff), n, n.getChildCount());

@@ -72,8 +72,9 @@ public class Main {
 			String s = args[i];
 			if(s.equals("-path") && (i + 1) < args.length) {
 				path = args[++i];
-			} else if(s.equals("-silent"))
+			} else if(s.equals("-silent")) {
 				isSilent = true;
+			}
 		}
 
 		fr = new Frame(path, !isSilent, new BloodEntry() {
@@ -154,25 +155,29 @@ public class Main {
 		String newver = null;
 		if (cfg.checkVersion) {
 			newver = checkVersion("buildgdx.ver", appversion);
-			if (newver != null)
+			if (newver != null) {
 				apptitle += " (new BuildGDX " + newver + ")";
+			}
 		}
 
 		appcfg.title = apptitle;
 		String icons[] = entry.getIcons();
-		for (int i = 0; i < icons.length; i++)
+		for (int i = 0; i < icons.length; i++) {
 			appcfg.addIcon(icons[i], FileType.Internal);
+		}
 
-		if (cfg.midiSynth < 0 || cfg.midiSynth >= MidiMusicModule.getDevices().size())
+		if (cfg.midiSynth < 0 || cfg.midiSynth >= MidiMusicModule.getDevices().size()) {
 			cfg.midiSynth = 0;
+		}
 
 		BuildAudio.registerDriver(Driver.Music, new MidiMusicModule(cfg.midiSynth, cfg.soundBank));
 
 		DesktopFactory.InitVideoModes();
 		new BuildApplication(entry.getGame(args), factory, cfg.renderType);
 
-		if (fr != null)
+		if (fr != null) {
 			fr.dispose();
+		}
 	}
 
 	public static String checkVersion(String filename, String version) {
@@ -192,8 +197,9 @@ public class Main {
 
 		if (newver != null) {
 			showMessage("Please update!", "New version available: " + newver + "\r\n" + getChangelog());
-		} else
+		} else {
 			Console.Println("You are using the latest version");
+		}
 
 		return newver;
 	}
@@ -213,8 +219,9 @@ public class Main {
 			BufferedReader in = new BufferedReader(new InputStreamReader(version.openStream()));
 
 			String inputLine;
-			while ((inputLine = in.readLine()) != null)
+			while ((inputLine = in.readLine()) != null) {
 				msg += inputLine + "\r\n";
+			}
 			in.close();
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -237,15 +244,16 @@ public class Main {
 	private static Platform getPlatform() {
 		Platform platform;
 		final String osName = System.getProperty("os.name");
-		if (osName.startsWith("Windows"))
+		if (osName.startsWith("Windows")) {
 			platform = Platform.Windows;
-		else if (osName.startsWith("Linux") || osName.startsWith("FreeBSD") || osName.startsWith("OpenBSD")
-				|| osName.startsWith("SunOS") || osName.startsWith("Unix") || osName.indexOf("aix") > 0)
+		} else if (osName.startsWith("Linux") || osName.startsWith("FreeBSD") || osName.startsWith("OpenBSD")
+				|| osName.startsWith("SunOS") || osName.startsWith("Unix") || osName.indexOf("aix") > 0) {
 			platform = Platform.Linux;
-		else if (osName.startsWith("Mac OS X") || osName.startsWith("Darwin"))
+		} else if (osName.startsWith("Mac OS X") || osName.startsWith("Darwin")) {
 			platform = Platform.MacOSX;
-		else
+		} else {
 			platform = null;
+		}
 
 		return platform;
 	}

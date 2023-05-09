@@ -183,7 +183,9 @@ public class BoundsPopupMenuListener implements PopupMenuListener
 	{
 		JComboBox comboBox = (JComboBox)e.getSource();
 
-		if (comboBox.getItemCount() == 0) return;
+		if (comboBox.getItemCount() == 0) {
+			return;
+		}
 
 		final Object child = comboBox.getAccessibleContext().getAccessibleChild(0);
 
@@ -203,8 +205,9 @@ public class BoundsPopupMenuListener implements PopupMenuListener
 	{
 		scrollPane = getScrollPane(popup);
 
-		if (popupWider)
+		if (popupWider) {
 			popupWider( popup );
+		}
 
 		checkHorizontalScrollBar( popup );
 

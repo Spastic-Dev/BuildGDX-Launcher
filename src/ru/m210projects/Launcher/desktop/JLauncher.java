@@ -102,8 +102,9 @@ public class JLauncher extends JFrame {
 		HeaderLogo.setLayout(cl_HeaderLogo);
 
 		HeaderLogo.add(new ImagePanel(this.getClass().getResource("/" + headerPath + "/headerbuild.png")), "logoBuild");
-		for (int i = 0; i < entry.length; i++)
+		for (int i = 0; i < entry.length; i++) {
 			HeaderLogo.add(new ImagePanel(entry[i].getLogo()), "logo " + i);
+		}
 		HeaderLogo.setPreferredSize(new Dimension(380, 100));
 
 		// Right Panel
@@ -146,28 +147,39 @@ public class JLauncher extends JFrame {
 	}
 
 	private FramePanel buildPanel(GameEntry entry, boolean isPortable) {
-		if (entry instanceof TekwarEntry)
+		if (entry instanceof TekwarEntry) {
 			return new TekwarPanel(this, (TekwarEntry) entry, isPortable);
-		if (entry instanceof WHEntry)
+		}
+		if (entry instanceof WHEntry) {
 			return new WHPanel(this, (WHEntry) entry, isPortable);
-		if (entry instanceof WH2Entry)
+		}
+		if (entry instanceof WH2Entry) {
 			return new WH2Panel(this, (WH2Entry) entry, isPortable);
-		if (entry instanceof BloodEntry)
+		}
+		if (entry instanceof BloodEntry) {
 			return new BloodPanel(this, (BloodEntry) entry, isPortable);
-		if (entry instanceof DukeEntry)
+		}
+		if (entry instanceof DukeEntry) {
 			return new DukePanel(this, (DukeEntry) entry, isPortable);
-		if (entry instanceof RREntry)
+		}
+		if (entry instanceof RREntry) {
 			return new RRPanel(this, (RREntry) entry, isPortable);
-		if (entry instanceof RRRAEntry)
+		}
+		if (entry instanceof RRRAEntry) {
 			return new RRRAPanel(this, (RRRAEntry) entry, isPortable);
-		if (entry instanceof PSlaveEntry)
+		}
+		if (entry instanceof PSlaveEntry) {
 			return new PSPanel(this, (PSlaveEntry) entry, isPortable);
-		if (entry instanceof LSPEntry)
+		}
+		if (entry instanceof LSPEntry) {
 			return new LSPPanel(this, (LSPEntry) entry, isPortable);
-		if (entry instanceof SWEntry)
+		}
+		if (entry instanceof SWEntry) {
 			return new SWPanel(this, (SWEntry) entry, isPortable);
-		if (entry instanceof NamEntry)
+		}
+		if (entry instanceof NamEntry) {
 			return new NamPanel(this, (NamEntry) entry, isPortable);
+		}
 
 		if (entry instanceof DisabledEntry) {
 			GameButton button = buttonLinker.get(entry);
@@ -191,20 +203,24 @@ public class JLauncher extends JFrame {
 
 	public void showPanel(FrameButton button) {
 		button.requestFocus();
-		if (button.panelName != null)
+		if (button.panelName != null) {
 			cl_RightPanel.show(RightPanel, button.panelName);
-		if (button.logoName != null)
+		}
+		if (button.logoName != null) {
 			cl_HeaderLogo.show(HeaderLogo, button.logoName);
+		}
 
-		if (button == about || button instanceof SettingsButton)
+		if (button == about || button instanceof SettingsButton) {
 			about.setAction(true);
-		else
+		} else {
 			about.setAction(false);
+		}
 	}
 
 	public void showEntry(GameEntry entry) {
-		if (entry == null)
+		if (entry == null) {
 			return;
+		}
 
 		settingsPanel.setEntry(entry);
 		GameButton button = buttonLinker.get(entry);

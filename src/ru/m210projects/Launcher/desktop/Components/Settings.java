@@ -85,8 +85,9 @@ public class Settings extends FramePanel {
 		if (portableEntry != null) {
 			this.entry = portableEntry;
 			portableConfig = portableEntry.getConfig();
-			if (portableConfig.userfolder)
+			if (portableConfig.userfolder) {
 				checkConfig(true);
+			}
 		}
 	}
 
@@ -98,8 +99,9 @@ public class Settings extends FramePanel {
 		this.add(new JLabel("Resolution:"), "cell 0 0");
 
 		comboResolution = new JComboBox<String>();
-		for (int i = 0; i < validmodes.size(); i++)
+		for (int i = 0; i < validmodes.size(); i++) {
 			comboResolution.addItem(strvmodes[i]);
+		}
 		comboResolution.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
@@ -144,10 +146,11 @@ public class Settings extends FramePanel {
 		chckbxFullscreen.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
-				if (e.getStateChange() == 1)
+				if (e.getStateChange() == 1) {
 					entry.getConfig().fullscreen = 1;
-				else
+				} else {
 					entry.getConfig().fullscreen = 0;
+				}
 			}
 		});
 		this.add(chckbxFullscreen, "flowx,cell 1 2,alignx right");
@@ -156,10 +159,11 @@ public class Settings extends FramePanel {
 		chckbxBorderless.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
-				if (e.getStateChange() == 1)
+				if (e.getStateChange() == 1) {
 					entry.getConfig().borderless = true;
-				else
+				} else {
 					entry.getConfig().borderless = false;
+				}
 			}
 		});
 		this.add(chckbxBorderless, "cell 1 2,alignx right");
@@ -171,10 +175,11 @@ public class Settings extends FramePanel {
 		List<String> names = new ArrayList<String>();
 		BuildAudio.getDeviceslList(Driver.Sound, names);
 		for (int i = 0; i < names.size(); i++) {
-			if (names.get(i).equals(DummySound.name))
+			if (names.get(i).equals(DummySound.name)) {
 				comboSound.addItem("None");
-			else
+			} else {
 				comboSound.addItem(names.get(i));
+			}
 		}
 		comboSound.addItemListener(new ItemListener() {
 			@Override
@@ -362,13 +367,13 @@ public class Settings extends FramePanel {
 			chckbxFullscreen.setEnabled(true);
 		}
 
-		if (cfg.renderType == RenderType.Software)
+		if (cfg.renderType == RenderType.Software) {
 			comboRenderer.setSelectedIndex(0);
-		else if (cfg.renderType == RenderType.Polymost)
+		} else if (cfg.renderType == RenderType.Polymost) {
 			comboRenderer.setSelectedIndex(1);
-		else if (cfg.renderType == RenderType.PolyGDX)
+		} else if (cfg.renderType == RenderType.PolyGDX) {
 			comboRenderer.setSelectedIndex(2);
-		else {
+		} else {
 			// unknown renderer
 			cfg.renderType = RenderType.Software;
 			comboRenderer.setSelectedIndex(0);
@@ -376,17 +381,20 @@ public class Settings extends FramePanel {
 
 		chckbxFullscreen.setSelected(cfg.fullscreen == 1);
 
-		if (cfg.snddrv >= 0 && cfg.snddrv < comboSound.getItemCount())
+		if (cfg.snddrv >= 0 && cfg.snddrv < comboSound.getItemCount()) {
 			comboSound.setSelectedIndex(cfg.snddrv);
-		else
+		} else {
 			comboSound.setSelectedIndex(0);
+		}
 
 		if (cfg.middrv != 0) {
-			if (cfg.midiSynth + 1 >= comboMidi.getItemCount())
+			if (cfg.midiSynth + 1 >= comboMidi.getItemCount()) {
 				cfg.midiSynth = 0;
+			}
 			comboMidi.setSelectedIndex(cfg.midiSynth + 1);
-		} else
+		} else {
 			comboMidi.setSelectedIndex(0);
+		}
 
 		chckbxEnableAutoloadFolder.setSelected(cfg.autoloadFolder);
 		chckbxCheckForUpdates.setSelected(cfg.checkVersion);
@@ -398,20 +406,22 @@ public class Settings extends FramePanel {
 
 		btnOpenFolder.setEnabled(!canUseHomeFolder || (portableConfig.userfolder));
 
-		if (!btnOpenFolder.isEnabled())
+		if (!btnOpenFolder.isEnabled()) {
 			btnOpenFolder.setText("Portable mode");
-		else
+		} else {
 			btnOpenFolder.setText("Open folder...");
+		}
 
 		chckbxAlwaysShowThis.setEnabled(portableEntry != null);
 		chckbxAlwaysShowThis.setSelected(cfg.startup);
 
 		chckbxBorderless.setSelected(cfg.borderless);
 
-		if (cfg.soundBank != null)
+		if (cfg.soundBank != null) {
 			Soundbox.setText(cfg.soundBank.getAbsolutePath());
-		else
+		} else {
 			Soundbox.setText("");
+		}
 	}
 
 	public void setEntry(GameEntry entry) {

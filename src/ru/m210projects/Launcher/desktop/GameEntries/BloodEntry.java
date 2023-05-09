@@ -24,8 +24,8 @@ import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
-import ru.m210projects.Blood.Config;
-import ru.m210projects.Blood.Main;
+//import ru.m210projects.Blood.Config;
+//import ru.m210projects.Blood.Main;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
@@ -95,12 +95,14 @@ public abstract class BloodEntry extends GameEntry {
 		File directory = new File(path);
 		
 		File[] fList = directory.listFiles();
-		if(fList == null)
+		if(fList == null) {
 			return new CheckFiles(false, null);
+		}
 		
 		HashMap<String, File> filesMap = new HashMap<String, File>();
-		for (File file : fList) 
+		for (File file : fList) {
 			filesMap.put(toLowerCase(file.getName()), file);
+		}
 		
 		String missingFiles = "<html>";
 		
@@ -110,35 +112,47 @@ public abstract class BloodEntry extends GameEntry {
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				if(errorMessage) {
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
 		}
-		if(found) return new CheckFiles(true, null);
+		if(found) {
+			return new CheckFiles(true, null);
+		}
 		
-		if(errorMessage) Console.Println(appname + ": trying to find demo version");
+		if(errorMessage) {
+			Console.Println(appname + ": trying to find demo version");
+		}
 		isDemo = found = true;
 		resources = getDemoResource();
 		for (int i = 0; i < resources.length; i++ ) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				if(errorMessage) {
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				}
 			}
 			
 		}
-		if(found) return new CheckFiles(true, null);
-		else return new CheckFiles(false, missingFiles + "</html>");
+		if(found) {
+			return new CheckFiles(true, null);
+		} else {
+			return new CheckFiles(false, missingFiles + "</html>");
+		}
 	}
 
 	@Override
 	public BuildConfig buildConfig(String path) {
-		return (currentConfig = new Config(path, appname + ".ini"));
+		return null; //(currentConfig = new Config(path, appname + ".ini"));
 	}
 
 	@Override
 	public BuildGame getGame(String[] args) {
-		if(isDemo)
-			Console.Println("Demo version detected");
-		return new Main(getConfig(), appname, sversion, isDemo);
+//		if(isDemo)
+//			Console.Println("Demo version detected");
+//		return new Main(getConfig(), appname, sversion, isDemo);
+		return null;
 	}
 }

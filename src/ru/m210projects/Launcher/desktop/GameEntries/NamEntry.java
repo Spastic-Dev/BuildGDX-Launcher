@@ -75,12 +75,14 @@ public abstract class NamEntry extends GameEntry {
 		File directory = new File(path);
 
 		File[] fList = directory.listFiles();
-		if(fList == null)
+		if(fList == null) {
 			return new CheckFiles(false, null);
+		}
 
 		HashMap<String, File> filesMap = new HashMap<String, File>();
-		for (File file : fList)
+		for (File file : fList) {
 			filesMap.put(toLowerCase(file.getName()), file);
+		}
 
 		ResFile[] resources = getResourceFiles();
 
@@ -90,25 +92,36 @@ public abstract class NamEntry extends GameEntry {
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				if(errorMessage) {
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
 		}
-		if(found) return new CheckFiles(true, null);
+		if(found) {
+			return new CheckFiles(true, null);
+		}
 
-		if(errorMessage) Console.Println(appname + ": trying to find another version");
+		if(errorMessage) {
+			Console.Println(appname + ": trying to find another version");
+		}
 
 		resources = getNapalmFiles();
 		found = true;
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
-				if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				if(errorMessage) {
+					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
 		}
-		if(found) return new CheckFiles(true, null);
-		else return new CheckFiles(false, missingFiles + "</html>");
+		if(found) {
+			return new CheckFiles(true, null);
+		} else {
+			return new CheckFiles(false, missingFiles + "</html>");
+		}
 	}
 
 	@Override

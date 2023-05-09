@@ -68,8 +68,9 @@ public class TekwarPanel extends GamePanel {
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
-				if (f != null)
+				if (f != null) {
 					path = f.getAbsolutePath() + File.separator;
+				}
 				pathField.setText(path);
 
 				CheckFiles result = entry.checkResources(path, true);
@@ -82,8 +83,9 @@ public class TekwarPanel extends GamePanel {
 			}
 		});
 
-		if (!isPortable)
+		if (!isPortable) {
 			add(browseTW, "cell 1 0,grow");
+		}
 
 		add((openButton = new OpenButton()), "cell 2 0,grow");
 
@@ -117,8 +119,9 @@ public class TekwarPanel extends GamePanel {
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
 			boolean access = result.getValue();
-			if (result.getLabel() != null)
+			if (result.getLabel() != null) {
 				messageField.setText(result.getLabel());
+			}
 
 			pathField.setText(path);
 			startButtonStatus(access);
@@ -129,12 +132,14 @@ public class TekwarPanel extends GamePanel {
 	public void startButtonStatus(boolean access) {
 		launchButton.setEnabled(access);
 		if (access) {
-			if (((TekwarEntry) entry).isDemo)
+			if (((TekwarEntry) entry).isDemo) {
 				launchButton.setText("Play " + entry.getResourceName() + " Demo");
-			else
+			} else {
 				launchButton.setText("Play " + entry.getResourceName());
+			}
 			launchButton.requestFocus();
-		} else
+		} else {
 			launchButton.setText(entry.getResourceName() + " resources not found!");
+		}
 	}
 }

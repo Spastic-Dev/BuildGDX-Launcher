@@ -95,8 +95,9 @@ public class BloodPanel extends GamePanel {
 								if (Objects.equals(label.path, cfg.path)) {
 									gameFoldersList.insertItemAt(path, 0);
 									gameFoldersList.removeItem(cfgPath);
-								} else
+								} else {
 									gameFoldersList.addItem(path);
+								}
 							}
 
 							Init = true;
@@ -148,8 +149,9 @@ public class BloodPanel extends GamePanel {
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
-				if (f != null)
+				if (f != null) {
 					path = f.getAbsolutePath() + File.separator;
+				}
 
 				if (gameFoldersList != null) {
 					ComboItem addedPath;
@@ -163,14 +165,16 @@ public class BloodPanel extends GamePanel {
 				boolean access = result.getValue();
 				messageField.setText(result.getLabel());
 
-				if (access)
+				if (access) {
 					entry.getConfig().path = path;
+				}
 
 				startButtonStatus(access);
 			}
 		});
-		if (!isPortable)
+		if (!isPortable) {
 			add(browseTW, "cell 2 0,grow");
+		}
 
 		add((openButton = new OpenButton()), "cell 3 0,grow");
 
@@ -209,12 +213,14 @@ public class BloodPanel extends GamePanel {
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
 			boolean access = result.getValue();
-			if (result.getLabel() != null)
+			if (result.getLabel() != null) {
 				messageField.setText(result.getLabel());
+			}
 
 			startButtonStatus(access);
-			if (pathField != null)
+			if (pathField != null) {
 				pathField.setText(path);
+			}
 			initialized = true;
 		}
 	}
@@ -222,11 +228,13 @@ public class BloodPanel extends GamePanel {
 	public void startButtonStatus(boolean access) {
 		launchButton.setEnabled(access);
 		if (access) {
-			if (((BloodEntry) entry).isDemo)
+			if (((BloodEntry) entry).isDemo) {
 				launchButton.setText("Play " + entry.getResourceName() + " Demo");
-			else
+			} else {
 				launchButton.setText("Play " + entry.getResourceName());
-		} else
+			}
+		} else {
 			launchButton.setText(entry.getResourceName() + " resources not found!");
+		}
 	}
 }

@@ -76,8 +76,9 @@ public class GameServices {
 
 		if (steamInstall != null) {
 			File folder = new File(steamInstall);
-			if (!folder.exists())
+			if (!folder.exists()) {
 				return null;
+			}
 		}
 		return steamInstall;
 	}
@@ -142,8 +143,9 @@ public class GameServices {
 			String[] gogpaths = { "HKLM\\Software\\WOW6432Node\\GOG.com", "HKLM\\Software\\GOG.com" };
 			for (String path : gogpaths) {
 				if (WinReg.getRegKey(path, "") != null) {
-					if (gogLibraries == null)
+					if (gogLibraries == null) {
 						gogLibraries = new ArrayList<String>();
+					}
 					gogLibraries.add(path);
 				}
 			}
@@ -152,17 +154,19 @@ public class GameServices {
 			return;
 		}
 
-		if (gogLibraries != null)
+		if (gogLibraries != null) {
 			System.out.println("Found GOG folder");
+		}
 	}
 
 	public void registerGame(Service service, GameEntry entry, String... path) {
-		if (service == Service.Steam)
+		if (service == Service.Steam) {
 			steamGamePaths.put(entry, path);
-		else if (service == Service.GOG)
+		} else if (service == Service.GOG) {
 			gogGamePaths.put(entry, path);
-		else if (service == Service.Other)
+		} else if (service == Service.Other) {
 			otherGamePaths.put(entry, path);
+		}
 	}
 
 	public ArrayList<GameLabel> getPaths(GameEntry entry) {
@@ -196,8 +200,9 @@ public class GameServices {
 						if (platform == Platform.Windows) {
 							String pathToGame = (WinReg.getRegKey(gogLibraries.get(i) + "\\" + path, "path"));
 							if (pathToGame != null && new File(pathToGame).exists()) {
-								if (!pathToGame.endsWith(File.separator))
+								if (!pathToGame.endsWith(File.separator)) {
 									pathToGame = pathToGame + File.separator;
+								}
 //								if (pathToGame.contains("Witchaven II")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN2\\"; }
 //								else if (pathToGame.contains("Witchaven")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN\\"; }
 								result.add(new GameLabel(label, pathToGame));
@@ -218,12 +223,14 @@ public class GameServices {
 
 					if (platform == Platform.Windows) {
 						String regKey = ""; // [Antology]
-						if(label.equals("[Zoom]"))
+						if(label.equals("[Zoom]")) {
 							regKey = "InstallLocation";
+						}
 						String pathToGame = (WinReg.getRegKey(path, regKey));
 						if (pathToGame != null && new File(pathToGame).exists()) {
-							if (!pathToGame.endsWith(File.separator))
+							if (!pathToGame.endsWith(File.separator)) {
 								pathToGame = pathToGame + File.separator;
+							}
 							result.add(new GameLabel(label, pathToGame));
 						}
 					}

@@ -105,8 +105,9 @@ public class About extends FramePanel {
 	
 	private void openWebpage(URI uri) throws Exception {
 	    Desktop desktop = Desktop.isDesktopSupported() ? Desktop.getDesktop() : null;
-	    if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE))
-	         desktop.browse(uri);
+	    if (desktop != null && desktop.isSupported(Desktop.Action.BROWSE)) {
+			desktop.browse(uri);
+		}
 	}
 
 	@Override

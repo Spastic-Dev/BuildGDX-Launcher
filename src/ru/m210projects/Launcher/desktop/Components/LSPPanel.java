@@ -67,8 +67,9 @@ public class LSPPanel extends GamePanel {
 			public void actionPerformed(ActionEvent e) {
 				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
-				if (f != null)
+				if (f != null) {
 					path = f.getAbsolutePath() + File.separator;
+				}
 				pathField.setText(path);
 
 				CheckFiles result = entry.checkResources(path, true);
@@ -79,8 +80,9 @@ public class LSPPanel extends GamePanel {
 				startButtonStatus(access);
 			}
 		});
-		if (!isPortable)
+		if (!isPortable) {
 			add(browseTW, "cell 1 0,grow");
+		}
 
 		add((openButton = new OpenButton()), "cell 2 0,grow");
 
@@ -127,7 +129,8 @@ public class LSPPanel extends GamePanel {
 		if (access) {
 			launchButton.setText("Play " + entry.getResourceName());
 			launchButton.requestFocus();
-		} else
+		} else {
 			launchButton.setText(entry.getResourceName() + " resources not found!");
+		}
 	}
 }

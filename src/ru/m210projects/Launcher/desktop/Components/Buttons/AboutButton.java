@@ -36,8 +36,9 @@ public class AboutButton extends FrameButton {
 		showAbout = getActionListeners()[0];
 		goBack = new ActionListener() {
 			public void actionPerformed(ActionEvent arg0) {
-				if(lastEntry != null)
+				if(lastEntry != null) {
 					main.showEntry(lastEntry);
+				}
 			}
 		};
 	}
@@ -64,8 +65,9 @@ public class AboutButton extends FrameButton {
 	
 	private void removeListeners()
 	{
-		for( ActionListener al : getActionListeners() ) 
-	        removeActionListener( al );
+		for( ActionListener al : getActionListeners() ) {
+			removeActionListener( al );
+		}
 	}
 }
 

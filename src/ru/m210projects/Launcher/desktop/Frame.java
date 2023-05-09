@@ -30,8 +30,9 @@ public class Frame {
 	private JLauncher frame;
 
 	public Frame(String path, boolean showSettings, GameEntry... entry) {
-		if(checkPortable(path, showSettings, entry))
+		if(checkPortable(path, showSettings, entry)) {
 			return;
+		}
 
 		try {
 			UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
@@ -41,14 +42,16 @@ public class Frame {
 		frame = new JLauncher("BuildGDX " + Main.appversion, currentEntry, entry);
 		frame.start();
 
-		if(currentEntry != -1)
+		if(currentEntry != -1) {
 			frame.showEntry(entry[currentEntry]);
+		}
 	}
 
 	public void dispose()
 	{
-		if(frame != null)
+		if(frame != null) {
 			frame.dispose();
+		}
 	}
 
 	public JLauncher getFrame()
@@ -114,18 +117,21 @@ public class Frame {
 		File[] fList = directory.listFiles();
 		if (fList != null) {
 			for (File file : fList) {
-				if(file.getName().toLowerCase().equals("portable"))
+				if(file.getName().toLowerCase().equals("portable")) {
 					forcePortable = true;
+				}
 				return true;
 			}
 		}
 
 		File f = new File(path + "tmp_check.write");
-		if (f.exists())
+		if (f.exists()) {
 			return f.delete();
+		}
 		try {
-			if (f.createNewFile())
+			if (f.createNewFile()) {
 				return f.delete();
+			}
 		} catch (Exception e) {
 		}
 		return false;

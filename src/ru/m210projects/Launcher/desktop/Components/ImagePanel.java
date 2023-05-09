@@ -35,8 +35,9 @@ public class ImagePanel extends JPanel {
 
 	@Override
     public void paintComponent(Graphics g) {
-		if(image == null) 
-			 image = Toolkit.getDefaultToolkit().createImage(resource);
+		if(image == null) {
+			image = Toolkit.getDefaultToolkit().createImage(resource);
+		}
         g.drawImage(image, 0, 0, this); 
     }
 }

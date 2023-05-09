@@ -11,10 +11,11 @@ public class WinReg {
 	public static String getRegKey(String path, String key) {
 		try {
 			Process process;
-			if (key == "")
+			if (key == "") {
 				process = Runtime.getRuntime().exec(REGQUERY_UTIL + "\"" + path + "\" /ve");
-			else
+			} else {
 				process = Runtime.getRuntime().exec(REGQUERY_UTIL + "\"" + path + "\" /v " + "\"" + key + "\"");
+			}
 			StreamReader reader = new StreamReader(process.getInputStream());
 
 			reader.start();
@@ -24,8 +25,9 @@ public class WinReg {
 			String result = reader.getResult();
 			int p = result.indexOf(REGSTR_TOKEN);
 
-			if (p == -1)
+			if (p == -1) {
 				return null;
+			}
 
 			return result.substring(p + REGSTR_TOKEN.length()).trim();
 		} catch (Exception e) {
@@ -50,8 +52,9 @@ public class WinReg {
 		public void run() {
 			try {
 				int c;
-				while ((c = is.read()) != -1)
+				while ((c = is.read()) != -1) {
 					sw.write(c);
+				}
 			} catch (IOException e) {
 				;
 			}
