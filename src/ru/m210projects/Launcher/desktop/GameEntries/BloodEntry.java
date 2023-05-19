@@ -24,8 +24,8 @@ import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
-//import ru.m210projects.Blood.Config;
-//import ru.m210projects.Blood.Main;
+import ru.m210projects.Blood.Config;
+import ru.m210projects.Blood.Main;
 import ru.m210projects.Build.OnSceenDisplay.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
@@ -145,14 +145,13 @@ public abstract class BloodEntry extends GameEntry {
 
 	@Override
 	public BuildConfig buildConfig(String path) {
-		return null; //(currentConfig = new Config(path, appname + ".ini"));
+		return (currentConfig = new Config(path, appname + ".ini"));
 	}
 
 	@Override
 	public BuildGame getGame(String[] args) {
-//		if(isDemo)
-//			Console.Println("Demo version detected");
-//		return new Main(getConfig(), appname, sversion, isDemo);
-		return null;
+		if(isDemo)
+			Console.Println("Demo version detected");
+		return new Main(getConfig(), appname, sversion, isDemo);
 	}
 }
