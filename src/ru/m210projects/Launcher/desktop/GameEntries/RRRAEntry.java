@@ -9,7 +9,7 @@ import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
-import ru.m210projects.Build.OnSceenDisplay.Console;
+import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
@@ -81,7 +81,7 @@ public abstract class RRRAEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " error: " + resources[i].name + " is missing!");
 				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
@@ -91,7 +91,7 @@ public abstract class RRRAEntry extends GameEntry {
 			if(resources[i].name.equals("redneck.grp") && filesMap.get(resources[i].name).length() == 141174222 ) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is wrong!");
+					System.out.println(appname + " error: " + resources[i].name + " is wrong!");
 				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is wrong<br>";
 			}

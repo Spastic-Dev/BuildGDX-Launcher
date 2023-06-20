@@ -16,7 +16,6 @@
 
 package ru.m210projects.Launcher.desktop;
 
-import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_GOLD;
 import static ru.m210projects.Build.Render.VideoMode.setFullscreen;
 
 import java.io.BufferedReader;
@@ -37,10 +36,11 @@ import ru.m210projects.Build.Audio.BuildAudio;
 import ru.m210projects.Build.Audio.BuildAudio.Driver;
 import ru.m210projects.Build.FileHandle.Cache1D;
 import ru.m210projects.Build.FileHandle.Compat;
-import ru.m210projects.Build.OnSceenDisplay.Console;
+import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.desktop.DesktopFactory;
 import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
+import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Launcher.desktop.GameEntries.BloodEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
@@ -198,7 +198,7 @@ public class Main {
 		if (newver != null) {
 			showMessage("Please update!", "New version available: " + newver + "\r\n" + getChangelog());
 		} else {
-			Console.Println("You are using the latest version");
+			System.out.println("You are using the latest version");
 		}
 
 		return newver;
@@ -238,7 +238,7 @@ public class Main {
 		dlog.setAlwaysOnTop(true);
 		dlog.setVisible(true);
 
-		Console.Println(message, OSDTEXT_GOLD);
+		System.out.println(message);
 	}
 
 	private static Platform getPlatform() {

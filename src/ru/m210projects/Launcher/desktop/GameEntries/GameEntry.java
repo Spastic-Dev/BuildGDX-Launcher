@@ -16,16 +16,16 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
-import static ru.m210projects.Build.OnSceenDisplay.Console.OSDTEXT_RED;
 import static ru.m210projects.Build.Strhandler.toLowerCase;
 
 import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
-import ru.m210projects.Build.OnSceenDisplay.Console;
+import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Launcher.desktop.CheckFiles;
 
 public abstract class GameEntry {
@@ -79,7 +79,7 @@ public abstract class GameEntry {
 		homePath = System.getProperty("user.home") + File.separator + "M210Projects" + File.separator + appname + File.separator;
 		File f = new File(homePath);
         if(!f.exists() && !f.mkdirs() && !f.isDirectory()) {
-			Console.Println("Can't create path \"" + homePath + '"', OSDTEXT_RED);
+			System.out.println("Can't create path \"" + homePath + '"');
 		}
 
         return homePath;
@@ -101,7 +101,7 @@ public abstract class GameEntry {
 		/*ResFile[] resources = getResourceFiles();
 			for (int i = 0; i < resources.length; i++) {
 				if (filesMap.get(resources[i].name) == null) {
-					if(errorMessage) Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					if(errorMessage) System.out.println(appname + " error: " + resources[i].name + " is missing!");
 					return new CheckFiles(false,resources[i].name.toUpperCase() + " is missing");
 				}
 			}*/
@@ -113,7 +113,7 @@ public abstract class GameEntry {
 		for (int i = 0; i < resources.length; i++) {
 			if (filesMap.get(resources[i].name) == null) {
 				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " error: " + resources[i].name + " is missing!");
 				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 				filesFound = false;

@@ -24,7 +24,7 @@ import java.util.HashMap;
 
 import static ru.m210projects.Build.Strhandler.toLowerCase;
 
-import ru.m210projects.Build.OnSceenDisplay.Console;
+import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
@@ -114,7 +114,7 @@ public abstract class TekwarEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " error: " + resources[i].name + " is missing!");
 				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
@@ -124,7 +124,7 @@ public abstract class TekwarEntry extends GameEntry {
 		}
 
 		if(errorMessage) {
-			Console.Println(appname + ": trying to find demo version");
+			System.out.println(appname + ": trying to find demo version");
 		}
 		isDemo = found = true;
 		resources = getDemoResource();
@@ -132,7 +132,7 @@ public abstract class TekwarEntry extends GameEntry {
 			if(resources[i].name.equals("SOUNDS") && filesMap.get(resources[i].name).length() != 2138112) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " demo error: " + resources[i].name + " is missing!");
 				}
 				break;
 			}
@@ -140,7 +140,7 @@ public abstract class TekwarEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " demo error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " demo error: " + resources[i].name + " is missing!");
 				}
 				break;
 			}
@@ -161,7 +161,7 @@ public abstract class TekwarEntry extends GameEntry {
 	@Override
 	public BuildGame getGame(String[] args) {
 		if(isDemo) {
-			Console.Println("Demo version detected");
+			System.out.println("Demo version detected");
 		}
 		
 		return new Main(getConfig(), appname, sversion, true, isDemo);

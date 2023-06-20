@@ -25,7 +25,7 @@ import java.io.File;
 import java.net.URL;
 import java.util.HashMap;
 
-import ru.m210projects.Build.OnSceenDisplay.Console;
+import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Duke3D.Config;
@@ -89,13 +89,13 @@ public abstract class NamEntry extends GameEntry {
 		String missingFiles = "<html>";
 
 		boolean found = true;
-		for (int i = 0; i < resources.length; i++) {
-			if (filesMap.get(resources[i].name) == null) {
+		for (ResFile resource : resources) {
+			if (filesMap.get(resource.name) == null) {
 				found = false;
-				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+				if (errorMessage) {
+					System.out.println(appname + " error: " + resource.name + " is missing!");
 				}
-				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
+				missingFiles = missingFiles + resource.name.toUpperCase() + " is missing<br>";
 			}
 		}
 		if(found) {
@@ -103,7 +103,7 @@ public abstract class NamEntry extends GameEntry {
 		}
 
 		if(errorMessage) {
-			Console.Println(appname + ": trying to find another version");
+			System.out.println(appname + ": trying to find another version");
 		}
 
 		resources = getNapalmFiles();
@@ -112,7 +112,7 @@ public abstract class NamEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " error: " + resources[i].name + " is missing!");
 				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}

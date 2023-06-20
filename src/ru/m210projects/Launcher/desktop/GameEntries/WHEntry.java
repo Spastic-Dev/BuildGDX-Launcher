@@ -96,7 +96,7 @@ public abstract class WHEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) 
-					Console.Println(appname + " [WH res] error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " [WH res] error: " + resources[i].name + " is missing!");
 				break;
 			}
 		}
@@ -104,7 +104,7 @@ public abstract class WHEntry extends GameEntry {
 		if(found) return true;
 		
 		if(errorMessage) 
-			Console.Println(appname + ": trying to find WH2");
+			System.out.println(appname + ": trying to find WH2");
 
 		isWH2 = found = true;
 		resources = getWH2ResourceFiles();
@@ -112,7 +112,7 @@ public abstract class WHEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) 
-					Console.Println(appname + " [WH2 res] error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " [WH2 res] error: " + resources[i].name + " is missing!");
 				break;
 			}
 		}

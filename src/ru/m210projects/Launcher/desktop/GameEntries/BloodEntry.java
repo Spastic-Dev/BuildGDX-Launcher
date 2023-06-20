@@ -26,7 +26,7 @@ import java.util.HashMap;
 
 import ru.m210projects.Blood.Config;
 import ru.m210projects.Blood.Main;
-import ru.m210projects.Build.OnSceenDisplay.Console;
+import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
@@ -113,7 +113,7 @@ public abstract class BloodEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " error: " + resources[i].name + " is missing!");
 				}
 				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
 			}
@@ -123,7 +123,7 @@ public abstract class BloodEntry extends GameEntry {
 		}
 		
 		if(errorMessage) {
-			Console.Println(appname + ": trying to find demo version");
+			System.out.println(appname + ": trying to find demo version");
 		}
 		isDemo = found = true;
 		resources = getDemoResource();
@@ -131,7 +131,7 @@ public abstract class BloodEntry extends GameEntry {
 			if (filesMap.get(resources[i].name) == null) {
 				found = false;
 				if(errorMessage) {
-					Console.Println(appname + " error: " + resources[i].name + " is missing!");
+					System.out.println(appname + " error: " + resources[i].name + " is missing!");
 				}
 			}
 			
@@ -151,7 +151,7 @@ public abstract class BloodEntry extends GameEntry {
 	@Override
 	public BuildGame getGame(String[] args) {
 		if(isDemo)
-			Console.Println("Demo version detected");
+			System.out.println("Demo version detected");
 		return new Main(getConfig(), appname, sversion, isDemo);
 	}
 }
