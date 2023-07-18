@@ -76,7 +76,7 @@ public class Frame {
 
 		if(currentEntry != -1) {
 			BuildConfig currentConfig = entry[currentEntry].buildConfig(currentPath);
-			currentConfig.path = currentPath;
+			currentConfig.gamePath = currentPath;
 
 			if(!currentConfig.startup || (path != null && !showSettings))
 			{

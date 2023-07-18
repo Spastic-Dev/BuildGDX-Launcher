@@ -81,8 +81,8 @@ public class BloodPanel extends GamePanel {
 			if (labels.size() > 0) {
 				gameFoldersList = new JComboBox<ComboItem>();
 				final BuildConfig cfg = entry.getConfig();
-				final ComboItem cfgPath = new ComboItem(cfg.path, cfg.path);
-				if (cfg.path != null) {
+				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath);
+				if (cfg.gamePath != null) {
 					gameFoldersList.addItem(cfgPath);
 				}
 
@@ -92,7 +92,7 @@ public class BloodPanel extends GamePanel {
 						if (!Init) {
 							for (GameLabel label : labels) {
 								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
-								if (Objects.equals(label.path, cfg.path)) {
+								if (Objects.equals(label.path, cfg.gamePath)) {
 									gameFoldersList.insertItemAt(path, 0);
 									gameFoldersList.removeItem(cfgPath);
 								} else {
@@ -122,7 +122,7 @@ public class BloodPanel extends GamePanel {
 						CheckFiles result = entry.checkResources(path, true);
 						boolean access = result.getValue();
 						messageField.setText(result.getLabel());
-						entry.getConfig().path = path;
+						entry.getConfig().gamePath = path;
 						startButtonStatus(access);
 
 					}
@@ -166,7 +166,7 @@ public class BloodPanel extends GamePanel {
 				messageField.setText(result.getLabel());
 
 				if (access) {
-					entry.getConfig().path = path;
+					entry.getConfig().gamePath = path;
 				}
 
 				startButtonStatus(access);
@@ -207,7 +207,7 @@ public class BloodPanel extends GamePanel {
 	@Override
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
-		path = cfg.path != null ? cfg.path : GameEntry.getDirPath();
+		path = cfg.gamePath != null ? cfg.gamePath : GameEntry.getDirPath();
 		openButton.update(path);
 
 		if (!initialized) {

@@ -46,7 +46,6 @@ import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Audio.BuildAudio;
 import ru.m210projects.Build.Audio.BuildAudio.Driver;
 import ru.m210projects.Build.Audio.DummySound;
-import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.Render.Renderer.RenderType;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.desktop.DesktopFactory;
@@ -335,7 +334,7 @@ public class Settings extends FramePanel {
 			if (portableConfig.userfolder != (userHome)) {
 				portableConfig.userfolder = userHome;
 				// ����� ��������� cfg.userfolder ���� � ����
-				portableConfig.saveConfig(new Compat(null, null), portableConfig.path);
+				portableConfig.saveConfig(new Compat(null, null), portableConfig.gamePath);
 			}
 
 			if (userHome) {

@@ -34,8 +34,6 @@ import ru.m210projects.Build.Architecture.BuildGdx;
 import ru.m210projects.Build.Architecture.BuildApplication.Platform;
 import ru.m210projects.Build.Audio.BuildAudio;
 import ru.m210projects.Build.Audio.BuildAudio.Driver;
-import ru.m210projects.Build.FileHandle.Cache1D;
-import ru.m210projects.Build.FileHandle.Compat;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.desktop.DesktopFactory;
@@ -138,9 +136,7 @@ public class Main {
 	private static void launchPort(String[] args, String gamePath, GameEntry entry) {
 		BuildConfiguration appcfg = new BuildConfiguration();
 		BuildConfig cfg = entry.getConfig();
-
-		BuildGdx.compat = new Compat(gamePath, (fr != null && fr.forcePortable) ? gamePath : cfg.cfgPath);
-		BuildGdx.cache = new Cache1D(BuildGdx.compat);
+		cfg.gamePath = gamePath;
 
 		appcfg.fullscreen = setFullscreen(cfg.ScreenWidth, cfg.ScreenHeight, cfg.fullscreen == 1);
 		appcfg.width = (cfg.ScreenWidth);

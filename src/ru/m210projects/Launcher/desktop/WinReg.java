@@ -52,7 +52,7 @@ public class WinReg {
 		public void run() {
 			try {
 				int c;
-				while ((c = is.read()) != -1) {
+				while ((c = StreamUtils.readSignedByte(is)) != -1) {
 					sw.write(c);
 				}
 			} catch (IOException e) {
