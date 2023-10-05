@@ -16,16 +16,15 @@
 
 package ru.m210projects.Launcher.desktop.GameEntries;
 
-import static ru.m210projects.Launcher.desktop.Main.appversion;
-import static ru.m210projects.Launcher.desktop.Main.headerPath;
-import static ru.m210projects.Launcher.desktop.Main.iconPath;
-
 import java.net.URL;
+import java.nio.file.Path;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Duke3D.Config;
 import ru.m210projects.Duke3D.Main;
+
+import static ru.m210projects.Launcher.desktop.Main.*;
 
 public abstract class DukeEntry extends GameEntry {
 
@@ -68,7 +67,7 @@ public abstract class DukeEntry extends GameEntry {
 	}
 
 	@Override
-	public BuildConfig buildConfig(String path) {
+	public BuildConfig buildConfig(Path path) {
 		return (currentConfig = new Config(path, appname + ".ini"));
 	}
 
@@ -76,4 +75,5 @@ public abstract class DukeEntry extends GameEntry {
 	public BuildGame getGame(String[] args) {
 		return new Main(getConfig(), appname, sversion, 0, true);
 	}
+
 }

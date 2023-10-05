@@ -21,6 +21,8 @@ import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -65,12 +67,12 @@ public class DukePanel extends GamePanel {
 
 		main.services.registerGame(Service.GOG, entry, "[GOG]:\\" + "GOGDUKE3D");
 
-		main.services.registerGame(Service.Steam, entry,
+		main.services.registerGame(Service.SERVICE, entry,
 				"[WT Steam]:\\" + "Duke Nukem 3D Twentieth Anniversary World Tour",
 				"[Megaton Steam]:\\" + "Duke Nukem 3D" + File.separator + "gameroot",
 				"[3DRA Steam]:\\" + "Duke Nukem 3D" + File.separator + "Duke Nukem 3D");
 
-		main.services.registerGame(Service.Other, entry, "[Zoom]:\\"
+		main.services.registerGame(Service.OTHER, entry, "[Zoom]:\\"
 				+ "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",
 				"[Zoom]:\\"
 						+ "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",
@@ -89,7 +91,7 @@ public class DukePanel extends GamePanel {
 			if (labels.size() > 0) {
 				gameFoldersList = new JComboBox<ComboItem>();
 				final BuildConfig cfg = entry.getConfig();
-				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath);
+				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath.toString());
 				if (cfg.gamePath != null) {
 					gameFoldersList.addItem(cfgPath);
 				}
@@ -99,8 +101,8 @@ public class DukePanel extends GamePanel {
 					public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 						if (!Init) {
 							for (GameLabel label : labels) {
-								if (label.label.equals("[Anthology]") && !label.path.endsWith("Duke Nukem 3D\\")) {
-									label.path += "Duke Nukem 3D\\";
+								if (label.label.equals("[Anthology]") && !label.path.endsWith("Duke Nukem 3D")) {
+									label.path = label.path.resolve("Duke Nukem 3D");
 								}
 
 								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
@@ -113,7 +115,6 @@ public class DukePanel extends GamePanel {
 							}
 
 							Init = true;
-
 						}
 					}
 
@@ -143,7 +144,7 @@ public class DukePanel extends GamePanel {
 
 				BoundsPopupMenuListener listener = new BoundsPopupMenuListener(true, false);
 				gameFoldersList.addPopupMenuListener(listener);
-				gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
+				gameFoldersList.setPrototypeDisplayValue(new ComboItem(null, ""));
 
 				add(gameFoldersList, "cell 0 0,grow");
 			} else {
@@ -160,18 +161,18 @@ public class DukePanel extends GamePanel {
 		browseTW.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
 						entry.getIcon16());
 				if (f != null) {
-					path = f.getAbsolutePath() + File.separator;
+					path = Paths.get(f.getAbsolutePath());
 				}
 
 				if (gameFoldersList != null) {
 					ComboItem addedPath;
-					gameFoldersList.addItem(addedPath = new ComboItem(path, path));
+					gameFoldersList.addItem(addedPath = new ComboItem(path, path.toString()));
 					gameFoldersList.setSelectedItem(addedPath);
 				} else if (pathField != null) {
-					pathField.setText(path);
+					pathField.setText(path.toString());
 				}
 
 				CheckFiles result = entry.checkResources(path, true);
@@ -217,7 +218,7 @@ public class DukePanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.gamePath != null ? cfg.gamePath : GameEntry.getDirPath();
-		openButton.update(path);
+		openButton.update(path.toString());
 
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
@@ -226,7 +227,7 @@ public class DukePanel extends GamePanel {
 
 			startButtonStatus(access);
 			if (pathField != null) {
-				pathField.setText(path);
+				pathField.setText(path.toString());
 			}
 			initialized = true;
 		}

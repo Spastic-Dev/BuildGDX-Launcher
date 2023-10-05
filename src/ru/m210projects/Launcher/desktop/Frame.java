@@ -17,6 +17,8 @@
 package ru.m210projects.Launcher.desktop;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import javax.swing.UIManager;
 
 import ru.m210projects.Build.Settings.BuildConfig;
@@ -29,7 +31,7 @@ public class Frame {
 	private int currentEntry;
 	private JLauncher frame;
 
-	public Frame(String path, boolean showSettings, GameEntry... entry) {
+	public Frame(Path path, boolean showSettings, GameEntry... entry) {
 		if(checkPortable(path, showSettings, entry)) {
 			return;
 		}
@@ -59,9 +61,9 @@ public class Frame {
 		return frame;
 	}
 
-	private boolean checkPortable(String path, boolean showSettings, GameEntry... entry)
+	private boolean checkPortable(Path path, boolean showSettings, GameEntry... entry)
 	{
-		String currentPath = (path != null) ? path : GameEntry.getDirPath();
+		Path currentPath = (path != null) ? path : GameEntry.getDirPath();
 		currentEntry = -1;
 
 		// search game in current directory
@@ -112,19 +114,21 @@ public class Frame {
 //		return filesMap;
 //	}
 
-	private boolean checkPortablePath(String path) {
-		File directory = new File(path);
+	private boolean checkPortablePath(Path path) {
+		File directory = path.toFile();
 		File[] fList = directory.listFiles();
 		if (fList != null) {
 			for (File file : fList) {
-				if(file.getName().toLowerCase().equals("portable")) {
+				if(file.getName().equalsIgnoreCase("portable")) {
 					forcePortable = true;
 				}
 				return true;
 			}
 		}
 
-		File f = new File(path + "tmp_check.write");
+		// Files.isWritable(path.resolve("tmp_check.write"));
+
+		File f = path.resolve("tmp_check.write").toFile();
 		if (f.exists()) {
 			return f.delete();
 		}

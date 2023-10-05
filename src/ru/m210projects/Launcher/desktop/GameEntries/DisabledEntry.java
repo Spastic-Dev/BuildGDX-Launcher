@@ -3,6 +3,8 @@ package ru.m210projects.Launcher.desktop.GameEntries;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 
+import java.nio.file.Path;
+
 public abstract class DisabledEntry extends GameEntry {
 
 	public DisabledEntry(String appname) {
@@ -23,7 +25,7 @@ public abstract class DisabledEntry extends GameEntry {
 	}
 	
 	@Override
-	public BuildConfig buildConfig(String path) {
+	public BuildConfig buildConfig(Path path) {
 		return null;
 	}
 	
@@ -33,7 +35,7 @@ public abstract class DisabledEntry extends GameEntry {
 	}
 	
 	@Override
-	public void startGame(String gamePath) {
+	public void startGame(Path gamePath) {
 		
 	}
 }

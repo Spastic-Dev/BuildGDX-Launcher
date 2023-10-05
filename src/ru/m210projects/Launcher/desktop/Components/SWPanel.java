@@ -21,6 +21,7 @@ import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -67,7 +68,7 @@ public class SWPanel extends GamePanel {
 				"[Redux GOG]:\\" + "Games\\1618073558", //
 				"[Complete GOG]:\\" + "GOGSHADOWARRIOR");
 
-		main.services.registerGame(Service.Steam, entry,
+		main.services.registerGame(Service.SERVICE, entry,
 				"[Redux Steam]:\\" + "Shadow Warrior Classic" + File.separator + "gameroot",
 				"[Classic Steam]:\\" + "Shadow Warrior Original" + File.separator + "gameroot",
 				"[3RDA Steam]:\\" + "Shadow Warrior DOS" + File.separator + "Shadow Warrior");
@@ -82,7 +83,7 @@ public class SWPanel extends GamePanel {
 			if (labels.size() > 0) {
 				gameFoldersList = new JComboBox<ComboItem>();
 				final BuildConfig cfg = entry.getConfig();
-				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath);
+				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath.toString());
 				if (cfg.gamePath != null) {
 					gameFoldersList.addItem(cfgPath);
 				}
@@ -132,7 +133,7 @@ public class SWPanel extends GamePanel {
 
 				BoundsPopupMenuListener listener = new BoundsPopupMenuListener(true, false);
 				gameFoldersList.addPopupMenuListener(listener);
-				gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
+				gameFoldersList.setPrototypeDisplayValue(new ComboItem(null, ""));
 
 				add(gameFoldersList, "cell 0 0,grow");
 			} else {
@@ -149,18 +150,18 @@ public class SWPanel extends GamePanel {
 		browseTW.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
 						entry.getIcon16());
 				if (f != null) {
-					path = f.getAbsolutePath() + File.separator;
+					path = Paths.get(f.getAbsolutePath());
 				}
 
 				if (gameFoldersList != null) {
 					ComboItem addedPath;
-					gameFoldersList.addItem(addedPath = new ComboItem(path, path));
+					gameFoldersList.addItem(addedPath = new ComboItem(path, path.toString()));
 					gameFoldersList.setSelectedItem(addedPath);
 				} else if (pathField != null) {
-					pathField.setText(path);
+					pathField.setText(path.toString());
 				}
 
 				CheckFiles result = entry.checkResources(path, true);
@@ -207,7 +208,7 @@ public class SWPanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.gamePath != null ? cfg.gamePath : GameEntry.getDirPath();
-		openButton.update(path);
+		openButton.update(path.toString());
 
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
@@ -218,7 +219,7 @@ public class SWPanel extends GamePanel {
 
 			startButtonStatus(access);
 			if (pathField != null) {
-				pathField.setText(path);
+				pathField.setText(path.toString());
 			}
 			initialized = true;
 		}

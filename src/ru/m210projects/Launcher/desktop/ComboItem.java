@@ -1,15 +1,17 @@
 package ru.m210projects.Launcher.desktop;
 
+import java.nio.file.Path;
+
 public class ComboItem {
-    private String value;
+    private Path value;
     private String label;
 
-    public ComboItem(String value, String label) {
+    public ComboItem(Path value, String label) {
         this.value = value;
         this.label = label;
     }
 
-    public String getValue() {
+    public Path getValue() {
         return this.value;
     }
 

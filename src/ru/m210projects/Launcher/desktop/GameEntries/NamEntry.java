@@ -23,6 +23,7 @@ import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.io.File;
 import java.net.URL;
+import java.nio.file.Path;
 import java.util.HashMap;
 
 import ru.m210projects.Build.osd.Console;
@@ -71,8 +72,8 @@ public abstract class NamEntry extends GameEntry {
 	}
 
 	@Override
-	public CheckFiles checkResources(String path, boolean errorMessage) {
-		File directory = new File(path);
+	public CheckFiles checkResources(Path path, boolean errorMessage) {
+		File directory = path.toFile();
 
 		File[] fList = directory.listFiles();
 		if(fList == null) {
@@ -136,7 +137,7 @@ public abstract class NamEntry extends GameEntry {
 	}
 
 	@Override
-	public BuildConfig buildConfig(String path) {
+	public BuildConfig buildConfig(Path path) {
 		return (currentConfig = new Config(path, appname + ".ini"));
 	}
 

@@ -19,12 +19,14 @@ package ru.m210projects.Launcher.desktop.Components;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
+import java.nio.file.Path;
+
 public abstract class GamePanel extends FramePanel {
 
 	private static final long serialVersionUID = 1L;
 
 	protected GameEntry entry;
-	protected String path;
+	protected Path path;
 	public SettingsButton settings;
 
 	public GamePanel(GameEntry entry) {

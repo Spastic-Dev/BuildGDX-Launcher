@@ -5,6 +5,7 @@ import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 import java.net.URL;
+import java.nio.file.Path;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
@@ -121,7 +122,7 @@ public abstract class WH2Entry extends GameEntry {
 	}*/
 
 	@Override
-	public BuildConfig buildConfig(String path) {
+	public BuildConfig buildConfig(Path path) {
 		return (currentConfig = new Config(path, appname + ".ini"));
 	}
 

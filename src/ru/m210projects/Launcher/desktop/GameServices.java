@@ -17,20 +17,23 @@
 package ru.m210projects.Launcher.desktop;
 
 import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Scanner;
 
-import ru.m210projects.Build.Architecture.BuildApplication.Platform;
+import ru.m210projects.Build.Architecture.Platform;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
 public class GameServices {
 
 	public static class GameLabel {
 		public String label;
-		public String path;
+		public Path path;
 
-		public GameLabel(String label, String path) {
+		public GameLabel(String label, Path path) {
 			this.label = label;
 			this.path = path;
 		}
@@ -38,15 +41,15 @@ public class GameServices {
 
 	private ArrayList<String> steamLibraries;
 	private ArrayList<String> gogLibraries;
-	private HashMap<GameEntry, String[]> steamGamePaths = new HashMap<GameEntry, String[]>();
-	private HashMap<GameEntry, String[]> gogGamePaths = new HashMap<GameEntry, String[]>();
-	private HashMap<GameEntry, String[]> otherGamePaths = new HashMap<GameEntry, String[]>();
+	private final HashMap<GameEntry, String[]> steamGamePaths = new HashMap<GameEntry, String[]>();
+	private final HashMap<GameEntry, String[]> gogGamePaths = new HashMap<GameEntry, String[]>();
+	private final HashMap<GameEntry, String[]> otherGamePaths = new HashMap<GameEntry, String[]>();
 
-	private ArrayList<GameLabel> result = new ArrayList<GameLabel>();
-	private Platform platform;
+	private final ArrayList<GameLabel> result = new ArrayList<GameLabel>();
+	private final Platform platform;
 
 	public enum Service {
-		Steam, GOG, Other
+		SERVICE, GOG, OTHER
 	}
 
 	public GameServices(Platform platform) {
@@ -57,14 +60,14 @@ public class GameServices {
 	}
 
 	private String getSteamFolder(Platform platform) {
-		String steamInstall = null;
+		String steamInstall;
 		switch (platform) {
 		case Linux:
 			steamInstall = System.getProperty("user.home") + File.separator + ".steam" + File.separator + "steam";
 			steamInstall = (steamInstall + File.separator + "steamapps" + File.separator);
 			break;
 		case Windows:
-			steamInstall = WinReg.getRegKey("HKCU\\Software\\Valve\\Steam", "SteamPath");
+			steamInstall = WinReg.getRegValue("HKCU\\Software\\Valve\\Steam", "SteamPath");
 			if (steamInstall != null) {
 				steamInstall = (steamInstall + File.separator + "steamapps" + File.separator).replace("/",
 						File.separator);
@@ -88,12 +91,12 @@ public class GameServices {
 		if (steamInstall != null) {
 			System.out.println("Found Steam folder");
 
-			steamLibraries = new ArrayList<String>();
+			steamLibraries = new ArrayList<>();
 			steamLibraries.add(steamInstall + "common" + File.separator);
 			System.out.println(steamLibraries.get(0));
 
 			String pathToVdf = steamInstall + "libraryfolders.vdf";
-			Scanner input = null;
+			Scanner input;
 			try {
 				input = new Scanner(new File(pathToVdf));
 				String message = input.nextLine();
@@ -142,7 +145,7 @@ public class GameServices {
 		case Windows:
 			String[] gogpaths = { "HKLM\\Software\\WOW6432Node\\GOG.com", "HKLM\\Software\\GOG.com" };
 			for (String path : gogpaths) {
-				if (WinReg.getRegKey(path, "") != null) {
+				if (WinReg.getRegValue(path, "") != null) {
 					if (gogLibraries == null) {
 						gogLibraries = new ArrayList<String>();
 					}
@@ -160,11 +163,11 @@ public class GameServices {
 	}
 
 	public void registerGame(Service service, GameEntry entry, String... path) {
-		if (service == Service.Steam) {
+		if (service == Service.SERVICE) {
 			steamGamePaths.put(entry, path);
 		} else if (service == Service.GOG) {
 			gogGamePaths.put(entry, path);
-		} else if (service == Service.Other) {
+		} else if (service == Service.OTHER) {
 			otherGamePaths.put(entry, path);
 		}
 	}
@@ -172,15 +175,15 @@ public class GameServices {
 	public ArrayList<GameLabel> getPaths(GameEntry entry) {
 		result.clear();
 
-		if (steamLibraries != null && steamLibraries.size() > 0) {
+		if (steamLibraries != null && !steamLibraries.isEmpty()) {
 			String[] paths = steamGamePaths.get(entry);
 			if (paths != null) {
 				for (int i = 0; i < steamLibraries.size(); i++) {
 					for (String s : paths) {
 						int index = s.indexOf(":\\");
 						String label = s.substring(0, index);
-						String path = steamLibraries.get(i) + s.substring(index + 2).trim() + File.separator;
-						if (new File(path).exists()) {
+						Path path = Paths.get(steamLibraries.get(i) + s.substring(index + 2).trim());
+						if (Files.exists(path)) {
 							result.add(new GameLabel(label, path));
 						}
 					}
@@ -188,7 +191,7 @@ public class GameServices {
 			}
 		}
 
-		if (gogLibraries != null && gogGamePaths.size() > 0) {
+		if (gogLibraries != null && !gogGamePaths.isEmpty()) {
 			String[] paths = gogGamePaths.get(entry);
 			if (paths != null) {
 				for (int i = 0; i < gogLibraries.size(); i++) {
@@ -198,14 +201,9 @@ public class GameServices {
 						String path = s.substring(index + 2).trim();
 
 						if (platform == Platform.Windows) {
-							String pathToGame = (WinReg.getRegKey(gogLibraries.get(i) + "\\" + path, "path"));
+							String pathToGame = (WinReg.getRegValue(gogLibraries.get(i) + "\\" + path, "path"));
 							if (pathToGame != null && new File(pathToGame).exists()) {
-								if (!pathToGame.endsWith(File.separator)) {
-									pathToGame = pathToGame + File.separator;
-								}
-//								if (pathToGame.contains("Witchaven II")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN2\\"; }
-//								else if (pathToGame.contains("Witchaven")) { pathToGame = pathToGame + "Enhanced\\GAME\\WHAVEN\\"; }
-								result.add(new GameLabel(label, pathToGame));
+								result.add(new GameLabel(label, Paths.get(pathToGame)));
 							}
 						}
 					}
@@ -213,7 +211,7 @@ public class GameServices {
 			}
 		}
 
-		if (otherGamePaths.size() > 0) {
+		if (!otherGamePaths.isEmpty()) {
 			String[] paths = otherGamePaths.get(entry);
 			if (paths != null) {
 				for (String s : paths) {
@@ -226,12 +224,9 @@ public class GameServices {
 						if(label.equals("[Zoom]")) {
 							regKey = "InstallLocation";
 						}
-						String pathToGame = (WinReg.getRegKey(path, regKey));
+						String pathToGame = (WinReg.getRegValue(path, regKey));
 						if (pathToGame != null && new File(pathToGame).exists()) {
-							if (!pathToGame.endsWith(File.separator)) {
-								pathToGame = pathToGame + File.separator;
-							}
-							result.add(new GameLabel(label, pathToGame));
+							result.add(new GameLabel(label, Paths.get(pathToGame)));
 						}
 					}
 				}

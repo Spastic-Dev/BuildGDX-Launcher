@@ -19,6 +19,7 @@ package ru.m210projects.Launcher.desktop.GameEntries;
 import static ru.m210projects.Launcher.desktop.Main.*;
 
 import java.net.URL;
+import java.nio.file.Path;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
@@ -75,7 +76,7 @@ public abstract class LSPEntry extends GameEntry {
 	}
 
 	@Override
-	public BuildConfig buildConfig(String path) {
+	public BuildConfig buildConfig(Path path) {
 		return (currentConfig = new Config(path, appname + ".ini"));
 	}
 

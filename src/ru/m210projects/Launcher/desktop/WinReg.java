@@ -1,30 +1,30 @@
 package ru.m210projects.Launcher.desktop;
 
 import java.io.*;
+import java.util.Objects;
 
 public class WinReg {
 
 	private static final String REGQUERY_UTIL = "reg query ";
 	private static final String REGSTR_TOKEN = "REG_SZ";
-	// private static final String REGDWORD_TOKEN = "REG_DWORD";
 
-	public static String getRegKey(String path, String key) {
+	public static String getRegValue(String path, String key) {
 		try {
 			Process process;
-			if (key == "") {
+			if (Objects.equals(key, "")) {
 				process = Runtime.getRuntime().exec(REGQUERY_UTIL + "\"" + path + "\" /ve");
 			} else {
 				process = Runtime.getRuntime().exec(REGQUERY_UTIL + "\"" + path + "\" /v " + "\"" + key + "\"");
 			}
-			StreamReader reader = new StreamReader(process.getInputStream());
-
-			reader.start();
 			process.waitFor();
-			reader.join();
 
-			String result = reader.getResult();
+			StringBuilder buffer = new StringBuilder();
+			BufferedReader reader = new BufferedReader(new InputStreamReader(process.getInputStream()));
+			while (reader.ready()) {
+				buffer.append(reader.readLine());
+			}
+			String result = buffer.toString();
 			int p = result.indexOf(REGSTR_TOKEN);
-
 			if (p == -1) {
 				return null;
 			}
@@ -32,36 +32,6 @@ public class WinReg {
 			return result.substring(p + REGSTR_TOKEN.length()).trim();
 		} catch (Exception e) {
 			return null;
-		}
-	}
-
-	// public static Boolean checkRegKey(String path) {
-
-	// }
-
-	static class StreamReader extends Thread {
-		private InputStream is;
-		private StringWriter sw;
-
-		StreamReader(InputStream is) {
-			this.is = is;
-			sw = new StringWriter();
-		}
-
-		@Override
-		public void run() {
-			try {
-				int c;
-				while ((c = StreamUtils.readSignedByte(is)) != -1) {
-					sw.write(c);
-				}
-			} catch (IOException e) {
-				;
-			}
-		}
-
-		String getResult() {
-			return sw.toString();
 		}
 	}
 }

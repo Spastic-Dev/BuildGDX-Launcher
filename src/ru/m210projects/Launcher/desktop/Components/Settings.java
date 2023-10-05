@@ -40,16 +40,9 @@ import javax.swing.JLabel;
 import javax.swing.JTextField;
 import javax.swing.filechooser.FileNameExtensionFilter;
 
-import com.badlogic.gdx.Graphics.DisplayMode;
-
 import net.miginfocom.swing.MigLayout;
-import ru.m210projects.Build.Audio.BuildAudio;
-import ru.m210projects.Build.Audio.BuildAudio.Driver;
-import ru.m210projects.Build.Audio.DummySound;
 import ru.m210projects.Build.Render.Renderer.RenderType;
 import ru.m210projects.Build.Settings.BuildConfig;
-import ru.m210projects.Build.desktop.DesktopFactory;
-import ru.m210projects.Build.desktop.audio.midi.MidiMusicModule;
 import ru.m210projects.Launcher.desktop.JLauncher;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
 
@@ -92,8 +85,6 @@ public class Settings extends FramePanel {
 
 	@Override
 	public void init() {
-		DesktopFactory.InitVideoModes();
-
 		this.setLayout(new MigLayout("", "[left][grow]", "[][][][][][][][]"));
 		this.add(new JLabel("Resolution:"), "cell 0 0");
 
@@ -105,10 +96,10 @@ public class Settings extends FramePanel {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
 				if (e.getStateChange() == ItemEvent.SELECTED) {
-					DisplayMode mode = getmode(comboResolution.getSelectedIndex());
-					entry.getConfig().ScreenWidth = mode.width;
-					entry.getConfig().ScreenHeight = mode.height;
-					chckbxFullscreen.setEnabled(true);
+//					DisplayMode mode = getmode(comboResolution.getSelectedIndex());
+//					entry.getConfig().ScreenWidth = mode.width;
+//					entry.getConfig().ScreenHeight = mode.height;
+//					chckbxFullscreen.setEnabled(true);
 				}
 			}
 		});
@@ -172,14 +163,14 @@ public class Settings extends FramePanel {
 		comboSound = new JComboBox<String>();
 
 		List<String> names = new ArrayList<String>();
-		BuildAudio.getDeviceslList(Driver.Sound, names);
-		for (int i = 0; i < names.size(); i++) {
-			if (names.get(i).equals(DummySound.name)) {
-				comboSound.addItem("None");
-			} else {
-				comboSound.addItem(names.get(i));
-			}
-		}
+//		BuildAudio.getDeviceslList(Driver.Sound, names);
+//		for (int i = 0; i < names.size(); i++) {
+//			if (names.get(i).equals(DummySound.name)) {
+//				comboSound.addItem("None");
+//			} else {
+//				comboSound.addItem(names.get(i));
+//			}
+//		}
 		comboSound.addItemListener(new ItemListener() {
 			@Override
 			public void itemStateChanged(ItemEvent e) {
@@ -194,11 +185,11 @@ public class Settings extends FramePanel {
 
 		comboMidi = new JComboBox<String>();
 		comboMidi.addItem("None");
-		List<MidiDevice> devices = MidiMusicModule.getDevices();
-		for (int i = 0; i < devices.size(); i++) {
-			String name = devices.get(i).getDeviceInfo().getName();
-			comboMidi.addItem(name);
-		}
+//		List<MidiDevice> devices = MidiMusicModule.getDevices();
+//		for (int i = 0; i < devices.size(); i++) {
+//			String name = devices.get(i).getDeviceInfo().getName();
+//			comboMidi.addItem(name);
+//		}
 
 		comboMidi.addItemListener(new ItemListener() {
 			@Override
@@ -233,7 +224,7 @@ public class Settings extends FramePanel {
 
 				JFileChooser fileChooser = new JFileChooser();
 				fileChooser.setAcceptAllFileFilterUsed(false);
-				fileChooser.setCurrentDirectory(new File(GameEntry.getDirPath()));
+				fileChooser.setCurrentDirectory(GameEntry.getDirPath().toFile());
 				fileChooser.addChoosableFileFilter(new FileNameExtensionFilter("SoundFont bank (*.sf2)", "sf2"));
 				fileChooser
 						.addChoosableFileFilter(new FileNameExtensionFilter("Downloadable Sounds bank (*.dls)", "dls"));
@@ -265,7 +256,7 @@ public class Settings extends FramePanel {
 			@Override
 			public void actionPerformed(ActionEvent arg0) {
 				try {
-					File file = new File(entry.getConfig().cfgPath);
+					File file = entry.getConfig().cfgPath.toFile();
 					Desktop desktop = Desktop.getDesktop();
 					desktop.open(file);
 				} catch (Exception e) {
@@ -333,8 +324,8 @@ public class Settings extends FramePanel {
 		if (portableEntry != null && portableEntry == entry) {
 			if (portableConfig.userfolder != (userHome)) {
 				portableConfig.userfolder = userHome;
-				// ����� ��������� cfg.userfolder ���� � ����
-				portableConfig.saveConfig(new Compat(null, null), portableConfig.gamePath);
+
+				portableConfig.saveConfig(portableConfig.gamePath);
 			}
 
 			if (userHome) {

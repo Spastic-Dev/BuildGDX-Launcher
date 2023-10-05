@@ -20,6 +20,7 @@ import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.nio.file.Paths;
 
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -66,12 +67,12 @@ public class TekwarPanel extends GamePanel {
 		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
 						entry.getIcon16());
 				if (f != null) {
-					path = f.getAbsolutePath() + File.separator;
+					path = Paths.get(f.getAbsolutePath());
 				}
-				pathField.setText(path);
+				pathField.setText(path.toString());
 
 				CheckFiles result = entry.checkResources(path, true);
 				boolean access = result.getValue();
@@ -114,7 +115,7 @@ public class TekwarPanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.gamePath != null ? cfg.gamePath : GameEntry.getDirPath();
-		openButton.update(path);
+		openButton.update(path.toString());
 		
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
@@ -123,7 +124,7 @@ public class TekwarPanel extends GamePanel {
 				messageField.setText(result.getLabel());
 			}
 
-			pathField.setText(path);
+			pathField.setText(path.toString());
 			startButtonStatus(access);
 			initialized = true;
 		}

@@ -21,6 +21,8 @@ import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
 import java.util.Objects;
 
@@ -66,7 +68,7 @@ public class WHPanel extends GamePanel {
 		main.services.registerGame(Service.GOG, entry,
 				"[GOG]:\\" + "Games\\1315510047");
 
-		main.services.registerGame(Service.Steam, entry,
+		main.services.registerGame(Service.SERVICE, entry,
 				"[Steam]:\\" + "Witchaven" + File.separator + "Enhanced" + File.separator + "GAME" + File.separator + "WHAVEN");
 	}
 
@@ -79,7 +81,7 @@ public class WHPanel extends GamePanel {
 			if (labels.size() > 0) {
 				gameFoldersList = new JComboBox<ComboItem>();
 				final BuildConfig cfg = entry.getConfig();
-				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath);
+				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath.toString());
 				if (cfg.gamePath != null) {
 					gameFoldersList.addItem(cfgPath);
 				}
@@ -90,7 +92,7 @@ public class WHPanel extends GamePanel {
 						if (!Init) {
 							for (GameLabel label : labels) {
 								if(label.label.equals("[GOG]")) {
-									label.path += "Enhanced\\GAME\\WHAVEN\\";
+									label.path = label.path.resolve("Enhanced\\GAME\\WHAVEN\\");
 								}
 
 								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
@@ -133,7 +135,7 @@ public class WHPanel extends GamePanel {
 
 				BoundsPopupMenuListener listener = new BoundsPopupMenuListener(true, false);
 				gameFoldersList.addPopupMenuListener(listener);
-				gameFoldersList.setPrototypeDisplayValue(new ComboItem("", ""));
+				gameFoldersList.setPrototypeDisplayValue(new ComboItem(null, ""));
 
 				add(gameFoldersList, "cell 0 0,grow");
 			} else {
@@ -150,18 +152,18 @@ public class WHPanel extends GamePanel {
 		browseTW.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
+				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
 						entry.getIcon16());
 				if (f != null) {
-					path = f.getAbsolutePath() + File.separator;
+					path = Paths.get(f.getAbsolutePath());
 				}
 
 				if (gameFoldersList != null) {
 					ComboItem addedPath;
-					gameFoldersList.addItem(addedPath = new ComboItem(path, path));
+					gameFoldersList.addItem(addedPath = new ComboItem(path, path.toString()));
 					gameFoldersList.setSelectedItem(addedPath);
 				} else if (pathField != null) {
-					pathField.setText(path);
+					pathField.setText(path.toString());
 				}
 
 				CheckFiles result = entry.checkResources(path, true);
@@ -208,7 +210,7 @@ public class WHPanel extends GamePanel {
 	public void update() {
 		BuildConfig cfg = entry.getConfig();
 		path = cfg.gamePath != null ? cfg.gamePath : GameEntry.getDirPath();
-		openButton.update(path);
+		openButton.update(path.toString());
 
 		if (!initialized) {
 			CheckFiles result = entry.checkResources(path, true);
@@ -219,7 +221,7 @@ public class WHPanel extends GamePanel {
 
 			startButtonStatus(access);
 			if (pathField != null) {
-				pathField.setText(path);
+				pathField.setText(path.toString());
 			}
 			initialized = true;
 		}
