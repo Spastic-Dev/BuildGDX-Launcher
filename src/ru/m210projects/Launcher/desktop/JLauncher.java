@@ -63,6 +63,7 @@ import ru.m210projects.Launcher.desktop.GameEntries.SWEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.TekwarEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.WHEntry;
+import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 
 public class JLauncher extends JFrame {
 
@@ -76,7 +77,7 @@ public class JLauncher extends JFrame {
 
 	public GameEntry[] entries;
 	public HashMap<GameEntry, GameButton> buttonLinker;
-	public GameServices services;
+	public GameStoreService services;
 
 	public JLauncher(String title, int portableEntry, GameEntry... entry) {
 
@@ -90,7 +91,7 @@ public class JLauncher extends JFrame {
 		this.entries = entry;
 		buttonLinker = new HashMap<GameEntry, GameButton>(entry.length);
 
-		services = new GameServices(Main.platform);
+		services = new GameStoreService(Main.platform);
 
 		// Logos
 

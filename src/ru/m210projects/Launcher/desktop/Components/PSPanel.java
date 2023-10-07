@@ -21,8 +21,9 @@ import java.awt.EventQueue;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import javax.swing.JButton;
@@ -34,17 +35,13 @@ import javax.swing.event.PopupMenuListener;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
-import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
-import ru.m210projects.Launcher.desktop.CheckFiles;
-import ru.m210projects.Launcher.desktop.ComboItem;
-import ru.m210projects.Launcher.desktop.JLauncher;
-import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.*;
 import ru.m210projects.Launcher.desktop.Components.Buttons.OpenButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.PSlaveEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
-import ru.m210projects.Launcher.desktop.GameServices.GameLabel;
-import ru.m210projects.Launcher.desktop.GameServices.Service;
+import ru.m210projects.Launcher.desktop.newlauncher.stores.GameLabel;
+import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 public class PSPanel extends GamePanel {
 
@@ -64,10 +61,10 @@ public class PSPanel extends GamePanel {
 		this.main = main;
 		this.isPortable = isPortable;
 
-		main.services.registerGame(Service.GOG, entry,
+		main.services.registerGame(Store.GOG, entry.getGameName(),
 				"[GOG]:\\" + "Games\\2132611980");
 
-		main.services.registerGame(Service.SERVICE, entry,
+		main.services.registerGame(Store.STEAM, entry.getGameName(),
 				"[Steam]:\\" + "PowerslaveCE" + File.separator + "PWRSLAVE");
 	}
 
@@ -76,7 +73,7 @@ public class PSPanel extends GamePanel {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
 		if (!isPortable) {
-			final ArrayList<GameLabel> labels = new ArrayList<>(main.services.getPaths(entry));
+			final List<GameLabel> labels = main.services.getGameLabels(entry.getGameName());
 			if (labels.size() > 0) {
 				gameFoldersList = new JComboBox<ComboItem>();
 				final BuildConfig cfg = entry.getConfig();
@@ -90,12 +87,13 @@ public class PSPanel extends GamePanel {
 					public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 						if (!Init) {
 							for (GameLabel label : labels) {
-								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
-								if (Objects.equals(label.path, cfg.gamePath)) {
-									gameFoldersList.insertItemAt(path, 0);
+								Path path = Paths.get(label.getPath());
+								ComboItem comboItem = new ComboItem(path, label.getLabel() + " " + path);
+								if (Objects.equals(path, cfg.gamePath)) {
+									gameFoldersList.insertItemAt(comboItem, 0);
 									gameFoldersList.removeItem(cfgPath);
 								} else {
-									gameFoldersList.addItem(path);
+									gameFoldersList.addItem(comboItem);
 								}
 							}
 
@@ -147,11 +145,8 @@ public class PSPanel extends GamePanel {
 		browseTW.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
+				path = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
-				if (f != null) {
-					path = Paths.get(f.getAbsolutePath());
-				}
 
 				if (gameFoldersList != null) {
 					ComboItem addedPath;

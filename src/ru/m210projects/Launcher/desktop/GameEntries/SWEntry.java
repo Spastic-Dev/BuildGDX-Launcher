@@ -25,6 +25,7 @@ import java.nio.file.Path;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 import ru.m210projects.Wang.Config;
 import ru.m210projects.Wang.Main;
 
@@ -33,7 +34,11 @@ public abstract class SWEntry extends GameEntry {
 	public SWEntry() {
 		super("WangGDX", appversion);
 	}
-	
+
+	@Override
+	public Game getGameName() {
+		return Game.SHADOW_WARRIOR;
+	}
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headersw.png");

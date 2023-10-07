@@ -66,11 +66,9 @@ public class LSPPanel extends GamePanel {
 		browseTW.setToolTipText("Choose folder");
 		browseTW.addActionListener(new ActionListener() {
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
+				path = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
-				if (f != null) {
-					path = Paths.get(f.getAbsolutePath());
-				}
+
 				pathField.setText(path.toString());
 
 				CheckFiles result = entry.checkResources(path, true);

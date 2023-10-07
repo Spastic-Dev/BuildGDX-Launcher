@@ -32,6 +32,7 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Duke3D.Config;
 import ru.m210projects.Duke3D.Main;
 import ru.m210projects.Launcher.desktop.CheckFiles;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 
 public abstract class NamEntry extends GameEntry {
 
@@ -39,6 +40,10 @@ public abstract class NamEntry extends GameEntry {
 		super("NamGDX", appversion);
 	}
 
+	@Override
+	public Game getGameName() {
+		return Game.NAM;
+	}
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headernam.png");

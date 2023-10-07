@@ -23,7 +23,7 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import javax.swing.JButton;
@@ -35,17 +35,13 @@ import javax.swing.event.PopupMenuListener;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
-import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
-import ru.m210projects.Launcher.desktop.CheckFiles;
-import ru.m210projects.Launcher.desktop.ComboItem;
-import ru.m210projects.Launcher.desktop.JLauncher;
-import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.*;
 import ru.m210projects.Launcher.desktop.Components.Buttons.OpenButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.WH2Entry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
-import ru.m210projects.Launcher.desktop.GameServices.GameLabel;
-import ru.m210projects.Launcher.desktop.GameServices.Service;
+import ru.m210projects.Launcher.desktop.newlauncher.stores.GameLabel;
+import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 public class WH2Panel extends GamePanel {
 
@@ -65,10 +61,10 @@ public class WH2Panel extends GamePanel {
 		this.main = main;
 		this.isPortable = isPortable;
 
-		main.services.registerGame(Service.GOG, entry,
+		main.services.registerGame(Store.GOG, entry.getGameName(),
 				"[GOG]:\\" + "Games\\1073977251");
 
-		main.services.registerGame(Service.SERVICE, entry,
+		main.services.registerGame(Store.STEAM, entry.getGameName(),
 				"[Steam]:\\" + "Witchaven II Blood Vengeance" + File.separator + "Enhanced" + File.separator + "GAME" + File.separator + "WHAVEN2");
 	}
 
@@ -77,7 +73,7 @@ public class WH2Panel extends GamePanel {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
 		if (!isPortable) {
-			final ArrayList<GameLabel> labels = new ArrayList<>(main.services.getPaths(entry));
+			final List<GameLabel> labels = main.services.getGameLabels(entry.getGameName());
 			if (labels.size() > 0) {
 				gameFoldersList = new JComboBox<ComboItem>();
 				final BuildConfig cfg = entry.getConfig();
@@ -91,15 +87,17 @@ public class WH2Panel extends GamePanel {
 					public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 						if (!Init) {
 							for (GameLabel label : labels) {
-								if(label.label.equals("[GOG]")) {
-									label.path = label.path.resolve("Enhanced\\GAME\\WHAVEN2\\");
+								Path path = Paths.get(label.getPath());
+								if(label.getStore() == Store.GOG) {
+									path = path.resolve("Enhanced\\GAME\\WHAVEN2\\");
 								}
-								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
-								if (Objects.equals(label.path, cfg.gamePath)) {
-									gameFoldersList.insertItemAt(path, 0);
+
+								ComboItem comboItem = new ComboItem(path, label.getLabel() + " " + path);
+								if (Objects.equals(path, cfg.gamePath)) {
+									gameFoldersList.insertItemAt(comboItem, 0);
 									gameFoldersList.removeItem(cfgPath);
 								} else {
-									gameFoldersList.addItem(path);
+									gameFoldersList.addItem(comboItem);
 								}
 							}
 
@@ -151,11 +149,8 @@ public class WH2Panel extends GamePanel {
 		browseTW.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
+				path = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
-				if (f != null) {
-					path = Paths.get(f.getAbsolutePath());
-				}
 
 				if (gameFoldersList != null) {
 					ComboItem addedPath;

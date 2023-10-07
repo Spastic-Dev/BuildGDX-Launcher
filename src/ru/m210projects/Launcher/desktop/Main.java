@@ -20,6 +20,9 @@ import com.badlogic.gdx.backends.LauncherUtil;
 import ru.m210projects.Build.Architecture.Platform;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GameEntries.*;
+import ru.m210projects.Launcher.desktop.newlauncher.Service;
+import ru.m210projects.Launcher.desktop.newlauncher.Utils;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 
 import javax.swing.*;
 import java.io.BufferedReader;
@@ -38,6 +41,13 @@ public class Main {
     public static Frame fr;
 
     public static void main(final String[] args) {
+        Path home = Utils.getHomePath();
+        long start = System.nanoTime();
+        Service service = new Service(home);
+        service.chooseGame(Game.BLOOD);
+        System.out.println((System.nanoTime() - start) / 1000000.);
+        service.launchGame(args);
+
         Path path = null;
 
         boolean isSilent = false;
@@ -112,7 +122,7 @@ public class Main {
         BuildConfig cfg = entry.getConfig();
         cfg.gamePath = gamePath;
 
-        LauncherUtil.launch(entry.getGame(args), cfg, entry.getIcons());
+        LauncherUtil.launch(entry.getGame(args), entry.getIcons());
 
         if (fr != null) {
             fr.dispose();

@@ -25,6 +25,7 @@ import java.nio.file.Path;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 import ru.m210projects.Powerslave.Config;
 import ru.m210projects.Powerslave.Main;
 
@@ -34,6 +35,10 @@ public abstract class PSlaveEntry extends GameEntry {
 		super("PowerslaveGDX", appversion);
 	}
 
+	@Override
+	public Game getGameName() {
+		return Game.POWERSLAVE;
+	}
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headerps.png");

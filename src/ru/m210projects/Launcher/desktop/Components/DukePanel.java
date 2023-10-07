@@ -23,7 +23,7 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 import javax.swing.JButton;
@@ -35,17 +35,13 @@ import javax.swing.event.PopupMenuListener;
 
 import net.miginfocom.swing.MigLayout;
 import ru.m210projects.Build.Settings.BuildConfig;
-import ru.m210projects.Launcher.desktop.BoundsPopupMenuListener;
-import ru.m210projects.Launcher.desktop.CheckFiles;
-import ru.m210projects.Launcher.desktop.ComboItem;
-import ru.m210projects.Launcher.desktop.JLauncher;
-import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.*;
 import ru.m210projects.Launcher.desktop.Components.Buttons.OpenButton;
 import ru.m210projects.Launcher.desktop.Components.Buttons.SettingsButton;
 import ru.m210projects.Launcher.desktop.GameEntries.DukeEntry;
 import ru.m210projects.Launcher.desktop.GameEntries.GameEntry;
-import ru.m210projects.Launcher.desktop.GameServices.GameLabel;
-import ru.m210projects.Launcher.desktop.GameServices.Service;
+import ru.m210projects.Launcher.desktop.newlauncher.stores.GameLabel;
+import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 public class DukePanel extends GamePanel {
 
@@ -65,17 +61,18 @@ public class DukePanel extends GamePanel {
 		this.main = main;
 		this.isPortable = isPortable;
 
-		main.services.registerGame(Service.GOG, entry, "[GOG]:\\" + "GOGDUKE3D");
+		main.services.registerGame(Store.GOG, entry.getGameName(), "[GOG]:\\" + "GOGDUKE3D");
 
-		main.services.registerGame(Service.SERVICE, entry,
+		main.services.registerGame(Store.STEAM, entry.getGameName(),
 				"[WT Steam]:\\" + "Duke Nukem 3D Twentieth Anniversary World Tour",
 				"[Megaton Steam]:\\" + "Duke Nukem 3D" + File.separator + "gameroot",
 				"[3DRA Steam]:\\" + "Duke Nukem 3D" + File.separator + "Duke Nukem 3D");
 
-		main.services.registerGame(Service.OTHER, entry, "[Zoom]:\\"
-				+ "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",
-				"[Zoom]:\\"
-						+ "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",
+		main.services.registerGame(Store.ZOOM, entry.getGameName(),
+				"[Zoom]:\\" + "HKLM\\Software\\WOW6432Node\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1",
+				"[Zoom]:\\"      + "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\{701DE32E-4F6E-4524-9966-837165B91EB9}_is1");
+
+		main.services.registerGame(Store.ANTHOLOGY, entry.getGameName(),
 				"[Anthology]:\\" + "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Anthology",
 				"[Anthology]:\\" + "HKLM\\SOFTWARE\\3DRealms\\Anthology",
 				"[Anthology]:\\" + "HKLM\\SOFTWARE\\WOW6432Node\\3DRealms\\Duke Nukem 3D",
@@ -87,9 +84,9 @@ public class DukePanel extends GamePanel {
 		this.setLayout(new MigLayout("", "[grow][]", "[][grow][]"));
 
 		if (!isPortable) {
-			final ArrayList<GameLabel> labels = new ArrayList<>(main.services.getPaths(entry));
-			if (labels.size() > 0) {
-				gameFoldersList = new JComboBox<ComboItem>();
+			final List<GameLabel> labels = main.services.getGameLabels(entry.getGameName());
+			if (!labels.isEmpty()) {
+				gameFoldersList = new JComboBox<>();
 				final BuildConfig cfg = entry.getConfig();
 				final ComboItem cfgPath = new ComboItem(cfg.gamePath, cfg.gamePath.toString());
 				if (cfg.gamePath != null) {
@@ -101,16 +98,18 @@ public class DukePanel extends GamePanel {
 					public void popupMenuWillBecomeVisible(PopupMenuEvent e) {
 						if (!Init) {
 							for (GameLabel label : labels) {
-								if (label.label.equals("[Anthology]") && !label.path.endsWith("Duke Nukem 3D")) {
-									label.path = label.path.resolve("Duke Nukem 3D");
+								Path path = Paths.get(label.getPath());
+
+								if (label.getStore() == Store.ANTHOLOGY && !path.endsWith("Duke Nukem 3D")) {
+									path = path.resolve("Duke Nukem 3D");
 								}
 
-								ComboItem path = new ComboItem(label.path, label.label + " " + label.path);
-								if (Objects.equals(label.path, cfg.gamePath)) {
-									gameFoldersList.insertItemAt(path, 0);
+								ComboItem comboItem = new ComboItem(path, label.getLabel() + " " + path);
+								if (Objects.equals(path, cfg.gamePath)) {
+									gameFoldersList.insertItemAt(comboItem, 0);
 									gameFoldersList.removeItem(cfgPath);
 								} else {
-									gameFoldersList.addItem(path);
+									gameFoldersList.addItem(comboItem);
 								}
 							}
 
@@ -161,11 +160,8 @@ public class DukePanel extends GamePanel {
 		browseTW.addActionListener(new ActionListener() {
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				File f = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path.toString(), entry.getResourceName(),
+				path = DirectoryBrowser.showDirectoryChooser(Main.fr.getFrame(), path, entry.getResourceName(),
 						entry.getIcon16());
-				if (f != null) {
-					path = Paths.get(f.getAbsolutePath());
-				}
 
 				if (gameFoldersList != null) {
 					ComboItem addedPath;

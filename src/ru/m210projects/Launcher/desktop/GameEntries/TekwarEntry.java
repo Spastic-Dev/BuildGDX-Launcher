@@ -29,6 +29,7 @@ import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 import ru.m210projects.Tekwar.Config;
 import ru.m210projects.Tekwar.Main;
 
@@ -38,6 +39,11 @@ public abstract class TekwarEntry extends GameEntry {
 
 	public TekwarEntry() {
 		super("TekWarGDX", appversion);
+	}
+
+	@Override
+	public Game getGameName() {
+		return Game.TEKWAR;
 	}
 
 	@Override

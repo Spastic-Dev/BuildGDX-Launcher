@@ -19,6 +19,7 @@ package ru.m210projects.Launcher.desktop.GameEntries;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 
 import java.io.File;
 import java.net.URL;
@@ -129,7 +130,6 @@ public abstract class GameEntry {
         if (currentConfig == null) {
             buildConfig(getHomePath());
         }
-
         return currentConfig;
     }
 
@@ -146,5 +146,7 @@ public abstract class GameEntry {
     public abstract BuildGame getGame(String[] args);
 
     public abstract void startGame(Path gamePath);
+
+    public abstract Game getGameName();
 
 }

@@ -25,6 +25,7 @@ import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.LSP.Config;
 import ru.m210projects.LSP.Main;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 
 public abstract class LSPEntry extends GameEntry {
 
@@ -42,6 +43,10 @@ public abstract class LSPEntry extends GameEntry {
 		return this.getClass().getResource("/" +iconPath + "/Lot7P/lot7p16.png");
 	}
 
+	@Override
+	public Game getGameName() {
+		return Game.LEGEND_OF_THE_SEVEN_PALADINS;
+	}
 	@Override
 	public String[] getIcons() {
 		String icons[] = {

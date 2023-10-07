@@ -26,7 +26,10 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
 import java.net.URL;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import javax.swing.JButton;
@@ -45,24 +48,8 @@ import net.miginfocom.swing.MigLayout;
 
 public class DirectoryBrowser extends JDialog {
 
-	private static final long serialVersionUID = 1L;
-	private JTree tree;
 	private File selected;
 	private JScrollPane scroll;
-
-	public void pathList(String path, List<String> list) {
-		int pos = 0;
-		while (pos < path.length() && (path.charAt(pos) != '/' && path.charAt(pos) != File.separatorChar)) {
-			pos++;
-		}
-		String out = path.substring(0, pos);
-		if (!out.isEmpty()) {
-			list.add(out);
-		}
-		if (pos < path.length()) {
-			pathList(path.substring(pos + 1), list);
-		}
-	}
 
 	public int expandTree(JTree tree, DefaultTreeModel model, Object parent, List<String> pathtree, int pos) {
 		if (parent instanceof FileTreeNode) {
@@ -96,7 +83,25 @@ public class DirectoryBrowser extends JDialog {
 		return pos;
 	}
 
-	public DirectoryBrowser(Frame f, boolean modal, String path, String name, Image icon) {
+	public void pathList(Path p, List<String> list) {
+		String path = p.toString();
+
+		int pos = 0;
+		while (pos < path.length() && (path.charAt(pos) != '/' && path.charAt(pos) != File.separatorChar)) {
+			pos++;
+		}
+		String out = path.substring(0, pos);
+		if (!out.isEmpty()) {
+			list.add(out);
+		}
+
+		if (pos < path.length()) {
+			path = path.substring(pos + 1);
+			pathList(Paths.get(path), list);
+		}
+	}
+
+	public DirectoryBrowser(Frame f, boolean modal, Path path, String name, Image icon) {
 		super(f, modal);
 		this.setLayout(new MigLayout("", "[grow]", "[grow][]"));
 
@@ -108,7 +113,7 @@ public class DirectoryBrowser extends JDialog {
 		pathList(path, pathtree);
 
 		int rowHeight = 20;
-		tree = new JTree();
+		JTree tree = new JTree();
 		tree.setRowHeight(rowHeight);
 		tree.setVisibleRowCount(15);
 
@@ -188,14 +193,13 @@ public class DirectoryBrowser extends JDialog {
 		this.setLocation(p.x + (f.getWidth() - this.getWidth()) / 2, p.y + (f.getHeight() - this.getHeight()) / 2);
 	}
 
-	public File getSelected() {
-		return selected;
-	}
-
-	public static File showDirectoryChooser(Frame f, String path, String name, URL icon) {
+	public static Path showDirectoryChooser(Frame f, Path path, String name, URL icon) {
 		DirectoryBrowser dc = new DirectoryBrowser(f, true, path, name, Toolkit.getDefaultToolkit().getImage(icon));
 		dc.setVisible(true);
-		return dc.selected;
+		if (dc.selected != null) {
+			return Paths.get(dc.selected.getAbsolutePath());
+		}
+		return path;
 	}
 
 	private void scanChildren(DefaultTreeModel model, FileTreeNode n) {
@@ -215,7 +219,6 @@ public class DirectoryBrowser extends JDialog {
 	}
 
 	private class FileTreeNode extends DefaultMutableTreeNode {
-		private static final long serialVersionUID = 1L;
 		private File file;
 		private boolean isScan = false;
 
@@ -229,27 +232,4 @@ public class DirectoryBrowser extends JDialog {
 			return false;
 		}
 	}
-
-	/*
-	 * JButton bt0=new JButton("Create Dir"); bt0.setFont(font);
-	 * bt0.addActionListener(new ActionListener(){
-	 * 
-	 * @Override public void actionPerformed(ActionEvent arg0) {
-	 * if(selectedFile==null)return; String name=JOptionPane.showInputDialog( tree,
-	 * "Input the name of a new directory."); if(name==null||name.isEmpty())return;
-	 * String path=selectedFile.getAbsolutePath()+sep+name; File ff=new File(path);
-	 * if(ff.exists()){ JOptionPane.showMessageDialog( tree,
-	 * "The directory exists. ","", JOptionPane.WARNING_MESSAGE); return; }
-	 * if(ff.mkdir()){ DefaultTreeModel mm=(DefaultTreeModel)tree.getModel();
-	 * DirectoryTreeNode dn=new DirectoryTreeNode(ff); TreePath
-	 * tp=tree.getSelectionPath(); DirectoryTreeNode pn=
-	 * (DirectoryTreeNode)tp.getLastPathComponent(); mm.insertNodeInto(dn, pn,
-	 * pn.getChildCount()); selectedFile=ff; final TreePath tx=new
-	 * TreePath(mm.getPathToRoot(dn)); Runnable r=new Runnable(){ public void run(){
-	 * tree.setSelectionPath(tx); tree.expandPath(tx); } };
-	 * javax.swing.SwingUtilities.invokeLater(r); }else{
-	 * JOptionPane.showMessageDialog( tree,
-	 * "It failed in making the directory. ","", JOptionPane.WARNING_MESSAGE); } }
-	 * }); tool.add(bt0);
-	 */
 }

@@ -1,4 +1,4 @@
-package ru.m210projects.Launcher.desktop;
+package ru.m210projects.Launcher.desktop.newlauncher.stores;
 
 import java.io.*;
 import java.util.Objects;

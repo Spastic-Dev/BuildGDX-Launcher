@@ -9,6 +9,7 @@ import java.nio.file.Path;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 import ru.m210projects.Witchaven.Config;
 import ru.m210projects.Witchaven.Main;
 
@@ -23,6 +24,11 @@ public abstract class WH2Entry extends GameEntry {
 	
 	public WH2Entry() {
 		super("Witchaven2GDX", appversion);
+	}
+
+	@Override
+	public Game getGameName() {
+		return Game.WITCHAVEN_2;
 	}
 
 	@Override

@@ -25,12 +25,11 @@ import java.net.URL;
 import java.nio.file.Path;
 import java.util.HashMap;
 
-import ru.m210projects.Blood.Config;
 import ru.m210projects.Blood.Main;
-import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 
 public abstract class BloodEntry extends GameEntry {
 
@@ -41,8 +40,13 @@ public abstract class BloodEntry extends GameEntry {
 	}
 
 	@Override
+	public Game getGameName() {
+		return Game.BLOOD;
+	}
+
+	@Override
 	public URL getLogo() {
-		return this.getClass().getResource("/" +headerPath + "/headerblood.png");
+        return this.getClass().getResource("/" +headerPath + "/headerblood.png");
 	}
 	
 	@Override
@@ -110,15 +114,15 @@ public abstract class BloodEntry extends GameEntry {
 		isDemo = false;
 		boolean found = true;
 		ResFile[] resources = getResourceFiles();
-		for (int i = 0; i < resources.length; i++) {
-			if (filesMap.get(resources[i].name) == null) {
-				found = false;
-				if(errorMessage) {
-					System.out.println(appname + " error: " + resources[i].name + " is missing!");
-				}
-				missingFiles = missingFiles + resources[i].name.toUpperCase() + " is missing<br>";
-			}
-		}
+        for (ResFile resource : resources) {
+            if (filesMap.get(resource.name) == null) {
+                found = false;
+                if (errorMessage) {
+                    System.out.println(appname + " error: " + resource.name + " is missing!");
+                }
+                missingFiles = missingFiles + resource.name.toUpperCase() + " is missing<br>";
+            }
+        }
 		if(found) {
 			return new CheckFiles(true, null);
 		}
@@ -146,7 +150,7 @@ public abstract class BloodEntry extends GameEntry {
 
 	@Override
 	public BuildConfig buildConfig(Path path) {
-		return (currentConfig = new Config(path, appname + ".ini"));
+		return (currentConfig = new ru.m210projects.Blood.Config(path, appname + ".ini"));
 	}
 
 	@Override

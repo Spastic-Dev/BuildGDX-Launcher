@@ -14,6 +14,7 @@ import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.CheckFiles;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 import ru.m210projects.Redneck.Config;
 import ru.m210projects.Redneck.Main;
 
@@ -23,6 +24,10 @@ public abstract class RREntry extends GameEntry {
 		super("RedneckGDX", appversion);
 	}
 
+	@Override
+	public Game getGameName() {
+		return Game.REDNECK_RAMPAGE;
+	}
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headerrr.png");

@@ -23,6 +23,7 @@ import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Duke3D.Config;
 import ru.m210projects.Duke3D.Main;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 
 import static ru.m210projects.Launcher.desktop.Main.*;
 
@@ -32,6 +33,10 @@ public abstract class DukeEntry extends GameEntry {
 		super("DukeGDX", appversion);
 	}
 
+	@Override
+	public Game getGameName() {
+		return Game.DUKE_NUKEM_3D;
+	}
 	@Override
 	public URL getLogo() {
 		return this.getClass().getResource("/" +headerPath + "/headerduke.png");
@@ -49,21 +54,18 @@ public abstract class DukeEntry extends GameEntry {
 
 	@Override
 	public ResFile[] getResourceFiles() {
-		ResFile[] resources = {
+        return new ResFile[]{
 			new ResFile("duke3d.grp")
 		};
-		return resources;
 	}
 
 	@Override
 	public String[] getIcons() {
-		String icons[] = {
+        return new String[]{
 			iconPath + "/Duke3D/duke16.png",
 			iconPath + "/Duke3D/duke32.png",
 			iconPath + "/Duke3D/duke128.png",
 		};
-
-		return icons;
 	}
 
 	@Override

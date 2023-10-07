@@ -2,6 +2,7 @@ package ru.m210projects.Launcher.desktop.GameEntries;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 
 import java.nio.file.Path;
 
@@ -17,6 +18,11 @@ public abstract class DisabledEntry extends GameEntry {
 			new ResFile("")
 		};
 		return resources;
+	}
+
+	@Override
+	public Game getGameName() {
+		return Game.NULL;
 	}
 	
 	@Override
