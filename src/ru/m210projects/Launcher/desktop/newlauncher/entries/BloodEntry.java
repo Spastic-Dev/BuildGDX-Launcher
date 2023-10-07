@@ -49,7 +49,7 @@ public class BloodEntry implements GameEntry {
 
     @Override
     public String[] getIcons() {
-        return new String[]{iconPath + "/Blood/blood16.png", iconPath + "/Blood/blood32.png", iconPath + "/Blood/blood128.png",};
+        return new String[]{iconPath + "/Blood/blood16.png", iconPath + "/Blood/blood32.png", iconPath + "/Blood/blood128.png"};
     }
 
     @Override

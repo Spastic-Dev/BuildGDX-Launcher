@@ -20,12 +20,13 @@ import com.badlogic.gdx.backends.LauncherUtil;
 import ru.m210projects.Build.Architecture.Platform;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Launcher.desktop.GameEntries.*;
-import ru.m210projects.Launcher.desktop.newlauncher.Service;
-import ru.m210projects.Launcher.desktop.newlauncher.Utils;
+import ru.m210projects.Launcher.desktop.newlauncher.*;
 import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
+import ru.m210projects.Launcher.desktop.newlauncher.ui.LauncherView;
 
 import javax.swing.*;
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.URL;
 import java.nio.file.Path;
@@ -40,82 +41,86 @@ public class Main {
     public static final boolean isWindows = platform == Platform.Windows;
     public static Frame fr;
 
-    public static void main(final String[] args) {
-        Path home = Utils.getHomePath();
+    public static void main(final String[] args) throws IOException {
         long start = System.nanoTime();
-        Service service = new Service(home);
-        service.chooseGame(Game.BLOOD);
+        Model model = new Model(Utils.getHomePath());
+
+        Controller controller = new Controller(model);
+        LauncherView view = new LauncherView(args, model.getEntries());
+        controller.setView(view);
+        view.start();
+
+
+//        Path path = null;
+//
+//        boolean isSilent = false;
+//        for (int i = 0; i < args.length; i++) {
+//            String s = args[i];
+//            if (s.equals("-path") && (i + 1) < args.length) {
+//                path = Paths.get(args[++i]);
+//            } else if (s.equals("-silent")) {
+//                isSilent = true;
+//            }
+//        }
+//
+//        fr = new Frame(path, !isSilent, new BloodEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new DukeEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new NamEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new SWEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new RREntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new RRRAEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new PSlaveEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new TekwarEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new WHEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new WH2Entry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        }, new LSPEntry() {
+//            @Override
+//            public void startGame(Path gamePath) {
+//                launchPort(args, gamePath, this);
+//            }
+//        });
+
         System.out.println((System.nanoTime() - start) / 1000000.);
-        service.launchGame(args);
-
-        Path path = null;
-
-        boolean isSilent = false;
-        for (int i = 0; i < args.length; i++) {
-            String s = args[i];
-            if (s.equals("-path") && (i + 1) < args.length) {
-                path = Paths.get(args[++i]);
-            } else if (s.equals("-silent")) {
-                isSilent = true;
-            }
-        }
-
-        fr = new Frame(path, !isSilent, new BloodEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new DukeEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new NamEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new SWEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new RREntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new RRRAEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new PSlaveEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new TekwarEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new WHEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new WH2Entry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        }, new LSPEntry() {
-            @Override
-            public void startGame(Path gamePath) {
-                launchPort(args, gamePath, this);
-            }
-        });
     }
 
     private static void launchPort(String[] args, Path gamePath, GameEntry entry) {

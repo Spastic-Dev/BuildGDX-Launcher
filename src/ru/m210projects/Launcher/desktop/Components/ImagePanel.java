@@ -25,19 +25,14 @@ import javax.swing.JPanel;
 
 public class ImagePanel extends JPanel {
 
-	private static final long serialVersionUID = 1L;
-	private Image image;
-	private URL resource;
+	private final Image image;
 	
     public ImagePanel(final URL resource) {
-    	this.resource = resource;
+		image = Toolkit.getDefaultToolkit().createImage(resource);
 	}
 
 	@Override
-    public void paintComponent(Graphics g) {
-		if(image == null) {
-			image = Toolkit.getDefaultToolkit().createImage(resource);
-		}
-        g.drawImage(image, 0, 0, this); 
-    }
+	public void paint(Graphics g) {
+		g.drawImage(image, 0, 0, this);
+	}
 }

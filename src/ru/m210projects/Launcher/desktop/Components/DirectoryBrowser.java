@@ -1,5 +1,5 @@
 //This file is part of BuildGDX.
-//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//Copyright (C) 2017-2023  Alexander Makarov-[M210] (m210-2007@mail.ru)
 //
 //BuildGDX is free software: you can redistribute it and/or modify
 //it under the terms of the GNU General Public License as published by
@@ -16,220 +16,189 @@
 
 package ru.m210projects.Launcher.desktop.Components;
 
-import java.awt.Dimension;
-import java.awt.Frame;
-import java.awt.Image;
-import java.awt.Point;
-import java.awt.Rectangle;
-import java.awt.Toolkit;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.io.File;
-import java.net.URL;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
+import ru.m210projects.Build.osd.Console;
+import ru.m210projects.Build.osd.OsdColor;
 
-import javax.swing.JButton;
-import javax.swing.JDialog;
-import javax.swing.JScrollPane;
-import javax.swing.JTree;
+import javax.swing.*;
 import javax.swing.event.TreeExpansionEvent;
 import javax.swing.event.TreeExpansionListener;
 import javax.swing.event.TreeSelectionEvent;
 import javax.swing.event.TreeSelectionListener;
-import javax.swing.tree.DefaultMutableTreeNode;
-import javax.swing.tree.DefaultTreeModel;
-import javax.swing.tree.TreePath;
+import javax.swing.tree.*;
+import java.awt.*;
+import java.awt.event.KeyEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
+import java.io.IOException;
+import java.net.URL;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.stream.Stream;
 
-import net.miginfocom.swing.MigLayout;
+public class DirectoryBrowser extends JDialog implements TreeExpansionListener, TreeSelectionListener, TreeCellRenderer {
+    private final DefaultTreeCellRenderer renderer;
+    private final ImageIcon gameFolderIcon;
+    private JPanel contentPane;
+    private JButton buttonOK;
+    private JButton buttonCancel;
+    private JTree tree;
 
-public class DirectoryBrowser extends JDialog {
+    private DirectoryBrowser(Frame f, Path path, String name, Image icon) {
+        this.setContentPane(contentPane);
+        this.setModal(true);
+        this.getRootPane().setDefaultButton(buttonOK);
+        this.setTitle("Select " + name + " folder");
+        this.setIconImage(icon);
 
-	private File selected;
-	private JScrollPane scroll;
+        this.renderer = (DefaultTreeCellRenderer) tree.getCellRenderer();
+        this.gameFolderIcon = new ImageIcon(icon);
+        this.tree.setCellRenderer(this);
 
-	public int expandTree(JTree tree, DefaultTreeModel model, Object parent, List<String> pathtree, int pos) {
-		if (parent instanceof FileTreeNode) {
-			scanChildren(model, (FileTreeNode) parent);
-		}
+        DefaultMutableTreeNode root = new DefaultMutableTreeNode(name);
+        FileSystems.getDefault().getRootDirectories().forEach(p -> root.add(new DirectoryNode(p)));
+        final DefaultTreeModel model = new DefaultTreeModel(root);
+        tree.setModel(model);
 
-		for (int i = 0; i < model.getChildCount(parent); i++) {
-			Object node = model.getChild(parent, i);
-			if (node.toString().equals(File.separator)) { // Linux FileSystem
-				pos = pos + 1;
-				tree.expandRow(pos);
-				pos = expandTree(tree, model, node, pathtree, pos);
-				continue;
-			}
+        DirectoryNode directoryNode = findNodeByPath(model, path);
+        if (directoryNode != null) {
+            TreePath treePath = new TreePath(directoryNode.getPath());
+            tree.setSelectionPath(treePath);
+            tree.scrollPathToVisible(treePath);
+        }
 
-			if (node.toString().contains(pathtree.get(0))) {
-				while (pathtree.size() != 0) {
-					int index = model.getIndexOfChild(parent, node);
-					pos = ++pos + index;
-					tree.expandRow(pos);
-					pathtree.remove(0);
-					if (pathtree.size() > 0) {
-						pos = expandTree(tree, model, node, pathtree, pos);
-					}
-				}
-				break;
-			}
-		}
+        tree.addTreeExpansionListener(this);
+        tree.addTreeSelectionListener(this);
 
-		tree.setSelectionRow(pos);
-		return pos;
-	}
+        buttonOK.addActionListener(e -> onOK());
+        buttonCancel.addActionListener(e -> onCancel());
 
-	public void pathList(Path p, List<String> list) {
-		String path = p.toString();
+        setDefaultCloseOperation(DO_NOTHING_ON_CLOSE);
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent e) {
+                onCancel();
+            }
+        });
 
-		int pos = 0;
-		while (pos < path.length() && (path.charAt(pos) != '/' && path.charAt(pos) != File.separatorChar)) {
-			pos++;
-		}
-		String out = path.substring(0, pos);
-		if (!out.isEmpty()) {
-			list.add(out);
-		}
+        contentPane.registerKeyboardAction(e -> onCancel(), KeyStroke.getKeyStroke(KeyEvent.VK_ESCAPE, 0), JComponent.WHEN_ANCESTOR_OF_FOCUSED_COMPONENT);
 
-		if (pos < path.length()) {
-			path = path.substring(pos + 1);
-			pathList(Paths.get(path), list);
-		}
-	}
+        this.pack();
+        this.setLocationRelativeTo(f);
+        this.setMinimumSize(new Dimension(300, 300));
+        this.setVisible(true);
+    }
 
-	public DirectoryBrowser(Frame f, boolean modal, Path path, String name, Image icon) {
-		super(f, modal);
-		this.setLayout(new MigLayout("", "[grow]", "[grow][]"));
+    public static Path showDirectoryChooser(Frame f, Path path, String name, URL icon) {
+        DirectoryBrowser dc = new DirectoryBrowser(f, path, name, Toolkit.getDefaultToolkit().getImage(icon));
+        return dc.getSelectedPath(path);
+    }
 
-		this.setTitle("Select " + name + " folder");
-		this.setIconImage(icon);
-		this.setResizable(true);
+    public Path getSelectedPath(Path defaultPath) {
+        Object o = tree.getLastSelectedPathComponent();
+        if (o instanceof DirectoryNode) {
+            return ((DirectoryNode) o).getDirectoryPath();
+        }
+        return defaultPath;
+    }
 
-		List<String> pathtree = new ArrayList<String>();
-		pathList(path, pathtree);
+    private DirectoryNode findNodeByPath(DefaultTreeModel model, Path path) {
+        DirectoryNode directoryNode = null;
+        TreeNode nextNode = (TreeNode) model.getRoot();
+        while (nextNode != null) {
+            TreeNode currentNode = nextNode;
+            nextNode = null;
 
-		int rowHeight = 20;
-		JTree tree = new JTree();
-		tree.setRowHeight(rowHeight);
-		tree.setVisibleRowCount(15);
+            final int childCount = model.getChildCount(currentNode);
+            for (int i = 0; i < childCount; i++) {
+                DirectoryNode node = (DirectoryNode) model.getChild(currentNode, i);
+                if (path.startsWith(node.directory)) {
+                    scanChildren(model, node);
+                    directoryNode = node;
+                    nextNode = node;
+                    break;
+                }
+            }
+        }
+        return directoryNode;
+    }
 
-		DefaultMutableTreeNode root = new DefaultMutableTreeNode("Desktop");
-		File[] ff = File.listRoots();
-		for (File dir : ff) {
-			FileTreeNode dn = new FileTreeNode(dir);
-			dn.setUserObject(dir.getAbsoluteFile());
-			root.add(dn);
-		}
-		final DefaultTreeModel model = new DefaultTreeModel(root);
-		tree.setModel(model);
+    private void scanChildren(DefaultTreeModel model, DirectoryNode n) {
+        if (n.scanned) {
+            return;
+        }
 
-		tree.addTreeExpansionListener(new TreeExpansionListener() {
-			@Override
-			public void treeExpanded(TreeExpansionEvent event) {
-				TreePath tp = event.getPath();
-				Object o = tp.getLastPathComponent();
-				if (o instanceof FileTreeNode) {
-					FileTreeNode dn = (FileTreeNode) o;
-					scanChildren(model, dn);
-					selected = dn.file;
-				} else {
-					selected = null;
-				}
-			}
+        try (Stream<Path> stream = Files.list(n.directory).filter(Files::isDirectory).filter(Files::isReadable)) {
+            stream.forEach(path -> model.insertNodeInto(new DirectoryNode(path), n, n.getChildCount()));
+        } catch (IOException e) {
+            Console.out.println(String.format("Failed accessing to directory %s: %s", n.directory, e), OsdColor.RED);
+        }
+        n.scanned = true;
+    }
 
-			@Override
-			public void treeCollapsed(TreeExpansionEvent event) {
-			}
-		});
-		tree.addTreeSelectionListener(new TreeSelectionListener() {
-			@Override
-			public void valueChanged(TreeSelectionEvent e) {
-				TreePath tp = e.getPath();
-				Object o = tp.getLastPathComponent();
-				if (o instanceof FileTreeNode) {
-					FileTreeNode dn = (FileTreeNode) o;
-					scanChildren(model, dn);
-					selected = dn.file;
-				} else {
-					selected = null;
-				}
-			}
-		});
-		int pos = expandTree(tree, model, model.getRoot(), pathtree, 0);
+    private void treeScanNode(TreePath tp) {
+        Object o = tp.getLastPathComponent();
+        if (o instanceof DirectoryNode) {
+            scanChildren((DefaultTreeModel) tree.getModel(), (DirectoryNode) o);
+        }
+    }
 
-		scroll = new JScrollPane(tree);
-		scroll.setViewportView(tree);
+    @Override
+    public void treeExpanded(TreeExpansionEvent event) {
+        treeScanNode(event.getPath());
+    }
 
-		scroll.getViewport().scrollRectToVisible(new Rectangle(0, pos * rowHeight, 0, 0));
-		this.add(scroll, "cell 0 0,grow");
+    @Override
+    public void valueChanged(TreeSelectionEvent e) {
+        treeScanNode(e.getPath());
+    }
 
-		JButton bt1 = new JButton("OK");
-		bt1.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent arg0) {
-				setVisible(false);
-			}
-		});
-		this.add(bt1, "flowx,cell 0 1,alignx right");
+    @Override
+    public void treeCollapsed(TreeExpansionEvent event) {
+    }
 
-		JButton bt2 = new JButton("Cancel");
-		bt2.addActionListener(new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent arg0) {
-				selected = null;
-				setVisible(false);
-			}
-		});
-		this.add(bt2, "cell 0 1,alignx right");
+    @Override
+    public Component getTreeCellRendererComponent(JTree tree, Object value, boolean selected, boolean expanded, boolean leaf, int row, boolean hasFocus) {
+        Component c = renderer.getTreeCellRendererComponent(tree, value, selected, expanded, leaf, row, hasFocus);
+        if (value instanceof DirectoryNode && ((DirectoryNode) value).isGameFolder()) {
+            renderer.setIcon(gameFolderIcon);
+        }
+        return c;
+    }
 
-		this.setMinimumSize(new Dimension(300, 300));
-		this.pack();
+    private void onOK() {
+        dispose();
+    }
 
-		Point p = f.getLocation();
-		this.setLocation(p.x + (f.getWidth() - this.getWidth()) / 2, p.y + (f.getHeight() - this.getHeight()) / 2);
-	}
+    private void onCancel() {
+        tree.setSelectionPath(null);
+        dispose();
+    }
 
-	public static Path showDirectoryChooser(Frame f, Path path, String name, URL icon) {
-		DirectoryBrowser dc = new DirectoryBrowser(f, true, path, name, Toolkit.getDefaultToolkit().getImage(icon));
-		dc.setVisible(true);
-		if (dc.selected != null) {
-			return Paths.get(dc.selected.getAbsolutePath());
-		}
-		return path;
-	}
+    private static class DirectoryNode extends DefaultMutableTreeNode {
+        private final Path directory;
+        private boolean scanned = false;
+        private boolean gameFolder = false;
 
-	private void scanChildren(DefaultTreeModel model, FileTreeNode n) {
-		if (n.isScan) {
-			return;
-		}
-		File[] fs = n.file.listFiles();
-		if (fs == null) {
-			return;
-		}
-		for (File ff : fs) {
-			if (ff.isDirectory()) {
-				model.insertNodeInto(new FileTreeNode(ff), n, n.getChildCount());
-			}
-		}
-		n.isScan = true;
-	}
+        public DirectoryNode(Path path) {
+            super(path.getFileName() != null ? path.getFileName().toString() : path.toString());
+            this.directory = path;
+        }
 
-	private class FileTreeNode extends DefaultMutableTreeNode {
-		private File file;
-		private boolean isScan = false;
+        public boolean isGameFolder() {
+            return gameFolder;
+        }
 
-		public FileTreeNode(File f) {
-			super(f.getName());
-			file = f;
-		}
+        public void setGameFolder(boolean gameFolder) {
+            this.gameFolder = gameFolder;
+        }
 
-		@Override
-		public boolean isLeaf() {
-			return false;
-		}
-	}
+        public Path getDirectoryPath() {
+            return directory;
+        }
+
+        @Override
+        public boolean isLeaf() {
+            return false;
+        }
+    }
 }

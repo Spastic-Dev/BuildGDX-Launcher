@@ -22,6 +22,7 @@ import static ru.m210projects.Launcher.desktop.Main.iconPath;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
+import java.io.IOException;
 import java.util.HashMap;
 
 import javax.swing.JFrame;
@@ -79,14 +80,13 @@ public class JLauncher extends JFrame {
 	public HashMap<GameEntry, GameButton> buttonLinker;
 	public GameStoreService services;
 
-	public JLauncher(String title, int portableEntry, GameEntry... entry) {
+	public JLauncher(String title, int portableEntry, GameEntry... entry) throws IOException {
 
 		setTitle(title);
 		setResizable(false);
 		setLayout(new MigLayout("", "[][grow 1]", "[::100px,fill][grow,top][bottom]"));
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setIconImage(
-				Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/" + iconPath + "/build32.png")));
+		setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/" + iconPath + "/build32.png")));
 
 		this.entries = entry;
 		buttonLinker = new HashMap<GameEntry, GameButton>(entry.length);

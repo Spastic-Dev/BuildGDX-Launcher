@@ -17,6 +17,7 @@
 package ru.m210projects.Launcher.desktop;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import javax.swing.UIManager;
@@ -31,7 +32,7 @@ public class Frame {
 	private int currentEntry;
 	private JLauncher frame;
 
-	public Frame(Path path, boolean showSettings, GameEntry... entry) {
+	public Frame(Path path, boolean showSettings, GameEntry... entry) throws IOException {
 		if(checkPortable(path, showSettings, entry)) {
 			return;
 		}
