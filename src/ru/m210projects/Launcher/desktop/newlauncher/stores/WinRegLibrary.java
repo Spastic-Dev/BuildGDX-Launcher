@@ -6,6 +6,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
 
+import static ru.m210projects.Build.filehandle.fs.FileEntry.DUMMY_PATH;
+
 public class WinRegLibrary implements GameLibrary {
 
     private final String regKey;
@@ -21,8 +23,7 @@ public class WinRegLibrary implements GameLibrary {
             return Paths.get(pathToGame);
         }
 
-        // Dummy path
-        return Paths.get(Arrays.toString(new String[0]));
+        return DUMMY_PATH;
     }
 
     @Override

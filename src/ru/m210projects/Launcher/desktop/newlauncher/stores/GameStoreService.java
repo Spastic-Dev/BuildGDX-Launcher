@@ -17,7 +17,7 @@
 package ru.m210projects.Launcher.desktop.newlauncher.stores;
 
 import ru.m210projects.Build.Architecture.Platform;
-import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
+import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 
 import java.io.File;
 import java.nio.file.Files;
@@ -25,8 +25,9 @@ import java.nio.file.Path;
 import java.util.*;
 
 public class GameStoreService {
-    private final Map<Game, List<GameLabel>> gamePaths = new HashMap<>();
+    private final Map<Game, Set<GameLabel>> allGamePaths = new HashMap<>();
     private final Map<Store, List<GameLibrary>> storeLibraries = new HashMap<>();
+    private final Map<Game, List<GameLabel>> checkedGamePaths = new HashMap<>();
     private final Platform platform;
 
     public GameStoreService(Platform platform) {
@@ -39,9 +40,12 @@ public class GameStoreService {
     }
 
     public List<GameLabel> getGameLabels(Game game) {
-        List<GameLabel> result = new ArrayList<>();
+        if (checkedGamePaths.containsKey(game)) {
+            return checkedGamePaths.get(game);
+        }
 
-        for (GameLabel label : gamePaths.getOrDefault(game, new ArrayList<>())) {
+        List<GameLabel> result = new ArrayList<>();
+        for (GameLabel label : allGamePaths.getOrDefault(game, new HashSet<>())) {
             List<GameLibrary> libraries = storeLibraries.getOrDefault(label.getStore(), new ArrayList<>());
             for (GameLibrary library : libraries) {
                 if (!library.isPlatformSupported(platform)) {
@@ -55,11 +59,12 @@ public class GameStoreService {
             }
         }
 
+        checkedGamePaths.put(game, result);
         return result;
     }
 
     public void registerGame(Store store, Game entry, String... paths) {
-        List<GameLabel> list = gamePaths.computeIfAbsent(entry, e -> new ArrayList<>());
+        Set<GameLabel> list = allGamePaths.computeIfAbsent(entry, e -> new HashSet<>());
         for (String s : paths) {
             int index = s.indexOf(":\\");
             String label = s.substring(0, index);

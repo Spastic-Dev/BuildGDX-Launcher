@@ -1,83 +1,89 @@
 package ru.m210projects.Launcher.desktop.newlauncher.ui;
 
-import ru.m210projects.Launcher.desktop.Components.DirectoryBrowser;
-import ru.m210projects.Launcher.desktop.Components.ImagePanel;
+import ru.m210projects.Build.Architecture.Platform;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.Utils;
 import ru.m210projects.Launcher.desktop.newlauncher.View;
+import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
-import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
-import ru.m210projects.Launcher.desktop.newlauncher.stores.GameLabel;
-import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 
+import javax.sound.midi.MidiDevice;
 import javax.swing.*;
-import javax.swing.border.EtchedBorder;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.List;
 import java.util.Set;
 
-import static ru.m210projects.Launcher.desktop.Main.headerPath;
+import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
-public class LauncherView extends JFrame implements View {
-
+public class LauncherView extends JFrame implements View, ModelEventListener {
     private Controller controller;
+    private GamePanel gamePanel;
+    private AboutPanel aboutPanel;
+    private SettingsPanel settingsPanel;
     private JPanel root;
     private JButton bloodButton;
     private JButton duke3DButton;
     private JPanel logoPanel;
     private JPanel contextPanel;
+    private JButton aboutButton;
+    private JButton namButton;
+    private JButton shadowWarriorButton;
+    private JButton redneckRampageButton;
+    private JButton rrRidesAgainButton;
+    private JButton powerslaveButton;
+    private JButton tekWarButton;
+    private JButton witchavenButton;
+    private JButton witchaven2Button;
+    private JButton sevenPaladinsButton;
+    private JButton backButton;
     private JPanel buttonPanel;
-    private JButton openFolderButton;
-    private JButton setPathButton;
-    private JButton startButton;
-    private final GameStoreService gameStoreService;
-    private Game game;
-    private final CardLayout logoManager;
-    private final CardLayout contextManager;
 
-    public LauncherView(String[] args, Set<GameEntry> entrySet) {
-        this.gameStoreService = new GameStoreService(Utils.getPlatform());
-
-        try {
-            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
-        } catch (Throwable ignored) {}
-
-        logoManager = new CardLayout();
-        contextManager = new CardLayout();
-
-        logoPanel.setLayout(logoManager);
-        logoPanel.add(new ImagePanel(this.getClass().getResource("/" + headerPath + "/headerbuild.png")), "logoBuild");
-        for (GameEntry entry : entrySet) {
-            entry.registerStorePath(gameStoreService);
-            logoPanel.add(new ImagePanel(ClassLoader.getSystemResource(entry.getLogo().toString())), "logo" + entry.getGame().getName());
-        }
-        logoPanel.setPreferredSize(new Dimension(380, 100));
-
-        contextPanel.setBorder(new EtchedBorder(EtchedBorder.LOWERED, null, null));
-        contextPanel.setPreferredSize(new Dimension(380, 100));
-
+    public LauncherView(Set<GameEntry> entrySet) {
         setContentPane(root);
         setTitle("BuildGDX " + Main.appversion);
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setIconImage(Toolkit.getDefaultToolkit().getImage(this.getClass().getResource("/" + iconPath + "/build32.png")));
+        setIconImage(new ImageIcon(ClassLoader.getSystemResource(Paths.get(iconPath, "build32.png").toString())).getImage());
 
-        bloodButton.addActionListener(e -> controller.onChooseGame(Game.BLOOD));
-        duke3DButton.addActionListener(e -> controller.onChooseGame(Game.DUKE_NUKEM_3D));
-//        openFolderButton.addActionListener(e -> controller.onOpenFolder());
-//        setPathButton.addActionListener(e -> controller.onChoosePath());
-//        startButton.addActionListener(e -> controller.onStartGame(args));
+        for (GameEntry entry : entrySet) {
+            JLabel gameLabel = new JLabel();
+            gameLabel.setIcon(new ImageIcon(ClassLoader.getSystemResource(entry.getLogo().toString())));
+            logoPanel.add(gameLabel, "logo" + entry.getGame().getShortName());
+        }
 
-        openAbout();
+        gamePanel.registerStorePaths(entrySet);
+    }
+
+    public void oneGameMode(Game game) {
+        buttonPanel.setVisible(false);
+        settingsPanel.oneGameMode(game);
     }
 
     public void start() {
+        bloodButton.addActionListener(e -> controller.onChooseGame(Game.BLOOD));
+        duke3DButton.addActionListener(e -> controller.onChooseGame(Game.DUKE_NUKEM_3D));
+        namButton.addActionListener(e -> controller.onChooseGame(Game.NAM));
+        shadowWarriorButton.addActionListener(e -> controller.onChooseGame(Game.SHADOW_WARRIOR));
+        redneckRampageButton.addActionListener(e -> controller.onChooseGame(Game.REDNECK_RAMPAGE));
+        rrRidesAgainButton.addActionListener(e -> controller.onChooseGame(Game.RR_RIDES_AGAIN));
+        powerslaveButton.addActionListener(e -> controller.onChooseGame(Game.POWERSLAVE));
+        tekWarButton.addActionListener(e -> controller.onChooseGame(Game.TEKWAR));
+        witchavenButton.addActionListener(e -> controller.onChooseGame(Game.WITCHAVEN));
+        witchaven2Button.addActionListener(e -> controller.onChooseGame(Game.WITCHAVEN_2));
+        sevenPaladinsButton.addActionListener(e -> controller.onChooseGame(Game.LEGEND_OF_THE_SEVEN_PALADINS));
+        aboutButton.addActionListener(e -> controller.onOpenAbout());
+        backButton.addActionListener(e -> controller.onBack());
+        aboutPanel.initListeners(controller);
+        gamePanel.initListeners(controller);
+        settingsPanel.initListeners(controller);
+
         pack();
         setLocationRelativeTo(null);
         setVisible(true);
@@ -95,9 +101,7 @@ public class LauncherView extends JFrame implements View {
 
     @Override
     public void startGame(Runnable launchCallback) {
-        startButton.setText("Loading...");
-        startButton.setEnabled(false);
-
+        gamePanel.startGame();
         SwingUtilities.invokeLater(() -> {
             dispose();
             launchCallback.run();
@@ -105,44 +109,39 @@ public class LauncherView extends JFrame implements View {
     }
 
     @Override
-    public void chooseGame(Game game, Path path) {
-        // change panel to game panel
-        this.game = game;
+    public void chooseGame(Game game) {
+        gamePanel.chooseGame(game);
 
-        // create combobox
-        List<GameLabel> labels = gameStoreService.getGameLabels(game);
-        for (GameLabel l : labels) {
+        ((CardLayout) logoPanel.getLayout()).show(logoPanel, "logo" + game.getShortName());
+        ((CardLayout) contextPanel.getLayout()).show(contextPanel, "gamePanel");
 
-
-        }
-
-        // change logo
-        logoManager.show(logoPanel, "logo" + game.getName());
-
-//        openFolderButton.setEnabled(true);
-//        setPathButton.setEnabled(true);
+        aboutButton.setEnabled(true);
     }
 
     @Override
     public void openSettings(EntryConfig config) {
-        // Change panel to settings panel for current game (EntrySettings)
+        settingsPanel.openSettings(config);
+        ((CardLayout) contextPanel.getLayout()).show(contextPanel, "settingsPanel");
+
+        aboutButton.setEnabled(true);
+    }
+
+    @Override
+    public void setBackButtonEnable(boolean enable) {
+        backButton.setEnabled(enable);
     }
 
     @Override
     public void setGamePath(Path path) {
-        //  set in comboBox and set start button text
-        startButton.setText("Play " + game.getShortName());
-        startButton.setEnabled(true);
-
-        System.out.println("Set path: " + path);
+        gamePanel.setGamePath(path);
     }
 
     @Override
     public void openAbout() {
-//        openFolderButton.setEnabled(false);
-//        setPathButton.setEnabled(false);
-//        startButton.setEnabled(false);
-        logoManager.show(logoPanel, "logoBuild");
+        ((CardLayout) logoPanel.getLayout()).show(logoPanel, "logoBuild");
+        ((CardLayout) contextPanel.getLayout()).show(contextPanel, "aboutPanel");
+
+        aboutButton.setEnabled(false);
     }
 
     @Override
@@ -159,7 +158,7 @@ public class LauncherView extends JFrame implements View {
     @Override
     public void openFolder(Path path) {
         try {
-            if (Main.isWindows) {
+            if (Utils.getPlatform() == Platform.Windows) {
                 Runtime.getRuntime().exec("explorer " + path);
             } else {
                 Desktop.getDesktop().open(path.toFile());
@@ -170,25 +169,34 @@ public class LauncherView extends JFrame implements View {
 
     @Override
     public void showMissingFiles(List<String> missingFiles) {
-        startButton.setEnabled(false);
-        startButton.setText(game.getShortName() + " resources not found!");
-        String missingFilesMessage = "<html>";
-        for(String name : missingFiles) {
-            missingFilesMessage = missingFilesMessage + name.toUpperCase() + " is missing<br>";
-        }
-        missingFilesMessage += "</html>";
-
-        System.out.println(missingFilesMessage);
+        gamePanel.showMissingFiles(missingFiles);
     }
 
     @Override
-    public void showMessage(String title, String message) {
+    public void showMessage(String title, String message, int messageType) {
         JOptionPane frame = new JOptionPane();
         frame.setMessage(message);
-        frame.setMessageType(JOptionPane.INFORMATION_MESSAGE);
-        JDialog dlog = frame.createDialog(this, title);
-        frame.setBackground(dlog.getBackground());
-        dlog.setAlwaysOnTop(true);
-        dlog.setVisible(true);
+        frame.setMessageType(messageType); // JOptionPane.INFORMATION_MESSAGE
+        JDialog dialog = frame.createDialog(this, title);
+        dialog.setIconImages(getIconImages());
+        frame.setBackground(dialog.getBackground());
+        dialog.setAlwaysOnTop(true);
+        dialog.setVisible(true);
+    }
+
+    @Override
+    public void updateMidiDevices(List<MidiDevice> deviceList, String selectedDevice) {
+        settingsPanel.updateMidiDevices(deviceList, selectedDevice);
+    }
+
+    @Override
+    public void setMidiDevice(MidiDevice device) {
+        settingsPanel.setMidiDevice(device);
+    }
+
+    @Override
+    public boolean newVersionAvailable(String[] versionData) {
+        showMessage("New version available", "Ok?", PLAIN_MESSAGE); // FIXME
+        return false;
     }
 }

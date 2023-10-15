@@ -1,36 +1,53 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
+import com.badlogic.gdx.Graphics;
+import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.DummyMidiDevice;
+import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankMusicDevice;
+import ru.m210projects.Build.Architecture.common.ResolutionUtils;
 import ru.m210projects.Build.Render.Renderer;
+import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.Types.PropertyIgnoreCase;
+import ru.m210projects.Build.osd.Console;
 
+import javax.sound.midi.MidiDevice;
+import javax.sound.midi.MidiSystem;
 import java.io.*;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
 import static ru.m210projects.Build.Strhandler.toLowerCase;
+import static ru.m210projects.Build.filehandle.fs.FileEntry.DUMMY_PATH;
 
 public class EntryConfig {
 
-    private final Path cfgPath;
+    /** Available video resolutions */
+    private final Map<String, List<Graphics.DisplayMode>> resolutions = new LinkedHashMap<>();
+    /** Available midi devices and soundBanks */
+    private final List<MidiDevice> midiDevices = new ArrayList<>();
     private boolean inited = false;
+    private boolean canStart = false;
+    private boolean portableGame = false;
+
 
     //  Main context
-    public Path gamePath = Paths.get(Arrays.toString(new String[0]));
+    public Path gamePath = DUMMY_PATH;
+    private final Path cfgPath;
+
+    @Deprecated
     private String soundBank = "";
     private boolean autoloadFolder = true;
     private boolean checkVersion = true;
 
     // Screen context
-    private int screenWidth = 320, screenHeight = 200;
+    private Graphics.DisplayMode screenDisplayMode = new UserDisplayMode(640, 400);
     private Renderer.RenderType renderType = Renderer.RenderType.Polymost;
     private boolean fullscreen = false, borderless = false;
 
+    // Dynamic context (not in a file)
     // Sound context
     private int soundDriver = 1;
-    private int midiDriver = 1;
     private String midiSynth = "";
-
     public EntryConfig(Path cfgPath) {
         this.cfgPath = cfgPath;
     }
@@ -40,15 +57,19 @@ public class EntryConfig {
             return;
         }
 
+        if (resolutions.isEmpty() && midiDevices.isEmpty()) {
+            throw new RuntimeException("Trying to load config before initialization");
+        }
+
         inited = true;
         Map<String, PropertyIgnoreCase> propertiesMap = new HashMap<>();
         List<String> remaining = Arrays.asList("main", "screensetup", "soundsetup");
 
-        try(BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(cfgPath.toFile())))) {
+        try (BufferedReader reader = new BufferedReader(new InputStreamReader(new FileInputStream(cfgPath.toFile())))) {
             String lastContext = "";
             while (reader.ready()) {
                 String line = reader.readLine();
-                if(isContext(line)) {
+                if (isContext(line)) {
                     String context = toLowerCase(line.replaceAll("[^a-zA-Z0-9_-]", ""));
                     if (propertiesMap.keySet().containsAll(remaining)) {
                         break;
@@ -60,8 +81,8 @@ public class EntryConfig {
                 }
 
                 if (!lastContext.isEmpty() && !line.startsWith(";")) {
-                    if(!line.contains("\\\\")) {
-                        line = line.replace("\\","\\\\");
+                    if (!line.contains("\\\\")) {
+                        line = line.replace("\\", "\\\\");
                     }
                     propertiesMap.get(lastContext).load(new StringReader(line));
                 }
@@ -78,27 +99,104 @@ public class EntryConfig {
 
                 if (propertiesMap.containsKey("screensetup")) {
                     PropertyIgnoreCase property = propertiesMap.get("screensetup");
-                    this.screenWidth = Integer.parseInt(property.getPropertyIgnoreCase("ScreenWidth", "320"));
-                    this.screenHeight = Integer.parseInt(property.getPropertyIgnoreCase("ScreenHeight", "200"));
+                    int screenWidth = Integer.parseInt(property.getPropertyIgnoreCase("ScreenWidth", "320"));
+                    int screenHeight = Integer.parseInt(property.getPropertyIgnoreCase("ScreenHeight", "200"));
+                    this.screenDisplayMode = new UserDisplayMode(screenWidth, screenHeight);
                     this.renderType = Renderer.RenderType.parseType(property.getPropertyIgnoreCase("Render", ""));
                     this.fullscreen = Integer.parseInt(property.getPropertyIgnoreCase("Fullscreen", "1")) == 1;
-                    this.borderless = Integer.parseInt(property.getPropertyIgnoreCase("Borderless", "1")) == 1;
+                    this.borderless = Integer.parseInt(property.getPropertyIgnoreCase("BorderlessMode", "1")) == 1;
                 }
 
                 if (propertiesMap.containsKey("soundsetup")) {
                     PropertyIgnoreCase property = propertiesMap.get("soundsetup");
                     this.soundDriver = Integer.parseInt(property.getPropertyIgnoreCase("SoundDriver", "0"));
-                    this.midiDriver = Integer.parseInt(property.getPropertyIgnoreCase("MidiDriver", "0"));
-                    this.midiSynth = property.getPropertyIgnoreCase("MidiSynth", "");
+                    this.midiSynth = property.getPropertyIgnoreCase("MidiSynth", midiDevices.get(0).getDeviceInfo().getName());
                 }
             }
         } catch (IOException ignore) {
         }
+
+        // Put the unknown display mode if the default resolutionsMap doesn't have it
+        // (to have an ability changing it back in the launcher)
+        String configResolution = ResolutionUtils.getDisplayModeAsString(screenDisplayMode);
+        if (!resolutions.containsKey(configResolution)) {
+            this.resolutions.put(configResolution, Collections.singletonList(screenDisplayMode));
+        } else {
+            screenDisplayMode = resolutions.get(configResolution).stream().max(Comparator.comparingInt(a -> a.refreshRate)).orElse(screenDisplayMode);
+        }
+
+        if (!soundBank.isEmpty()) {
+            addSoundBank(new File(soundBank));
+        }
+    }
+
+    public void copy(BuildConfig buildConfig) {
+        buildConfig.addResolutions(resolutions);
+        buildConfig.addMidiDevices(midiDevices);
+        buildConfig.gamePath = gamePath;
+        buildConfig.screenWidth = screenDisplayMode.width;
+        buildConfig.screenHeight = screenDisplayMode.height;
+        buildConfig.checkVersion = checkVersion;
+        buildConfig.autoloadFolder = autoloadFolder;
+        buildConfig.renderType = renderType;
+        buildConfig.fullscreen = fullscreen ? 1 : 0;
+        buildConfig.borderless = borderless;
+        buildConfig.snddrv = soundDriver;
+        buildConfig.midiSynth = midiSynth;
+    }
+
+    public boolean isPortableGame() {
+        return portableGame;
+    }
+
+    public void setPortableGame(boolean portableGame) {
+        this.portableGame = portableGame;
+    }
+
+    public MidiDevice addSoundBank(File file) {
+        try {
+            MidiDevice device = new SoundBankMusicDevice(MidiSystem.getSoundbank(file));
+            for (MidiDevice dev : midiDevices) {
+                if (dev.getDeviceInfo().getName().equalsIgnoreCase(device.getDeviceInfo().getName())) {
+                    return dev;
+                }
+            }
+            midiDevices.add(device);
+            return device;
+        } catch (Exception e) {
+            Console.out.println(String.format("Can't add soundbank %s: %s", file.getName(), e));
+            return null;
+        }
+    }
+
+    public List<MidiDevice> getMidiDevices() {
+        return midiDevices;
+    }
+
+    public void addSystemMidiDevices(List<MidiDevice> midiDevices) {
+        this.midiDevices.add(new DummyMidiDevice());
+        this.midiDevices.addAll(midiDevices);
+    }
+
+    public Map<String, List<Graphics.DisplayMode>> getResolutions() {
+        return resolutions;
+    }
+
+    public void addResolutions(Map<String, List<Graphics.DisplayMode>> resolutions) {
+        this.resolutions.putAll(resolutions);
     }
 
     private boolean isContext(String line) {
         line = line.trim();
         return line.startsWith("[") && line.endsWith("]");
+    }
+
+    public boolean canStart() {
+        return canStart;
+    }
+
+    public void setCanStart(boolean canStart) {
+        this.canStart = canStart;
     }
 
     public Path getCfgPath() {
@@ -111,14 +209,6 @@ public class EntryConfig {
 
     public void setGamePath(Path gamePath) {
         this.gamePath = gamePath;
-    }
-
-    public String getSoundBank() {
-        return soundBank;
-    }
-
-    public void setSoundBank(String soundBank) {
-        this.soundBank = soundBank;
     }
 
     public boolean isAutoloadFolder() {
@@ -137,20 +227,12 @@ public class EntryConfig {
         this.checkVersion = checkVersion;
     }
 
-    public int getScreenWidth() {
-        return screenWidth;
+    public Graphics.DisplayMode getDisplayMode() {
+        return screenDisplayMode;
     }
 
-    public void setScreenWidth(int screenWidth) {
-        this.screenWidth = screenWidth;
-    }
-
-    public int getScreenHeight() {
-        return screenHeight;
-    }
-
-    public void setScreenHeight(int screenHeight) {
-        this.screenHeight = screenHeight;
+    public void setDisplayMode(Graphics.DisplayMode displayMode) {
+        this.screenDisplayMode = displayMode;
     }
 
     public Renderer.RenderType getRenderType() {
@@ -177,27 +259,17 @@ public class EntryConfig {
         this.borderless = borderless;
     }
 
-    public int getSoundDriver() {
-        return soundDriver;
-    }
-
-    public void setSoundDriver(int soundDriver) {
-        this.soundDriver = soundDriver;
-    }
-
-    public int getMidiDriver() {
-        return midiDriver;
-    }
-
-    public void setMidiDriver(int midiDriver) {
-        this.midiDriver = midiDriver;
-    }
-
     public String getMidiSynth() {
         return midiSynth;
     }
 
     public void setMidiSynth(String midiSynth) {
         this.midiSynth = midiSynth;
+    }
+
+    public static class UserDisplayMode extends Graphics.DisplayMode {
+        public UserDisplayMode(int width, int height) {
+            super(width, height, 0, 0);
+        }
     }
 }

@@ -8,6 +8,8 @@ import java.util.Arrays;
 import java.util.Locale;
 import java.util.Objects;
 
+import static ru.m210projects.Build.filehandle.fs.FileEntry.DUMMY_PATH;
+
 public class GogLibrary implements GameLibrary {
 
     private final String storePath;
@@ -23,8 +25,7 @@ public class GogLibrary implements GameLibrary {
             return Paths.get(pathToGame);
         }
 
-        // Dummy path
-        return Paths.get(Arrays.toString(new String[0]));
+        return DUMMY_PATH;
     }
 
     @Override

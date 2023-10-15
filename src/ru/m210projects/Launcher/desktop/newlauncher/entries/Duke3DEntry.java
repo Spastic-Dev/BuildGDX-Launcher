@@ -5,13 +5,13 @@ import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Duke3D.Config;
 import ru.m210projects.Duke3D.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
-import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.List;
 
 import static ru.m210projects.Launcher.desktop.Main.*;
 
@@ -21,7 +21,16 @@ public class Duke3DEntry implements GameEntry {
     private final EntryConfig entryConfig;
 
     public Duke3DEntry(Path homePath) {
-        entryConfig = new EntryConfig(homePath.resolve(Paths.get(appName, appName + ".ini")));
+        List<String> missingFiles = checkAndGetMissingFiles(homePath);
+        boolean portable = missingFiles.isEmpty();
+        if (portable) {
+            entryConfig = new EntryConfig(homePath.resolve(Paths.get(appName + ".ini")));
+            entryConfig.setCanStart(true);
+            entryConfig.setPortableGame(true);
+            entryConfig.setGamePath(homePath);
+        } else {
+            entryConfig = new EntryConfig(homePath.resolve(Paths.get(appName, appName + ".ini")));
+        }
     }
 
     @Override
@@ -50,6 +59,7 @@ public class Duke3DEntry implements GameEntry {
     public BuildGame getApplication(String[] args) {
         Path cfgPath = entryConfig.getCfgPath();
         BuildConfig config = new Config(cfgPath.getParent(), cfgPath.getFileName().toString());
+        entryConfig.copy(config);
         return new Main(config, appName, appversion, 0, true);
     }
 

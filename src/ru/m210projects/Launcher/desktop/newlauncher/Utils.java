@@ -1,15 +1,13 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
 import ru.m210projects.Build.Architecture.Platform;
-import ru.m210projects.Build.Pattern.Tools.IniFile;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
+import ru.m210projects.Launcher.desktop.newlauncher.entries.*;
 
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.Map;
 
 public class Utils {
 
@@ -21,6 +19,17 @@ public class Utils {
         }
 
         return homePath;
+    }
+
+    public static Path getDirPath() {
+        Platform platform = getPlatform();
+        if (platform == Platform.Linux) {
+            String parent = System.getProperty("java.class.path");
+            if (parent != null) {
+                return Paths.get(parent).toAbsolutePath();
+            }
+        }
+        return Paths.get(System.getProperty("user.dir"));
     }
 
     public static Platform getPlatform() {
@@ -40,4 +49,31 @@ public class Utils {
         return platform;
     }
 
+    public static GameEntry createGameEntry(Game game, Path path) {
+        switch (game) {
+            case BLOOD:
+                return new BloodEntry(path);
+            case DUKE_NUKEM_3D:
+                return new Duke3DEntry(path);
+            case NAM:
+                return new NamEntry(path);
+            case SHADOW_WARRIOR:
+                return new SWEntry(path);
+            case REDNECK_RAMPAGE:
+                return new RREntry(path);
+            case RR_RIDES_AGAIN:
+                return new RRRAEntry(path);
+            case POWERSLAVE:
+                return new PSlaveEntry(path);
+            case TEKWAR:
+                return new TekwarEntry(path);
+            case WITCHAVEN:
+                return new WHEntry(path);
+            case WITCHAVEN_2:
+                return new WH2Entry(path);
+            case LEGEND_OF_THE_SEVEN_PALADINS:
+                return new LSPEntry(path);
+        }
+        return null;
+    }
 }

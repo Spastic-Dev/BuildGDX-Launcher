@@ -1,12 +1,11 @@
 package ru.m210projects.Launcher.desktop.newlauncher.entries;
 
-import com.badlogic.gdx.backends.LauncherUtil;
+import com.badlogic.gdx.backends.LwjglLauncherUtil;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
-import ru.m210projects.Launcher.desktop.newlauncher.enums.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 
 import java.io.IOException;
@@ -29,23 +28,25 @@ public interface GameEntry {
 
     EntryConfig getConfig();
 
-    void registerStorePath(GameStoreService gameStoreService);
+    default void registerStorePath(GameStoreService gameStoreService) {
+    }
 
     default void runApplication(String[] args) {
-        BuildGame application = getApplication(args);
-        BuildConfig cfg = application.pCfg;
-        // FIXME: copy config to buildConfig
-        cfg.gamePath = getConfig().getGamePath();
-
-        LauncherUtil.launch(application, getIcons());
+        EntryConfig entryConfig = getConfig();
+        if (!entryConfig.canStart()) {
+            return;
+        }
+        LwjglLauncherUtil.launch(getApplication(args), getIcons());
     }
 
     default List<String> checkAndGetMissingFiles(Path directoryPath) {
         Set<String> missingFiles = new LinkedHashSet<>(Arrays.asList(getFiles()));
-        try (DirectoryStream<Path> stream = Files.newDirectoryStream(directoryPath)) {
-            stream.forEach(path -> missingFiles.remove(path.getFileName().toString().toLowerCase(Locale.ROOT)));
-        } catch (IOException e) {
-            Console.out.println(String.format("Failed to check path %s: %s", directoryPath, e), OsdColor.RED);
+        if (Files.exists(directoryPath)) {
+            try (DirectoryStream<Path> stream = Files.newDirectoryStream(directoryPath)) {
+                stream.forEach(path -> missingFiles.remove(path.getFileName().toString().toLowerCase(Locale.ROOT)));
+            } catch (IOException e) {
+                Console.out.println(String.format("Failed to check path %s: %s", directoryPath, e), OsdColor.RED);
+            }
         }
         return new ArrayList<>(missingFiles);
     }
