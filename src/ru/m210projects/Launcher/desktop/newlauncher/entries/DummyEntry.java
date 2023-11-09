@@ -1,9 +1,14 @@
 package ru.m210projects.Launcher.desktop.newlauncher.entries;
 
 import ru.m210projects.Build.Pattern.BuildGame;
+import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
 
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
+
+import static ru.m210projects.Build.filehandle.fs.FileEntry.DUMMY_PATH;
 
 public class DummyEntry implements GameEntry {
 
@@ -11,7 +16,7 @@ public class DummyEntry implements GameEntry {
 
     @Override
     public Path getLogo() {
-        return null;
+        return DUMMY_PATH;
     }
 
     @Override
@@ -30,12 +35,23 @@ public class DummyEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args) {
+    public BuildGame getApplication(String[] args, String version) {
         return null;
     }
 
     @Override
-    public EntryConfig getConfig() {
+    public GameConfig getConfig() {
         return null;
     }
+
+    @Override
+    public List<String> setGamePath(Path path) {
+        return new ArrayList<>();
+    }
+
+    @Override
+    public boolean canStart() {
+        return false;
+    }
+
 }

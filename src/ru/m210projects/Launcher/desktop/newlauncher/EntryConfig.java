@@ -1,16 +1,14 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
 import com.badlogic.gdx.Graphics;
-import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.DummyMidiDevice;
-import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankMusicDevice;
+import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import ru.m210projects.Build.Architecture.common.ResolutionUtils;
+import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
-import ru.m210projects.Build.Settings.BuildConfig;
+import ru.m210projects.Build.settings.BuildConfig;
 import ru.m210projects.Build.Types.PropertyIgnoreCase;
 import ru.m210projects.Build.osd.Console;
 
-import javax.sound.midi.MidiDevice;
-import javax.sound.midi.MidiSystem;
 import java.io.*;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -25,17 +23,12 @@ public class EntryConfig {
     private final Map<String, List<Graphics.DisplayMode>> resolutions = new LinkedHashMap<>();
     /** Available midi devices and soundBanks */
     private final List<MidiDevice> midiDevices = new ArrayList<>();
+    private final Path cfgPath;
+    //  Main context
+    public Path gamePath = DUMMY_PATH;
     private boolean inited = false;
     private boolean canStart = false;
     private boolean portableGame = false;
-
-
-    //  Main context
-    public Path gamePath = DUMMY_PATH;
-    private final Path cfgPath;
-
-    @Deprecated
-    private String soundBank = "";
     private boolean autoloadFolder = true;
     private boolean checkVersion = true;
 
@@ -47,7 +40,8 @@ public class EntryConfig {
     // Dynamic context (not in a file)
     // Sound context
     private int soundDriver = 1;
-    private String midiSynth = "";
+    private MidiDevice midiDevice = MidiDevice.DUMMY;
+
     public EntryConfig(Path cfgPath) {
         this.cfgPath = cfgPath;
     }
@@ -92,7 +86,10 @@ public class EntryConfig {
                 if (propertiesMap.containsKey("main")) {
                     PropertyIgnoreCase property = propertiesMap.get("main");
                     this.gamePath = Paths.get(property.getPropertyIgnoreCase("Path", ""));
-                    this.soundBank = property.getPropertyIgnoreCase("SoundBank", "");
+                    String soundBank = property.getPropertyIgnoreCase("SoundBank", "");
+                    if (!soundBank.isEmpty()) {
+                        addSoundBank(new File(soundBank));
+                    }
                     this.autoloadFolder = Integer.parseInt(property.getPropertyIgnoreCase("AutoloadFolder", "1")) == 1;
                     this.checkVersion = Integer.parseInt(property.getPropertyIgnoreCase("CheckVersion", "1")) == 1;
                 }
@@ -107,11 +104,16 @@ public class EntryConfig {
                     this.borderless = Integer.parseInt(property.getPropertyIgnoreCase("BorderlessMode", "1")) == 1;
                 }
 
+                String midiDevice;
                 if (propertiesMap.containsKey("soundsetup")) {
                     PropertyIgnoreCase property = propertiesMap.get("soundsetup");
-                    this.soundDriver = Integer.parseInt(property.getPropertyIgnoreCase("SoundDriver", "0"));
-                    this.midiSynth = property.getPropertyIgnoreCase("MidiSynth", midiDevices.get(0).getDeviceInfo().getName());
+                    //this.soundDriver = Integer.parseInt(property.getPropertyIgnoreCase("SoundDriver", "0"));
+                    midiDevice = property.getPropertyIgnoreCase("MidiDriver", midiDevices.get(0).getName());
+                } else {
+                    midiDevice = midiDevices.get(0).getName();
                 }
+
+                this.midiDevice = midiDevices.stream().filter(e -> e.getName().equalsIgnoreCase(midiDevice)).findFirst().orElse(MidiDevice.DUMMY);
             }
         } catch (IOException ignore) {
         }
@@ -124,25 +126,21 @@ public class EntryConfig {
         } else {
             screenDisplayMode = resolutions.get(configResolution).stream().max(Comparator.comparingInt(a -> a.refreshRate)).orElse(screenDisplayMode);
         }
-
-        if (!soundBank.isEmpty()) {
-            addSoundBank(new File(soundBank));
-        }
     }
 
     public void copy(BuildConfig buildConfig) {
         buildConfig.addResolutions(resolutions);
         buildConfig.addMidiDevices(midiDevices);
-        buildConfig.gamePath = gamePath;
-        buildConfig.screenWidth = screenDisplayMode.width;
-        buildConfig.screenHeight = screenDisplayMode.height;
-        buildConfig.checkVersion = checkVersion;
-        buildConfig.autoloadFolder = autoloadFolder;
-        buildConfig.renderType = renderType;
-        buildConfig.fullscreen = fullscreen ? 1 : 0;
-        buildConfig.borderless = borderless;
-        buildConfig.snddrv = soundDriver;
-        buildConfig.midiSynth = midiSynth;
+        buildConfig.setGamePath(gamePath);
+        buildConfig.setScreenWidth(screenDisplayMode.width);
+        buildConfig.setScreenHeight(screenDisplayMode.height);
+        buildConfig.setCheckVersion(checkVersion);
+        buildConfig.setAutoloadFolder(autoloadFolder);
+        buildConfig.setRenderType(renderType);
+        buildConfig.setFullscreen(fullscreen ? 1 : 0);
+        buildConfig.setBorderless(borderless);
+//        buildConfig.setSnddrv(soundDriver); FIXME
+        buildConfig.setMiddrv(midiDevice);
     }
 
     public boolean isPortableGame() {
@@ -155,9 +153,9 @@ public class EntryConfig {
 
     public MidiDevice addSoundBank(File file) {
         try {
-            MidiDevice device = new SoundBankMusicDevice(MidiSystem.getSoundbank(file));
+            MidiDevice device = new SoundBankDevice(file.toPath());
             for (MidiDevice dev : midiDevices) {
-                if (dev.getDeviceInfo().getName().equalsIgnoreCase(device.getDeviceInfo().getName())) {
+                if (dev.getName().equalsIgnoreCase(device.getName())) {
                     return dev;
                 }
             }
@@ -174,7 +172,7 @@ public class EntryConfig {
     }
 
     public void addSystemMidiDevices(List<MidiDevice> midiDevices) {
-        this.midiDevices.add(new DummyMidiDevice());
+        this.midiDevices.add(MidiDevice.DUMMY);
         this.midiDevices.addAll(midiDevices);
     }
 
@@ -259,12 +257,12 @@ public class EntryConfig {
         this.borderless = borderless;
     }
 
-    public String getMidiSynth() {
-        return midiSynth;
+    public MidiDevice getMidiDevice() {
+        return midiDevice;
     }
 
-    public void setMidiSynth(String midiSynth) {
-        this.midiSynth = midiSynth;
+    public void setMidiDevice(MidiDevice midiDevice) {
+        this.midiDevice = midiDevice;
     }
 
     public static class UserDisplayMode extends Graphics.DisplayMode {

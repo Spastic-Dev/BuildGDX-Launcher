@@ -3,10 +3,9 @@ package ru.m210projects.Launcher.desktop.newlauncher.entries;
 import ru.m210projects.Blood.Config;
 import ru.m210projects.Blood.Main;
 import ru.m210projects.Build.Pattern.BuildGame;
-import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
-import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
+import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
@@ -17,25 +16,24 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.*;
 
-import static ru.m210projects.Launcher.desktop.Main.*;
+import static ru.m210projects.Launcher.desktop.Main.headerPath;
+import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 public class BloodEntry implements GameEntry {
 
-
     private final String appName = "BloodGDX";
-    private final EntryConfig entryConfig;
+    private final GameConfig entryConfig;
+    private List<String> missingFilesCache;
     private boolean isDemo = false;
 
     public BloodEntry(Path homePath) {
-        List<String> missingFiles = checkAndGetMissingFiles(homePath);
-        boolean portable = missingFiles.isEmpty();
+        this.missingFilesCache = checkAndGetMissingFiles(homePath);
+        boolean portable = missingFilesCache.isEmpty();
         if (portable) {
-            entryConfig = new EntryConfig(homePath.resolve(Paths.get(appName + ".ini")));
-            entryConfig.setCanStart(true);
-            entryConfig.setPortableGame(true);
+            entryConfig = new Config(homePath.resolve(Paths.get(appName + ".ini")));
             entryConfig.setGamePath(homePath);
         } else {
-            entryConfig = new EntryConfig(homePath.resolve(Paths.get(appName, appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(appName, appName + ".ini")));
         }
     }
 
@@ -76,16 +74,25 @@ public class BloodEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args) {
-        Path cfgPath = entryConfig.getCfgPath();
-        BuildConfig config = new Config(cfgPath.getParent(), cfgPath.getFileName().toString());
-        entryConfig.copy(config);
-        return new Main(config, appName, appversion, isDemo);
+    public BuildGame getApplication(String[] args, String version) {
+        return new Main(entryConfig, appName + " " + version, version, isDemo);
     }
 
     @Override
-    public EntryConfig getConfig() {
+    public GameConfig getConfig() {
         return entryConfig;
+    }
+
+    @Override
+    public List<String> setGamePath(Path path) {
+        entryConfig.setGamePath(path);
+        missingFilesCache = checkAndGetMissingFiles(path);
+        return missingFilesCache;
+    }
+
+    @Override
+    public boolean canStart() {
+        return missingFilesCache.isEmpty();
     }
 
     @Override

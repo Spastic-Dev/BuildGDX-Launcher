@@ -1,6 +1,8 @@
 package ru.m210projects.Launcher.desktop.newlauncher.ui;
 
 import ru.m210projects.Build.Architecture.Platform;
+import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
+import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
@@ -9,7 +11,6 @@ import ru.m210projects.Launcher.desktop.newlauncher.View;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
 
-import javax.sound.midi.MidiDevice;
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
@@ -19,6 +20,7 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.Set;
 
+import static javax.swing.JOptionPane.INFORMATION_MESSAGE;
 import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
@@ -54,7 +56,11 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
 
         for (GameEntry entry : entrySet) {
             JLabel gameLabel = new JLabel();
-            gameLabel.setIcon(new ImageIcon(ClassLoader.getSystemResource(entry.getLogo().toString())));
+            URL location = ClassLoader.getSystemResource(entry.getLogo().toString());
+            if (location == null) {
+                continue;
+            }
+            gameLabel.setIcon(new ImageIcon(location));
             logoPanel.add(gameLabel, "logo" + entry.getGame().getShortName());
         }
 
@@ -119,7 +125,7 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
     }
 
     @Override
-    public void openSettings(EntryConfig config) {
+    public void openSettings(GameConfig config) {
         settingsPanel.openSettings(config);
         ((CardLayout) contextPanel.getLayout()).show(contextPanel, "settingsPanel");
 
@@ -196,7 +202,9 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
 
     @Override
     public boolean newVersionAvailable(String[] versionData) {
-        showMessage("New version available", "Ok?", PLAIN_MESSAGE); // FIXME
+        Main.appversion += " (new BuildGDX " + versionData[0] + ")";
+        setTitle("BuildGDX " + Main.appversion);
+        showMessage("New version available", versionData[1], INFORMATION_MESSAGE); // FIXME
         return false;
     }
 }

@@ -1,5 +1,5 @@
 //This file is part of BuildGDX.
-//Copyright (C) 2017-2019  Alexander Makarov-[M210] (m210-2007@mail.ru)
+//Copyright (C) 2023  Alexander Makarov-[M210] (m210-2007@mail.ru)
 //
 //BuildGDX is free software: you can redistribute it and/or modify
 //it under the terms of the GNU General Public License as published by
@@ -18,9 +18,11 @@ package ru.m210projects.Launcher.desktop;
 
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.LauncherModel;
+import ru.m210projects.Launcher.desktop.newlauncher.VersionChecker;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.HelpException;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.LauncherView;
+import ru.m210projects.Launcher.desktop.newlauncher.ui.ModelEventListener;
 
 import javax.swing.*;
 import java.io.IOException;
@@ -34,9 +36,11 @@ public class Main {
 
     /**
      * TODO:
-     * config copy
      * sound driver choose
-     * launch updater with question message
+     * AudioContext by LauncherSoundDriver (to avoid init mididevice)
+     * MidiDevice often doesn't init
+     * Make new version dialog
+     * Duke3d "TI" midi device don't show in settings
      */
 
     public static void main(final String[] args) throws IOException {
@@ -47,21 +51,31 @@ public class Main {
             model = new LauncherModel(args);
         } catch (HelpException helpException) {
             LauncherView view = new LauncherView(new HashSet<>());
-            view.showMessage("BuildGDX help", helpException.getMessage(),  JOptionPane.PLAIN_MESSAGE);
+            view.showMessage("BuildGDX help", helpException.getMessage(), JOptionPane.PLAIN_MESSAGE);
             view.dispose();
             return;
         } catch (Exception e) {
             LauncherView view = new LauncherView(new HashSet<>());
-            view.showMessage("Initialization error", e.toString(),  JOptionPane.ERROR_MESSAGE);
+            view.showMessage("Initialization error", e.toString(), JOptionPane.ERROR_MESSAGE);
             view.dispose();
             return;
         }
 
         // If the launcher was launch in a game directory and showing launcher is disabled, start the portable game
-        if (model.shouldAutoStart()) {
-            // new version dialog listener
-            model.setEventListener(versionData -> false);
-            SwingUtilities.invokeLater(model::launchGame);
+        if (model.getPortableEntry() != null) {
+            VersionChecker checker = new VersionChecker(versionData -> {
+                LauncherView view = new LauncherView(new HashSet<>());
+                view.newVersionAvailable(versionData);
+                view.dispose();
+                return true;
+            });
+
+            // Start check. Will block thread while modal dialog shown
+            checker.run();
+            if (checker.isKeepAlive()) {
+                SwingUtilities.invokeLater(model::launchGame);
+            }
+
             System.out.println((System.nanoTime() - start) / 1000000.);
             return;
         }
@@ -74,7 +88,8 @@ public class Main {
         Controller controller = new Controller(model);
         LauncherView view = new LauncherView(model.getEntries());
         controller.setView(view);
-        model.setEventListener(view);
+        // Checks new version in another thread to avoid frontend blocking
+        SwingUtilities.invokeLater(new VersionChecker(view));
         if (model.getPortableEntry() != null) {
             // Go here if game can start and should show settings panel
             Game game = model.getPortableEntry().getGame();

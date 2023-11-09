@@ -1,8 +1,7 @@
 package ru.m210projects.Launcher.desktop.newlauncher.entries;
 
 import ru.m210projects.Build.Pattern.BuildGame;
-import ru.m210projects.Build.Settings.BuildConfig;
-import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
+import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 import ru.m210projects.Witchaven.Config;
@@ -13,23 +12,23 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
-import static ru.m210projects.Launcher.desktop.Main.*;
+import static ru.m210projects.Launcher.desktop.Main.headerPath;
+import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 public class WH2Entry implements GameEntry {
 
     private final String appName = "Witchaven2GDX";
-    private final EntryConfig entryConfig;
+    private final GameConfig entryConfig;
+    private List<String> missingFilesCache;
 
     public WH2Entry(Path homePath) {
-        List<String> missingFiles = checkAndGetMissingFiles(homePath);
-        boolean portable = missingFiles.isEmpty();
+        missingFilesCache = checkAndGetMissingFiles(homePath);
+        boolean portable = missingFilesCache.isEmpty();
         if (portable) {
-            entryConfig = new EntryConfig(homePath.resolve(Paths.get(appName + ".ini")));
-            entryConfig.setCanStart(true);
-            entryConfig.setPortableGame(true);
+            entryConfig = new Config(homePath.resolve(Paths.get(appName + ".ini")));
             entryConfig.setGamePath(homePath);
         } else {
-            entryConfig = new EntryConfig(homePath.resolve(Paths.get(appName, appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(appName, appName + ".ini")));
         }
     }
 
@@ -66,16 +65,25 @@ public class WH2Entry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args) {
-        Path cfgPath = entryConfig.getCfgPath();
-        BuildConfig config = new Config(cfgPath.getParent(), cfgPath.getFileName().toString());
-        entryConfig.copy(config);
-        return new Main(config, appName, appversion, true, true);
+    public BuildGame getApplication(String[] args, String version) {
+        return new Main(entryConfig, appName + " " + version, true, true);
     }
 
     @Override
-    public EntryConfig getConfig() {
+    public GameConfig getConfig() {
         return entryConfig;
+    }
+
+    @Override
+    public List<String> setGamePath(Path path) {
+        entryConfig.setGamePath(path);
+        missingFilesCache = checkAndGetMissingFiles(path);
+        return missingFilesCache;
+    }
+
+    @Override
+    public boolean canStart() {
+        return missingFilesCache.isEmpty();
     }
 
     @Override

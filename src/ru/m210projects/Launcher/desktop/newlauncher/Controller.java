@@ -1,12 +1,14 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
 import com.badlogic.gdx.Graphics;
-import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankMusicDevice;
+import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
+import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
+import ru.m210projects.Build.osd.Console;
+import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
 
-import javax.sound.midi.MidiDevice;
 import javax.swing.*;
 import java.io.File;
 import java.io.IOException;
@@ -18,8 +20,8 @@ import java.util.Stack;
 public class Controller {
 
     private final LauncherModel model;
-    private View view;
     private final Stack<Runnable> backStack = new Stack<>();
+    private View view;
     private Runnable lastCallback;
 
     public Controller(LauncherModel model) {
@@ -34,7 +36,7 @@ public class Controller {
     }
 
     public void onStartGame() {
-        if (model.getCurrentEntry().getConfig().canStart()) {
+        if (model.getCurrentEntry().canStart()) {
             view.startGame(model::launchGame);
         } else {
             view.showMessage("Error", String.format("Can't start because %s resources not found", model.getCurrentEntry().getGame().getName()), JOptionPane.ERROR_MESSAGE);
@@ -140,9 +142,10 @@ public class Controller {
     }
 
     public void onChooseResolution(Graphics.DisplayMode displayMode) {
-        EntryConfig config = model.getCurrentEntry().getConfig();
+        GameConfig config = model.getCurrentEntry().getConfig();
         System.out.println("set display mode " + displayMode.width + " " + displayMode.height);
-        config.setDisplayMode(displayMode);
+        config.setScreenWidth(displayMode.width);
+        config.setScreenHeight(displayMode.height);
     }
 
     public void onChooseRender(Renderer.RenderType selectedRender) {
@@ -150,35 +153,37 @@ public class Controller {
     }
 
     public void onChooseMidiDevice(MidiDevice device) {
-        model.getCurrentEntry().getConfig().setMidiSynth(device.getDeviceInfo().getName());
+        model.getCurrentEntry().getConfig().setMiddrv(device);
         view.setMidiDevice(device);
     }
 
     public void onAddSoundBank(File file) {
-        EntryConfig config = model.getCurrentEntry().getConfig();
-        MidiDevice device = config.addSoundBank(file);
-        if (device != null) {
-            config.setMidiSynth(device.getDeviceInfo().getName());
-            view.updateMidiDevices(config.getMidiDevices(), config.getMidiSynth());
+        GameConfig config = model.getCurrentEntry().getConfig();
+        try {
+            MidiDevice.SoundBank device = new SoundBankDevice(file.toPath());
+            config.addSoundBank(device);
+            config.setMiddrv(device);
+            view.updateMidiDevices(config.getMidiDevices(), config.getMiddrv().getName());
+        } catch (Exception e) {
+            Console.out.println(String.format("Can't add soundbank %s: %s", file.getName(), e));
         }
     }
 
     public void onDeleteSoundBank(MidiDevice device) {
-        if (!(device instanceof SoundBankMusicDevice)) {
+        if (!(device instanceof SoundBankDevice)) {
             return;
         }
 
-        EntryConfig config = model.getCurrentEntry().getConfig();
+        GameConfig config = model.getCurrentEntry().getConfig();
         List<MidiDevice> list = config.getMidiDevices();
         int deviceIndex = list.indexOf(device);
         if (deviceIndex != -1) {
             list.remove(deviceIndex);
             device = list.get(Math.max(deviceIndex - 1, 0));
-            config.setMidiSynth(device.getDeviceInfo().getName());
-            view.updateMidiDevices(list, config.getMidiSynth());
+            config.setMiddrv(device);
+            view.updateMidiDevices(list, config.getMiddrv().getName());
         }
     }
-
 
     public void onFullScreenChanged(boolean fullscreen) {
         model.getCurrentEntry().getConfig().setFullscreen(fullscreen);

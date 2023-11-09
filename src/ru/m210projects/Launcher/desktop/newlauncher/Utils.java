@@ -1,5 +1,6 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
+import org.jetbrains.annotations.NotNull;
 import ru.m210projects.Build.Architecture.Platform;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
@@ -8,6 +9,8 @@ import ru.m210projects.Launcher.desktop.newlauncher.entries.*;
 import java.io.File;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+
+import static ru.m210projects.Launcher.desktop.newlauncher.entries.DummyEntry.DUMMY_ENTRY;
 
 public class Utils {
 
@@ -49,6 +52,7 @@ public class Utils {
         return platform;
     }
 
+    @NotNull
     public static GameEntry createGameEntry(Game game, Path path) {
         switch (game) {
             case BLOOD:
@@ -74,6 +78,6 @@ public class Utils {
             case LEGEND_OF_THE_SEVEN_PALADINS:
                 return new LSPEntry(path);
         }
-        return null;
+        return DUMMY_ENTRY;
     }
 }

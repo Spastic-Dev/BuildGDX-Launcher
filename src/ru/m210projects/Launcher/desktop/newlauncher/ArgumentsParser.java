@@ -1,6 +1,5 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
-import ru.m210projects.Build.Types.PropertyIgnoreCase;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.HelpException;
 
@@ -31,7 +30,7 @@ public class ArgumentsParser {
                 throw new HelpException("Help message");
             } else if (s.equalsIgnoreCase("-settings")) {
                 showSettings = true;
-            } else if (s.equalsIgnoreCase("-game") && (i + 1) < args.length ) {
+            } else if (s.equalsIgnoreCase("-game") && (i + 1) < args.length) {
                 String gameName = args[++i];
                 game = Game.parseGame(gameName);
                 if (game == Game.NULL) {

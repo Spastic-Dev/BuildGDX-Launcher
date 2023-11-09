@@ -2,9 +2,9 @@ package ru.m210projects.Launcher.desktop.newlauncher.entries;
 
 import com.badlogic.gdx.backends.LwjglLauncherUtil;
 import ru.m210projects.Build.Pattern.BuildGame;
-import ru.m210projects.Build.Settings.BuildConfig;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
+import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 
@@ -24,19 +24,22 @@ public interface GameEntry {
 
     String[] getIcons();
 
-    BuildGame getApplication(String[] args);
+    BuildGame getApplication(String[] args, String version);
 
-    EntryConfig getConfig();
+    GameConfig getConfig();
+
+    List<String> setGamePath(Path path);
+
+    boolean canStart();
 
     default void registerStorePath(GameStoreService gameStoreService) {
     }
 
-    default void runApplication(String[] args) {
-        EntryConfig entryConfig = getConfig();
-        if (!entryConfig.canStart()) {
+    default void runApplication(String[] args, String version) {
+        if (!canStart()) {
             return;
         }
-        LwjglLauncherUtil.launch(getApplication(args), getIcons());
+        LwjglLauncherUtil.launch(getApplication(args, version), getIcons());
     }
 
     default List<String> checkAndGetMissingFiles(Path directoryPath) {
