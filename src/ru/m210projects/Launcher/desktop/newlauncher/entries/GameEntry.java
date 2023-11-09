@@ -5,7 +5,6 @@ import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Build.settings.GameConfig;
-import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 
 import java.io.IOException;

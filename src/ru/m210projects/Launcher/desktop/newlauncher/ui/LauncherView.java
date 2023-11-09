@@ -5,7 +5,6 @@ import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
-import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.Utils;
 import ru.m210projects.Launcher.desktop.newlauncher.View;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
@@ -21,7 +20,6 @@ import java.util.List;
 import java.util.Set;
 
 import static javax.swing.JOptionPane.INFORMATION_MESSAGE;
-import static javax.swing.JOptionPane.PLAIN_MESSAGE;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 public class LauncherView extends JFrame implements View, ModelEventListener {

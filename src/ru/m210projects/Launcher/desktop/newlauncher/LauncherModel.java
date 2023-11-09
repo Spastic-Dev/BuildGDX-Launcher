@@ -2,8 +2,11 @@ package ru.m210projects.Launcher.desktop.newlauncher;
 
 import com.badlogic.gdx.Graphics;
 import com.badlogic.gdx.backends.LwjglLauncherUtil;
+import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import org.jetbrains.annotations.NotNull;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
+import ru.m210projects.Build.osd.Console;
+import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
@@ -121,9 +124,21 @@ public class LauncherModel {
     private void loadConfig(GameEntry entry) {
         configLoaded.computeIfAbsent(entry.getGame(), key -> {
             GameConfig config = entry.getConfig();
+            config.setSnddrv(new ConfigAudioContext(config));
             config.addResolutions(resolutions);
             config.addMidiDevices(list);
             config.load();
+
+            for(Path path : config.getSoundBankPaths()) {
+                if (Files.exists(path)) {
+                    try {
+                        config.addSoundBank(new SoundBankDevice(path));
+                    } catch (Exception e) {
+                        Console.out.println(String.format("Can't add soundbank %s: %s", path, e), OsdColor.RED);
+                    }
+                }
+            }
+
             return true;
         });
     }

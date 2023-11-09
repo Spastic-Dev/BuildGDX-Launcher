@@ -7,7 +7,6 @@ import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
-import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.Utils;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 
@@ -68,7 +67,7 @@ public class SettingsPanel extends JPanel {
                 if (displayMode != null) {
                     controller.onChooseResolution(displayMode);
                 }
-                fullscreenCheckBox.setEnabled(!(displayMode instanceof EntryConfig.UserDisplayMode));
+                fullscreenCheckBox.setEnabled(!(displayMode instanceof UserDisplayMode));
             }
         });
 
@@ -119,7 +118,7 @@ public class SettingsPanel extends JPanel {
                 resolutionComboBox.removeItem(displayMode);
 
                 // Unknown display mode we have to place at first position
-                if ((displayMode instanceof EntryConfig.UserDisplayMode)) {
+                if ((displayMode instanceof UserDisplayMode)) {
                     resolutionComboBox.insertItemAt(displayMode, 0);
                     continue;
                 }

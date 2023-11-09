@@ -22,7 +22,6 @@ import ru.m210projects.Launcher.desktop.newlauncher.VersionChecker;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.HelpException;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.LauncherView;
-import ru.m210projects.Launcher.desktop.newlauncher.ui.ModelEventListener;
 
 import javax.swing.*;
 import java.io.IOException;
@@ -37,10 +36,7 @@ public class Main {
     /**
      * TODO:
      * sound driver choose
-     * AudioContext by LauncherSoundDriver (to avoid init mididevice)
-     * MidiDevice often doesn't init
      * Make new version dialog
-     * Duke3d "TI" midi device don't show in settings
      */
 
     public static void main(final String[] args) throws IOException {

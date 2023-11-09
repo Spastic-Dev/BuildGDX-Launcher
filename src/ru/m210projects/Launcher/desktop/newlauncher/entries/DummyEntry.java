@@ -2,7 +2,6 @@ package ru.m210projects.Launcher.desktop.newlauncher.entries;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.settings.GameConfig;
-import ru.m210projects.Launcher.desktop.newlauncher.EntryConfig;
 
 import java.nio.file.Path;
 import java.util.ArrayList;
