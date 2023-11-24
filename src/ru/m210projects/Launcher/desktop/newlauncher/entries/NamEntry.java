@@ -11,6 +11,7 @@ import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,8 +39,8 @@ public class NamEntry implements GameEntry {
     }
 
     @Override
-    public Path getLogo() {
-        return Paths.get(headerPath, "headernam.png");
+    public URL getLogo() {
+        return getClass().getResource(headerPath + "/headernam.png");
     }
 
     @Override

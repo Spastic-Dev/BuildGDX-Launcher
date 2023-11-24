@@ -5,6 +5,7 @@ import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import ru.m210projects.Build.Architecture.common.ResolutionUtils;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
+import ru.m210projects.Build.settings.FrameContext;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.Utils;
@@ -67,7 +68,7 @@ public class SettingsPanel extends JPanel {
                 if (displayMode != null) {
                     controller.onChooseResolution(displayMode);
                 }
-                fullscreenCheckBox.setEnabled(!(displayMode instanceof UserDisplayMode));
+                fullscreenCheckBox.setEnabled(!(displayMode instanceof ResolutionUtils.UserDisplayMode));
             }
         });
 
@@ -88,7 +89,7 @@ public class SettingsPanel extends JPanel {
 
     public void openSettings(GameConfig config) {
         Map<String, List<Graphics.DisplayMode>> resolutions = config.getResolutions();
-        Graphics.DisplayMode currentMode = new UserDisplayMode(config.getScreenWidth(), config.getScreenHeight());
+        Graphics.DisplayMode currentMode = new ResolutionUtils.UserDisplayMode(config.getScreenWidth(), config.getScreenHeight());
 
         // Put the unknown display mode if the default resolutionsMap doesn't have it
         // (to have an ability changing it back in the launcher)
@@ -118,7 +119,7 @@ public class SettingsPanel extends JPanel {
                 resolutionComboBox.removeItem(displayMode);
 
                 // Unknown display mode we have to place at first position
-                if ((displayMode instanceof UserDisplayMode)) {
+                if ((displayMode instanceof ResolutionUtils.UserDisplayMode)) {
                     resolutionComboBox.insertItemAt(displayMode, 0);
                     continue;
                 }
@@ -189,12 +190,6 @@ public class SettingsPanel extends JPanel {
         public Component getListCellRendererComponent(JList<? extends MidiDevice> list, MidiDevice value, int index, boolean isSelected, boolean cellHasFocus) {
             setText(value.getName());
             return this;
-        }
-    }
-
-    public static class UserDisplayMode extends Graphics.DisplayMode {
-        public UserDisplayMode(int width, int height) {
-            super(width, height, 0, 0);
         }
     }
 }

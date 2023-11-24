@@ -10,6 +10,7 @@ import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -38,9 +39,9 @@ public class BloodEntry implements GameEntry {
     }
 
     @Override
-    public Path getLogo() {
+    public URL getLogo() {
         // ClassLoader.getSystemResourceAsStream(Paths.get(headerPath, "headerblood.png").toString());
-        return Paths.get(headerPath, "headerblood.png");
+        return getClass().getResource(headerPath + "/headerblood.png");
     }
 
     @Override

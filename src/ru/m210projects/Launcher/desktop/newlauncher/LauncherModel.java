@@ -1,6 +1,5 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
-import com.badlogic.gdx.Graphics;
 import com.badlogic.gdx.backends.LwjglLauncherUtil;
 import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import org.jetbrains.annotations.NotNull;
@@ -22,7 +21,6 @@ import static ru.m210projects.Launcher.desktop.newlauncher.entries.DummyEntry.DU
 
 public class LauncherModel {
 
-    private final Map<String, List<Graphics.DisplayMode>> resolutions = LwjglLauncherUtil.getDisplayModes();
     private final List<MidiDevice> list = LwjglLauncherUtil.getMidiDevices();
 
     private final Map<Game, GameEntry> entries = new HashMap<>(32);
@@ -114,7 +112,8 @@ public class LauncherModel {
 
     public void launchGame() {
         loadConfig(currentEntry);
-        currentEntry.runApplication(args, Main.appversion);
+        // Don't launch the application from Swing thread to avoid blocking it by game loop
+        new Thread(() -> currentEntry.runApplication(args, Main.appversion)).start();
     }
 
     public Set<GameEntry> getEntries() {
@@ -125,7 +124,6 @@ public class LauncherModel {
         configLoaded.computeIfAbsent(entry.getGame(), key -> {
             GameConfig config = entry.getConfig();
             config.setSnddrv(new ConfigAudioContext(config));
-            config.addResolutions(resolutions);
             config.addMidiDevices(list);
             config.load();
 

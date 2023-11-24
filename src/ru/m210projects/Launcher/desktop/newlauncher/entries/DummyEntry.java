@@ -3,19 +3,18 @@ package ru.m210projects.Launcher.desktop.newlauncher.entries;
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.settings.GameConfig;
 
+import java.net.URL;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
-
-import static ru.m210projects.Build.filehandle.fs.FileEntry.DUMMY_PATH;
 
 public class DummyEntry implements GameEntry {
 
     public static final DummyEntry DUMMY_ENTRY = new DummyEntry();
 
     @Override
-    public Path getLogo() {
-        return DUMMY_PATH;
+    public URL getLogo() {
+        return null;
     }
 
     @Override

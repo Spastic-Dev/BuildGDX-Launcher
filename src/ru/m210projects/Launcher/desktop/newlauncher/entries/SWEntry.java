@@ -8,6 +8,7 @@ import ru.m210projects.Wang.Config;
 import ru.m210projects.Wang.Main;
 
 import java.io.File;
+import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -33,8 +34,8 @@ public class SWEntry implements GameEntry {
     }
 
     @Override
-    public Path getLogo() {
-        return Paths.get(headerPath, "headersw.png");
+    public URL getLogo() {
+        return getClass().getResource(headerPath + "/headersw.png");
     }
 
     @Override

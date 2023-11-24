@@ -2,12 +2,13 @@ package ru.m210projects.Launcher.desktop.newlauncher.entries;
 
 import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.settings.GameConfig;
-import ru.m210projects.LSP.Config;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
+import ru.m210projects.Powerslave.Config;
 import ru.m210projects.Powerslave.Main;
 
 import java.io.File;
+import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -33,8 +34,8 @@ public class PSlaveEntry implements GameEntry {
     }
 
     @Override
-    public Path getLogo() {
-        return Paths.get(headerPath, "headerps.png");
+    public URL getLogo() {
+        return getClass().getResource(headerPath + "/headerps.png");
     }
 
     @Override

@@ -9,6 +9,7 @@ import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 import javax.swing.*;
+import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -34,11 +35,6 @@ public class GamePanel extends JPanel {
         this.gameStoreService = new GameStoreService(Utils.getPlatform());
         this.gameFoldersList.addPopupMenuListener(new BoundsPopupMenuListener(true, false));
         this.gameFoldersList.setPrototypeDisplayValue(new ComboItem(null, ""));
-    }
-
-    public void oneGameMode() {
-        choosePathButton.setEnabled(false);
-        gameFoldersList.setEnabled(false);
     }
 
     public void registerStorePaths(Set<GameEntry> entrySet) {
@@ -109,12 +105,12 @@ public class GamePanel extends JPanel {
                         }
                         break;
                     case WITCHAVEN:
-                        if(l.getStore() == Store.GOG) {
+                        if (l.getStore() == Store.GOG) {
                             gamePath = gamePath.resolve("Enhanced\\GAME\\WHAVEN\\");
                         }
                         break;
                     case WITCHAVEN_2:
-                        if(l.getStore() == Store.GOG) {
+                        if (l.getStore() == Store.GOG) {
                             gamePath = gamePath.resolve("Enhanced\\GAME\\WHAVEN2\\");
                         }
                         break;
@@ -133,4 +129,5 @@ public class GamePanel extends JPanel {
             gameFoldersList.setEnabled(isEnabled);
         });
     }
+
 }

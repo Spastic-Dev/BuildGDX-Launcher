@@ -29,7 +29,7 @@ import java.util.HashSet;
 
 public class Main {
 
-    public static final String headerPath = "Headers";
+    public static final String headerPath = "/Headers";
     public static final String iconPath = "Games";
     public static String appversion = "v1.17";
 
@@ -69,7 +69,7 @@ public class Main {
             // Start check. Will block thread while modal dialog shown
             checker.run();
             if (checker.isKeepAlive()) {
-                SwingUtilities.invokeLater(model::launchGame);
+                model.launchGame();
             }
 
             System.out.println((System.nanoTime() - start) / 1000000.);

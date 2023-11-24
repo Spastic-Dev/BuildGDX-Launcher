@@ -5,6 +5,7 @@ import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.LSP.Config;
 import ru.m210projects.LSP.Main;
 
+import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -30,8 +31,8 @@ public class LSPEntry implements GameEntry {
     }
 
     @Override
-    public Path getLogo() {
-        return Paths.get(headerPath, "headerlot7p.png");
+    public URL getLogo() {
+        return getClass().getResource(headerPath + "/headerlot7p.png");
     }
 
     @Override

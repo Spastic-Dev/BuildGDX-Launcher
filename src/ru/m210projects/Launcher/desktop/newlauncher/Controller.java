@@ -144,8 +144,7 @@ public class Controller {
     public void onChooseResolution(Graphics.DisplayMode displayMode) {
         GameConfig config = model.getCurrentEntry().getConfig();
         System.out.println("set display mode " + displayMode.width + " " + displayMode.height);
-        config.setScreenWidth(displayMode.width);
-        config.setScreenHeight(displayMode.height);
+        config.setScreenMode(displayMode.width, displayMode.height, config.isFullscreen());
     }
 
     public void onChooseRender(Renderer.RenderType selectedRender) {
@@ -186,7 +185,8 @@ public class Controller {
     }
 
     public void onFullScreenChanged(boolean fullscreen) {
-        model.getCurrentEntry().getConfig().setFullscreen(fullscreen);
+        GameConfig config = model.getCurrentEntry().getConfig(); // check
+        config.setScreenMode(config.getScreenWidth(), config.getScreenHeight(), fullscreen);
     }
 
     public void onBorderlessChanged(boolean borderless) {

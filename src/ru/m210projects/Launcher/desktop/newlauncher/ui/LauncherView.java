@@ -17,6 +17,7 @@ import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 import static javax.swing.JOptionPane.INFORMATION_MESSAGE;
@@ -50,11 +51,14 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
         setTitle("BuildGDX " + Main.appversion);
         setResizable(false);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setIconImage(new ImageIcon(ClassLoader.getSystemResource(Paths.get(iconPath, "build32.png").toString())).getImage());
+        URL iconUrl = getClass().getResource("/" + iconPath + "/build32.png");
+        if (iconUrl != null) {
+            setIconImage(new ImageIcon(iconUrl).getImage());
+        }
 
         for (GameEntry entry : entrySet) {
             JLabel gameLabel = new JLabel();
-            URL location = ClassLoader.getSystemResource(entry.getLogo().toString());
+            URL location = entry.getLogo();
             if (location == null) {
                 continue;
             }
@@ -205,4 +209,5 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
         showMessage("New version available", versionData[1], INFORMATION_MESSAGE); // FIXME
         return false;
     }
+
 }

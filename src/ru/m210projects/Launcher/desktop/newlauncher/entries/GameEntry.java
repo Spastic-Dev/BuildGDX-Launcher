@@ -8,6 +8,7 @@ import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -15,7 +16,7 @@ import java.util.*;
 
 public interface GameEntry {
 
-    Path getLogo();
+    URL getLogo();
 
     Game getGame();
 

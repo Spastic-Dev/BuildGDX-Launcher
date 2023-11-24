@@ -8,6 +8,7 @@ import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 import java.io.File;
+import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
@@ -33,8 +34,8 @@ public class Duke3DEntry implements GameEntry {
     }
 
     @Override
-    public Path getLogo() {
-        return Paths.get(headerPath, "headerduke.png");
+    public URL getLogo() {
+        return getClass().getResource(headerPath + "/headerduke.png");
     }
 
     @Override

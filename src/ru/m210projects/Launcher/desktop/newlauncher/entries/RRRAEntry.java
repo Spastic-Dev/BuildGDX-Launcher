@@ -9,6 +9,7 @@ import ru.m210projects.Redneck.Main;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -35,8 +36,8 @@ public class RRRAEntry implements GameEntry {
     }
 
     @Override
-    public Path getLogo() {
-        return Paths.get(headerPath, "headerra.png");
+    public URL getLogo() {
+        return getClass().getResource(headerPath + "/headerra.png");
     }
 
     @Override
