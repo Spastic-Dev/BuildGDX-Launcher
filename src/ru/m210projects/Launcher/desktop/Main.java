@@ -16,6 +16,7 @@
 
 package ru.m210projects.Launcher.desktop;
 
+import ru.m210projects.Build.Types.collections.Pool;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.LauncherModel;
 import ru.m210projects.Launcher.desktop.newlauncher.VersionChecker;
