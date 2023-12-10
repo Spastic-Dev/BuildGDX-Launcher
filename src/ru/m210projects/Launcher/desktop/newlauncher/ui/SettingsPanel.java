@@ -5,7 +5,6 @@ import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import ru.m210projects.Build.Architecture.common.ResolutionUtils;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
-import ru.m210projects.Build.settings.FrameContext;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.Utils;
