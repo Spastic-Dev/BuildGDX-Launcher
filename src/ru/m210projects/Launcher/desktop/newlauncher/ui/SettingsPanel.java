@@ -3,6 +3,8 @@ package ru.m210projects.Launcher.desktop.newlauncher.ui;
 import com.badlogic.gdx.Graphics;
 import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import ru.m210projects.Build.Architecture.common.ResolutionUtils;
+import ru.m210projects.Build.Architecture.common.audio.AudioDriver;
+import ru.m210projects.Build.Architecture.common.audio.BuildAudio;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
 import ru.m210projects.Build.settings.GameConfig;
@@ -15,10 +17,8 @@ import javax.swing.filechooser.FileNameExtensionFilter;
 import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.io.File;
-import java.util.Collections;
-import java.util.Comparator;
+import java.util.*;
 import java.util.List;
-import java.util.Map;
 
 public class SettingsPanel extends JPanel {
 
@@ -27,7 +27,7 @@ public class SettingsPanel extends JPanel {
     private JComboBox<String> renderComboBox;
     private JCheckBox borderlessCheckBox;
     private JCheckBox fullscreenCheckBox;
-    private JComboBox<String> soundComboBox;
+    private JComboBox<AudioDriver> soundComboBox;
     private JComboBox<MidiDevice> midiComboBox;
     private JButton deleteSoundFontButton;
     private JButton chooseSoundFontButton;
@@ -41,9 +41,7 @@ public class SettingsPanel extends JPanel {
             for (Renderer.RenderType renderType : Renderer.RenderType.values()) {
                 renderComboBox.addItem(renderType.getName());
             }
-
-            soundComboBox.addItem("No sound");
-            soundComboBox.addItem("OpenAL sound");
+            soundComboBox.setRenderer(new SoundDriverRenderer());
             midiComboBox.setRenderer(new MidiDeviceCellRenderer());
         });
         launchButton.setVisible(false);
@@ -74,6 +72,12 @@ public class SettingsPanel extends JPanel {
         midiComboBox.addItemListener(e -> {
             if (midiComboBox.isEnabled() && e.getStateChange() == ItemEvent.SELECTED && e.getItem() instanceof MidiDevice) {
                 controller.onChooseMidiDevice((MidiDevice) e.getItem());
+            }
+        });
+
+        soundComboBox.addItemListener(e -> {
+            if (soundComboBox.isEnabled() && e.getStateChange() == ItemEvent.SELECTED && e.getItem() instanceof AudioDriver) {
+                controller.onChooseSound((AudioDriver) e.getItem());
             }
         });
 
@@ -144,6 +148,7 @@ public class SettingsPanel extends JPanel {
         // this button will enable after update if selected device is soundbank
         deleteSoundFontButton.setEnabled(false);
         updateMidiDevices(config.getMidiDevices(), config.getMiddrv().getName());
+        updateAudioDevices(Arrays.asList(AudioDriver.values()), config.getAudioDriver());
     }
 
     public void updateMidiDevices(List<MidiDevice> deviceList, String selectedDevice) {
@@ -157,6 +162,18 @@ public class SettingsPanel extends JPanel {
             }
         }
         midiComboBox.setEnabled(true);
+    }
+
+    public void updateAudioDevices(List<AudioDriver> audioList, AudioDriver selectedDevice) {
+        soundComboBox.setEnabled(false);
+        soundComboBox.removeAllItems();
+        for (AudioDriver device : audioList) {
+            soundComboBox.addItem(device);
+            if (device.equals(selectedDevice)) {
+                soundComboBox.setSelectedItem(device);
+            }
+        }
+        soundComboBox.setEnabled(true);
     }
 
     public void setMidiDevice(MidiDevice device) {
@@ -187,6 +204,14 @@ public class SettingsPanel extends JPanel {
     private static class MidiDeviceCellRenderer extends JLabel implements ListCellRenderer<MidiDevice> {
         @Override
         public Component getListCellRendererComponent(JList<? extends MidiDevice> list, MidiDevice value, int index, boolean isSelected, boolean cellHasFocus) {
+            setText(value.getName());
+            return this;
+        }
+    }
+
+    private static class SoundDriverRenderer extends JLabel implements ListCellRenderer<AudioDriver> {
+        @Override
+        public Component getListCellRendererComponent(JList<? extends AudioDriver> list, AudioDriver value, int index, boolean isSelected, boolean cellHasFocus) {
             setText(value.getName());
             return this;
         }

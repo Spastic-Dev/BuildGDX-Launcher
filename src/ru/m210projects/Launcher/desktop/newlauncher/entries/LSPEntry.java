@@ -5,6 +5,7 @@ import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.LSP.Config;
 import ru.m210projects.LSP.Main;
 
+import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -51,7 +52,7 @@ public class LSPEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) {
+    public BuildGame getApplication(String[] args, String version) throws IOException {
         return new Main(entryConfig, appName + " " + version);
     }
 

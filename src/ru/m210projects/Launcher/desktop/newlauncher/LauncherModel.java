@@ -1,8 +1,11 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
 import com.badlogic.gdx.backends.LwjglLauncherUtil;
+import com.badlogic.gdx.backends.lwjgl3.audio.OpenALAudio;
 import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import org.jetbrains.annotations.NotNull;
+import ru.m210projects.Build.Architecture.common.audio.AudioDriver;
+import ru.m210projects.Build.Architecture.common.audio.BuildAudio;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
@@ -11,6 +14,7 @@ import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
 
+import java.io.IOException;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -113,7 +117,13 @@ public class LauncherModel {
     public void launchGame() {
         loadConfig(currentEntry);
         // Don't launch the application from Swing thread to avoid blocking it by game loop
-        new Thread(() -> currentEntry.runApplication(args, Main.appversion)).start();
+        new Thread(() -> {
+            try {
+                currentEntry.runApplication(args, Main.appversion);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }).start();
     }
 
     public Set<GameEntry> getEntries() {
@@ -123,8 +133,11 @@ public class LauncherModel {
     private void loadConfig(GameEntry entry) {
         configLoaded.computeIfAbsent(entry.getGame(), key -> {
             GameConfig config = entry.getConfig();
-            config.setSnddrv(new ConfigAudioContext(config));
+            config.registerAudioDriver(AudioDriver.DUMMY_AUDIO, new BuildAudio.DummyAudio(config));
+            config.registerAudioDriver(AudioDriver.OPENAL_AUDIO, new OpenALAudio(config));
             config.addMidiDevices(list);
+            config.setAudioContext(new ConfigAudioContext());
+            config.attachFrameContext(new ConfigApplicationContext());
             config.load();
 
             for(Path path : config.getSoundBankPaths()) {

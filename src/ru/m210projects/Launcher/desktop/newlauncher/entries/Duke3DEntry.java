@@ -8,6 +8,7 @@ import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -56,7 +57,7 @@ public class Duke3DEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) {
+    public BuildGame getApplication(String[] args, String version) throws IOException {
         return new Main(entryConfig, appName + " " + version, 0, true);
     }
 

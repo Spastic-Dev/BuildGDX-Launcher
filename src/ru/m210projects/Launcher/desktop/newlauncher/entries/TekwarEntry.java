@@ -83,7 +83,7 @@ public class TekwarEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) {
+    public BuildGame getApplication(String[] args, String version) throws IOException {
         return new Main(entryConfig, appName + " " + version, true, isDemo);
     }
 

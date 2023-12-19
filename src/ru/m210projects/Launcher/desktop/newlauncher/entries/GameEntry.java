@@ -24,7 +24,7 @@ public interface GameEntry {
 
     String[] getIcons();
 
-    BuildGame getApplication(String[] args, String version);
+    BuildGame getApplication(String[] args, String version) throws IOException;
 
     GameConfig getConfig();
 
@@ -35,7 +35,7 @@ public interface GameEntry {
     default void registerStorePath(GameStoreService gameStoreService) {
     }
 
-    default void runApplication(String[] args, String version) {
+    default void runApplication(String[] args, String version) throws IOException {
         if (!canStart()) {
             return;
         }

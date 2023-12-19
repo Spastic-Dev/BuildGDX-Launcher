@@ -8,6 +8,7 @@ import ru.m210projects.Powerslave.Config;
 import ru.m210projects.Powerslave.Main;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -54,7 +55,7 @@ public class PSlaveEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) {
+    public BuildGame getApplication(String[] args, String version) throws IOException {
         return new Main(entryConfig, appName + " " + version, true);
     }
 

@@ -2,6 +2,7 @@ package ru.m210projects.Launcher.desktop.newlauncher;
 
 import com.badlogic.gdx.Graphics;
 import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
+import ru.m210projects.Build.Architecture.common.audio.AudioDriver;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
 import ru.m210projects.Build.osd.Console;
@@ -199,5 +200,9 @@ public class Controller {
 
     public void onEnableAutoloadChanged(boolean autoloadFolder) {
         model.getCurrentEntry().getConfig().setAutoloadFolder(autoloadFolder);
+    }
+
+    public void onChooseSound(AudioDriver audioDriver) {
+        model.getCurrentEntry().getConfig().setAudioDriver(audioDriver);
     }
 }
