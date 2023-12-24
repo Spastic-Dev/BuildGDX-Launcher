@@ -153,7 +153,7 @@ public class Controller {
     }
 
     public void onChooseMidiDevice(MidiDevice device) {
-        model.getCurrentEntry().getConfig().setMiddrv(device);
+        model.getCurrentEntry().getConfig().setMidiDevice(device);
         view.setMidiDevice(device);
     }
 
@@ -162,8 +162,8 @@ public class Controller {
         try {
             MidiDevice.SoundBank device = new SoundBankDevice(file.toPath());
             config.addSoundBank(device);
-            config.setMiddrv(device);
-            view.updateMidiDevices(config.getMidiDevices(), config.getMiddrv().getName());
+            config.setMidiDevice(device);
+            view.updateMidiDevices(config.getMidiDevices(), config.getMidiDevice().getName());
         } catch (Exception e) {
             Console.out.println(String.format("Can't add soundbank %s: %s", file.getName(), e));
         }
@@ -180,8 +180,8 @@ public class Controller {
         if (deviceIndex != -1) {
             list.remove(deviceIndex);
             device = list.get(Math.max(deviceIndex - 1, 0));
-            config.setMiddrv(device);
-            view.updateMidiDevices(list, config.getMiddrv().getName());
+            config.setMidiDevice(device);
+            view.updateMidiDevices(list, config.getMidiDevice().getName());
         }
     }
 

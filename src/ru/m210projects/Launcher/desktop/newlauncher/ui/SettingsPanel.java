@@ -4,7 +4,6 @@ import com.badlogic.gdx.Graphics;
 import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
 import ru.m210projects.Build.Architecture.common.ResolutionUtils;
 import ru.m210projects.Build.Architecture.common.audio.AudioDriver;
-import ru.m210projects.Build.Architecture.common.audio.BuildAudio;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
 import ru.m210projects.Build.settings.GameConfig;
@@ -65,7 +64,11 @@ public class SettingsPanel extends JPanel {
                 if (displayMode != null) {
                     controller.onChooseResolution(displayMode);
                 }
-                fullscreenCheckBox.setEnabled(!(displayMode instanceof ResolutionUtils.UserDisplayMode));
+
+                fullscreenCheckBox.setEnabled(true);
+                if (displayMode instanceof ResolutionUtils.UserDisplayMode) {
+                    fullscreenCheckBox.setEnabled(((ResolutionUtils.UserDisplayMode) displayMode).isFullScreenSupport());
+                }
             }
         });
 
@@ -122,7 +125,7 @@ public class SettingsPanel extends JPanel {
                 resolutionComboBox.removeItem(displayMode);
 
                 // Unknown display mode we have to place at first position
-                if ((displayMode instanceof ResolutionUtils.UserDisplayMode)) {
+                if ((displayMode instanceof ResolutionUtils.UserDisplayMode) && !((ResolutionUtils.UserDisplayMode) displayMode).isFullScreenSupport()) {
                     resolutionComboBox.insertItemAt(displayMode, 0);
                     continue;
                 }
@@ -147,7 +150,7 @@ public class SettingsPanel extends JPanel {
 
         // this button will enable after update if selected device is soundbank
         deleteSoundFontButton.setEnabled(false);
-        updateMidiDevices(config.getMidiDevices(), config.getMiddrv().getName());
+        updateMidiDevices(config.getMidiDevices(), config.getMidiDevice().getName());
         updateAudioDevices(Arrays.asList(AudioDriver.values()), config.getAudioDriver());
     }
 
