@@ -28,7 +28,6 @@ public class ConfigApplicationContext extends ApplicationContext {
         GraphicsDevice gd = GraphicsEnvironment.getLocalGraphicsEnvironment().getDefaultScreenDevice();
         java.awt.DisplayMode[] videoModes = gd.getDisplayModes();
 
-        System.out.println("ApplicationContext::getResolutions() " + Arrays.toString(videoModes));
         Set<Graphics.DisplayMode> modes = new LinkedHashSet<>();
         for (java.awt.DisplayMode videoMode : videoModes) {
             modes.add(new ResolutionUtils.UserDisplayMode(videoMode.getWidth(), videoMode.getHeight(), videoMode.getRefreshRate(), videoMode.getBitDepth()));
