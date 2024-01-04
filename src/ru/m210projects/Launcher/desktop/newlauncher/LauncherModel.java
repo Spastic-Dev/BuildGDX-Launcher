@@ -136,7 +136,7 @@ public class LauncherModel {
             config.registerAudioDriver(AudioDriver.DUMMY_AUDIO, new BuildAudio.DummyAudio(config));
             config.registerAudioDriver(AudioDriver.OPENAL_AUDIO, new OpenALAudio(config));
             config.addMidiDevices(list);
-            config.attachFrameContext(new ConfigApplicationContext());
+            config.setApplicationContext(new ConfigApplicationContext());
             config.load();
 
             for(Path path : config.getSoundBankPaths()) {

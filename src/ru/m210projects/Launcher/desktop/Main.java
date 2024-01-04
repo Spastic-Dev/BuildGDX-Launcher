@@ -50,6 +50,7 @@ public class Main {
             view.dispose();
             return;
         } catch (Exception e) {
+            e.printStackTrace();
             LauncherView view = new LauncherView(new HashSet<>());
             view.showMessage("Initialization error", e.toString(), JOptionPane.ERROR_MESSAGE);
             view.dispose();
