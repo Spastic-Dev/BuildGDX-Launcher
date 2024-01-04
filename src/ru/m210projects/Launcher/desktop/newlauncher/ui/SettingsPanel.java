@@ -31,7 +31,6 @@ public class SettingsPanel extends JPanel {
     private JButton deleteSoundFontButton;
     private JButton chooseSoundFontButton;
     private JCheckBox enableAutoloadFolderCheckBox;
-    private JCheckBox checkForUpdatesCheckBox;
     private JButton launchButton;
 
     public SettingsPanel() {
@@ -86,7 +85,6 @@ public class SettingsPanel extends JPanel {
 
         fullscreenCheckBox.addItemListener(e -> controller.onFullScreenChanged(e.getStateChange() == ItemEvent.SELECTED));
         borderlessCheckBox.addItemListener(e -> controller.onBorderlessChanged(e.getStateChange() == ItemEvent.SELECTED));
-        checkForUpdatesCheckBox.addItemListener(e -> controller.onCheckForUpdatesChanged(e.getStateChange() == ItemEvent.SELECTED));
         enableAutoloadFolderCheckBox.addItemListener(e -> controller.onEnableAutoloadChanged(e.getStateChange() == ItemEvent.SELECTED));
         chooseSoundFontButton.addActionListener(e -> onChooseSoundFontButton(controller));
         deleteSoundFontButton.addActionListener(e -> controller.onDeleteSoundBank((MidiDevice) midiComboBox.getSelectedItem()));
@@ -145,7 +143,6 @@ public class SettingsPanel extends JPanel {
 
         fullscreenCheckBox.setSelected(config.isFullscreen());
         borderlessCheckBox.setSelected(config.isBorderless());
-        checkForUpdatesCheckBox.setSelected(config.isCheckVersion());
         enableAutoloadFolderCheckBox.setSelected(config.isAutoloadFolder());
 
         // this button will enable after update if selected device is soundbank

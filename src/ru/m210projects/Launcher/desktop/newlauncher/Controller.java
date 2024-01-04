@@ -194,10 +194,6 @@ public class Controller {
         model.getCurrentEntry().getConfig().setBorderless(borderless);
     }
 
-    public void onCheckForUpdatesChanged(boolean checkVersion) {
-        model.getCurrentEntry().getConfig().setCheckVersion(checkVersion);
-    }
-
     public void onEnableAutoloadChanged(boolean autoloadFolder) {
         model.getCurrentEntry().getConfig().setAutoloadFolder(autoloadFolder);
     }
