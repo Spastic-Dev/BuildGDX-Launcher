@@ -16,27 +16,28 @@
 
 package ru.m210projects.Launcher.desktop;
 
+import com.badlogic.gdx.backends.AWTDialog;
+import ru.m210projects.Build.Architecture.DialogUtil;
+import ru.m210projects.Build.Architecture.MessageType;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.LauncherModel;
-import ru.m210projects.Launcher.desktop.newlauncher.VersionChecker;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.HelpException;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.LauncherView;
+import ru.m210projects.Launcher.desktop.newlauncher.update.VersionChecker;
 
 import javax.swing.*;
+import java.awt.*;
 import java.io.IOException;
-import java.util.HashSet;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
 
 public class Main {
 
     public static final String headerPath = "/Headers";
     public static final String iconPath = "Games";
     public static String appversion = "v1.17";
-
-    /**
-     * TODO:
-     * Make new version dialog
-     */
 
     public static void main(final String[] args) throws IOException {
         long start = System.nanoTime();
@@ -45,33 +46,35 @@ public class Main {
         try {
             model = new LauncherModel(args);
         } catch (HelpException helpException) {
-            LauncherView view = new LauncherView(new HashSet<>());
-            view.showMessage("BuildGDX help", helpException.getMessage(), JOptionPane.PLAIN_MESSAGE);
-            view.dispose();
+            showMessage("BuildGDX help", helpException.getMessage(), MessageType.Info);
             return;
         } catch (Exception e) {
             e.printStackTrace();
-            LauncherView view = new LauncherView(new HashSet<>());
-            view.showMessage("Initialization error", e.toString(), JOptionPane.ERROR_MESSAGE);
-            view.dispose();
+            showMessage("Initialization error", e.toString(), MessageType.Error);
             return;
         }
 
         // If the launcher was launch in a game directory and showing launcher is disabled, start the portable game
         if (model.getPortableEntry() != null) {
-            VersionChecker checker = new VersionChecker(versionData -> {
-                LauncherView view = new LauncherView(new HashSet<>());
-                view.newVersionAvailable(versionData);
-                view.dispose();
-                return true;
+            VersionChecker checker = new VersionChecker((response, resultText) -> {
+                switch (response) {
+                    case UPDATE_AVAILABLE:
+                        if (showMessage("New version available",
+                                "Do you want to download new version of BuildGDX " + resultText + "?",
+                                MessageType.Question).isApproved()) {
+                            return true;
+                        }
+                        break;
+                    case UPDATE_ERROR:
+                        showMessage("Update error", resultText, MessageType.Error);
+                        break;
+                }
+                model.launchGame();
+                return false;
             });
 
             // Start check. Will block thread while modal dialog shown
             checker.run();
-            if (checker.isKeepAlive()) {
-                model.launchGame();
-            }
-
             System.out.println((System.nanoTime() - start) / 1000000.);
             return;
         }
@@ -81,11 +84,12 @@ public class Main {
             UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
         } catch (Throwable ignored) {
         }
+
         Controller controller = new Controller(model);
         LauncherView view = new LauncherView(model.getEntries());
         controller.setView(view);
         // Checks new version in another thread to avoid frontend blocking
-        SwingUtilities.invokeLater(new VersionChecker(view));
+        new Thread(new VersionChecker(view)).start();
         if (model.getPortableEntry() != null) {
             // Go here if game can start and should show settings panel
             Game game = model.getPortableEntry().getGame();
@@ -97,5 +101,15 @@ public class Main {
         view.start();
 
         System.out.println((System.nanoTime() - start) / 1000000.);
+    }
+
+    public static DialogUtil.DialogResult showMessage(String title, String message, MessageType messageType) {
+        AWTDialog dialog = new AWTDialog(null);
+        dialog.setIconImages(getIconImages());
+        return dialog.showMessage(title, message, messageType);
+    }
+
+    public static List<Image> getIconImages() {
+        return Collections.singletonList(new ImageIcon(Objects.requireNonNull(Main.class.getResource("/" + iconPath + "/build32.png"))).getImage());
     }
 }

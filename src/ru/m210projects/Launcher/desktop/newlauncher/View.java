@@ -1,5 +1,7 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
+import ru.m210projects.Build.Architecture.DialogUtil;
+import ru.m210projects.Build.Architecture.MessageType;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
@@ -31,8 +33,6 @@ public interface View {
     void setGamePath(Path path);
 
     void showMissingFiles(List<String> missingFiles);
-
-    void showMessage(String title, String message, int messageType);
 
     void updateMidiDevices(List<MidiDevice> deviceList, String selectedDevice);
 

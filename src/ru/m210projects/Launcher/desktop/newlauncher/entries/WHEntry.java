@@ -13,6 +13,7 @@ import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Locale;
 
 import static ru.m210projects.Launcher.desktop.Main.headerPath;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
@@ -26,11 +27,12 @@ public class WHEntry implements GameEntry {
     public WHEntry(Path homePath) {
         missingFilesCache = checkAndGetMissingFiles(homePath);
         boolean portable = missingFilesCache.isEmpty();
+        String configName = (appName + ".ini").toLowerCase(Locale.ROOT);
         if (portable) {
-            entryConfig = new Config(homePath.resolve(Paths.get(appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(configName)));
             entryConfig.setGamePath(homePath);
         } else {
-            entryConfig = new Config(homePath.resolve(Paths.get(appName, appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(appName, configName)));
         }
     }
 
@@ -68,7 +70,7 @@ public class WHEntry implements GameEntry {
 
     @Override
     public BuildGame getApplication(String[] args, String version) throws IOException {
-        return new Main(entryConfig, appName + " " + version, true, false);
+        return new Main(entryConfig, appName, version, true, false);
     }
 
     @Override

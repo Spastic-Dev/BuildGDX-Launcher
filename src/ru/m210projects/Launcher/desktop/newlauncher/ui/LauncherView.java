@@ -1,5 +1,7 @@
 package ru.m210projects.Launcher.desktop.newlauncher.ui;
 
+import ru.m210projects.Build.Architecture.DialogUtil;
+import ru.m210projects.Build.Architecture.MessageType;
 import ru.m210projects.Build.Architecture.Platform;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.settings.GameConfig;
@@ -9,18 +11,17 @@ import ru.m210projects.Launcher.desktop.newlauncher.Utils;
 import ru.m210projects.Launcher.desktop.newlauncher.View;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
+import ru.m210projects.Launcher.desktop.newlauncher.update.CheckUpdateResponse;
+import ru.m210projects.Launcher.desktop.newlauncher.update.ModelEventListener;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 
-import static javax.swing.JOptionPane.INFORMATION_MESSAGE;
 import static ru.m210projects.Launcher.desktop.Main.iconPath;
 
 public class LauncherView extends JFrame implements View, ModelEventListener {
@@ -181,18 +182,6 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
     }
 
     @Override
-    public void showMessage(String title, String message, int messageType) {
-        JOptionPane frame = new JOptionPane();
-        frame.setMessage(message);
-        frame.setMessageType(messageType); // JOptionPane.INFORMATION_MESSAGE
-        JDialog dialog = frame.createDialog(this, title);
-        dialog.setIconImages(getIconImages());
-        frame.setBackground(dialog.getBackground());
-        dialog.setAlwaysOnTop(true);
-        dialog.setVisible(true);
-    }
-
-    @Override
     public void updateMidiDevices(List<MidiDevice> deviceList, String selectedDevice) {
         settingsPanel.updateMidiDevices(deviceList, selectedDevice);
     }
@@ -203,11 +192,16 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
     }
 
     @Override
-    public boolean newVersionAvailable(String[] versionData) {
-        Main.appversion += " (new BuildGDX " + versionData[0] + ")";
-        setTitle("BuildGDX " + Main.appversion);
-        showMessage("New version available", versionData[1], INFORMATION_MESSAGE); // FIXME
+    public boolean onUpdateResult(CheckUpdateResponse response, String resultText) {
+        switch (response) {
+            case UPDATE_AVAILABLE:
+                setTitle("BuildGDX " + Main.appversion + " (new BuildGDX " + resultText + ")");
+                DialogUtil.DialogResult result = Main.showMessage("New version available", "Do you want to download new version of BuildGDX " + resultText + "?", MessageType.Question);
+                return result.isApproved();
+            case UPDATE_ERROR:
+                Main.showMessage("Update error", resultText, MessageType.Error);
+                break;
+        }
         return false;
     }
-
 }

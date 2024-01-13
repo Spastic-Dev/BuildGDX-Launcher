@@ -13,12 +13,12 @@ public class ArgumentsParser {
 
     private final Path path;
     private final Game game;
-    private boolean showSettings;
+    private final boolean showSettings;
 
     public ArgumentsParser(String[] args) {
         Path path = DUMMY_PATH;
         Game game = Game.NULL;
-        boolean showSettings = false;
+        boolean showLauncher = false;
         for (int i = 0; i < args.length; i++) {
             String s = args[i];
             if (s.equalsIgnoreCase("-path") && (i + 1) < args.length) {
@@ -29,7 +29,7 @@ public class ArgumentsParser {
             } else if (s.equalsIgnoreCase("-?") || s.equalsIgnoreCase("-help")) {
                 throw new HelpException("Help message");
             } else if (s.equalsIgnoreCase("-settings")) {
-                showSettings = true;
+                showLauncher = true;
             } else if (s.equalsIgnoreCase("-game") && (i + 1) < args.length) {
                 String gameName = args[++i];
                 game = Game.parseGame(gameName);
@@ -41,7 +41,7 @@ public class ArgumentsParser {
 
         this.path = path;
         this.game = game;
-        this.showSettings = showSettings;
+        this.showSettings = showLauncher;
     }
 
     public Game getGame() {
@@ -52,7 +52,7 @@ public class ArgumentsParser {
         return path;
     }
 
-    public boolean showSettings() {
+    public boolean showLauncher() {
         return showSettings;
     }
 }

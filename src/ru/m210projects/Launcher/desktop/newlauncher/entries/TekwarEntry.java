@@ -28,11 +28,12 @@ public class TekwarEntry implements GameEntry {
     public TekwarEntry(Path homePath) {
         missingFilesCache = checkAndGetMissingFiles(homePath);
         boolean portable = missingFilesCache.isEmpty();
+        String configName = (appName + ".ini").toLowerCase(Locale.ROOT);
         if (portable) {
-            entryConfig = new Config(homePath.resolve(Paths.get(appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(configName)));
             entryConfig.setGamePath(homePath);
         } else {
-            entryConfig = new Config(homePath.resolve(Paths.get(appName, appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(appName, configName)));
         }
     }
 
@@ -84,7 +85,7 @@ public class TekwarEntry implements GameEntry {
 
     @Override
     public BuildGame getApplication(String[] args, String version) throws IOException {
-        return new Main(entryConfig, appName + " " + version, true, isDemo);
+        return new Main(entryConfig, appName, version, true, isDemo);
     }
 
     @Override

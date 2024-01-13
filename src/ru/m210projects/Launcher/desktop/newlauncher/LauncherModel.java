@@ -38,7 +38,7 @@ public class LauncherModel {
         ArgumentsParser properties = new ArgumentsParser(args);
 
         Path homePath;
-        if (!properties.showSettings() && !properties.getPath().equals(DUMMY_PATH) && properties.getGame() != Game.NULL) {
+        if (!properties.showLauncher() && !properties.getPath().equals(DUMMY_PATH) && properties.getGame() != Game.NULL) {
             Game game = properties.getGame();
             homePath = properties.getPath();
             GameEntry entry = Utils.createGameEntry(game, homePath);
@@ -70,7 +70,7 @@ public class LauncherModel {
 
         // Check if the launcher was open in a game directory
         for (GameEntry entry : getEntries()) {
-            if (!properties.showSettings() && isPortableGame(entry.getConfig()) && entry.canStart()) {
+            if (!properties.showLauncher() && isPortableGame(entry.getConfig()) && entry.canStart()) {
                 // Will start this game, don't have to init others
                 this.portableEntry = entry;
                 this.currentEntry = portableEntry;

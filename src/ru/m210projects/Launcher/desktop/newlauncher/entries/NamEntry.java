@@ -30,11 +30,12 @@ public class NamEntry implements GameEntry {
     public NamEntry(Path homePath) {
         missingFilesCache = checkAndGetMissingFiles(homePath);
         boolean portable = missingFilesCache.isEmpty();
+        String configName = (appName + ".ini").toLowerCase(Locale.ROOT);
         if (portable) {
-            entryConfig = new Config(homePath.resolve(Paths.get(appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(configName)));
             entryConfig.setGamePath(homePath);
         } else {
-            entryConfig = new Config(homePath.resolve(Paths.get(appName, appName + ".ini")));
+            entryConfig = new Config(homePath.resolve(Paths.get(appName, configName)));
         }
     }
 
@@ -78,7 +79,7 @@ public class NamEntry implements GameEntry {
 
     @Override
     public BuildGame getApplication(String[] args, String version) throws IOException {
-        return new Main(entryConfig, appName + " " + version, 1, true);
+        return new Main(entryConfig, appName, version, 1, true);
     }
 
     @Override

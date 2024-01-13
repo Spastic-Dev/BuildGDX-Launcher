@@ -2,15 +2,16 @@ package ru.m210projects.Launcher.desktop.newlauncher;
 
 import com.badlogic.gdx.Graphics;
 import com.badlogic.gdx.backends.lwjgl3.audio.midi.device.SoundBankDevice;
+import ru.m210projects.Build.Architecture.MessageType;
 import ru.m210projects.Build.Architecture.common.audio.AudioDriver;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.Render.Renderer;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.settings.GameConfig;
+import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
 
-import javax.swing.*;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -40,7 +41,7 @@ public class Controller {
         if (model.getCurrentEntry().canStart()) {
             view.startGame(model::launchGame);
         } else {
-            view.showMessage("Error", String.format("Can't start because %s resources not found", model.getCurrentEntry().getGame().getName()), JOptionPane.ERROR_MESSAGE);
+            Main.showMessage("Error", String.format("Can't start because %s resources not found", model.getCurrentEntry().getGame().getName()), MessageType.Error);
         }
     }
 
