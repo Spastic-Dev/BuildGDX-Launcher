@@ -30,7 +30,7 @@ public class ConfigApplicationContext extends ApplicationContext {
 
         Set<Graphics.DisplayMode> modes = new LinkedHashSet<>();
         for (java.awt.DisplayMode videoMode : videoModes) {
-            modes.add(new ResolutionUtils.UserDisplayMode(videoMode.getWidth(), videoMode.getHeight(), videoMode.getRefreshRate(), videoMode.getBitDepth()));
+            modes.add(new ResolutionUtils.UserDisplayMode(videoMode.getWidth(), videoMode.getHeight(), videoMode.getRefreshRate(), Math.max(1, videoMode.getBitDepth())));
         }
 
         return modes.stream().sorted(Comparator.comparingInt((Graphics.DisplayMode mode) -> mode.width)
