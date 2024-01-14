@@ -26,8 +26,12 @@ public class ArgumentsParser {
                 if (!Files.exists(path)) {
                     throw new RuntimeException(String.format("Chosen path \"%s\" is not exist!", path));
                 }
-            } else if (s.equalsIgnoreCase("-?") || s.equalsIgnoreCase("-help")) {
-                throw new HelpException("Help message");
+            } else if (s.equalsIgnoreCase("-?") || s.equalsIgnoreCase("/?") || s.equalsIgnoreCase("-help")) {
+                String message = "";
+                message += "-game \"name\": Force to start game without showing the launcher. The parameter should be used with -path" + "\n";
+                message += "-path \"gamePath\": Path to the game, that you want to start" + "\n";
+                message += "-settings: Force to show launcher in case when you use \"game\" and \"path\" parameters" + "\n";
+                throw new HelpException(message);
             } else if (s.equalsIgnoreCase("-settings")) {
                 showLauncher = true;
             } else if (s.equalsIgnoreCase("-game") && (i + 1) < args.length) {

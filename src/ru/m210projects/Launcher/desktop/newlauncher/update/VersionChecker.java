@@ -16,6 +16,7 @@
 
 package ru.m210projects.Launcher.desktop.newlauncher.update;
 
+import ru.m210projects.Build.filehandle.FileUtils;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Launcher.desktop.Main;
@@ -26,10 +27,14 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.security.CodeSource;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
+
+import static ru.m210projects.Build.filehandle.fs.FileEntry.DUMMY_PATH;
 
 public class VersionChecker implements Runnable {
 
@@ -112,9 +117,11 @@ public class VersionChecker implements Runnable {
 
             if (unpackUpdateFile(updateFile)) {
                 try {
-                    String path = getJarPath();
+                    Path jarPath = getJarPath();
+                    Path javaExecutablePath = getJavaExecutablePath();
+
                     Path updateApp = updateFile.getParent().resolve("appupdater.jar");
-                    String command = String.format("java -jar %s", updateApp);
+                    String command = String.format("%s -jar %s", javaExecutablePath, updateApp);
 
                     Process updaterProcess = Runtime.getRuntime().exec(command);
                     while (updaterProcess.isAlive()) {
@@ -122,10 +129,10 @@ public class VersionChecker implements Runnable {
                             BufferedReader reader = new BufferedReader(new InputStreamReader(updaterProcess.getInputStream()));
                             while (reader.ready()) {
                                 String message = reader.readLine();
-                                if (message.equals("Start")) {
-                                    UpdateParameters parameters = new UpdateParameters(path, updateApp.getParent().toString(), Main.appversion);
+                                if (message.equals("Updater started")) {
+                                    UpdateParameters parameters = new UpdateParameters(UPDATER_VERSION, javaExecutablePath, jarPath, updateApp.getParent(), Main.appversion);
                                     parameters.sendData(updaterProcess.getOutputStream());
-                                } else if (message.equals("Ready to move")) {
+                                } else if (message.equals("Ready to replace")) {
                                     // exit the current application to replace jar-file
                                     System.exit(0);
                                 }
@@ -152,12 +159,18 @@ public class VersionChecker implements Runnable {
         }).start();
     }
 
-    private String getJarPath() {
-        try {
-            return new File(this.getClass().getProtectionDomain().getCodeSource().getLocation().toURI()).getPath();
-        } catch (URISyntaxException e) {
-            return "";
+    private Path getJarPath() {
+        CodeSource codeSource = getClass().getProtectionDomain().getCodeSource();
+        if (codeSource != null) {
+            try {
+                Path path = Paths.get(codeSource.getLocation().toURI());
+                if (path.getFileName() != null) {
+                    return path;
+                }
+            } catch (URISyntaxException ignore) {
+            }
         }
+        return DUMMY_PATH;
     }
 
     private boolean unpackUpdateFile(Path file) {
@@ -181,5 +194,13 @@ public class VersionChecker implements Runnable {
             e.printStackTrace();
         }
         return false;
+    }
+
+    public Path getJavaExecutablePath() {
+        Path javaHome = FileUtils.getPath(System.getProperty("java.home"));
+        if (System.getProperty("os.name").toLowerCase().contains("win")) {
+            return javaHome.resolve("bin").resolve("java.exe");
+        }
+        return javaHome.resolve("bin").resolve("java");
     }
 }

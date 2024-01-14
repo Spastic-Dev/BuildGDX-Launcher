@@ -1,7 +1,5 @@
 package ru.m210projects.Launcher.desktop.newlauncher.entries;
 
-import java.util.Locale;
-
 public enum Game {
     NULL(""),
     BLOOD("Blood"),
