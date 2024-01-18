@@ -61,6 +61,8 @@ public class GamePanel extends JPanel {
     public void startGame() {
         launchButton.setText("Loading...");
         launchButton.setEnabled(false);
+
+        gameFoldersList.setEnabled(false);
     }
 
     public void setGamePath(Path path) {
@@ -124,7 +126,6 @@ public class GamePanel extends JPanel {
                     gameFoldersList.addItem(comboItem);
                 }
             }
-
             gameFoldersList.setSelectedIndex(0);
             gameFoldersList.setEnabled(isEnabled);
         });

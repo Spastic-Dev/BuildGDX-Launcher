@@ -72,7 +72,6 @@ public class VersionChecker implements Runnable {
         } catch (FileNotFoundException e) {
             return CheckUpdateResponse.VERSION_FILE_NOT_FOUND;
         } catch (Exception e) {
-            e.printStackTrace();
             return CheckUpdateResponse.VERSION_FILE_ERROR;
         }
         return CheckUpdateResponse.UPDATE_AVAILABLE;
