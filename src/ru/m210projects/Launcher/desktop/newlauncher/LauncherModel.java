@@ -66,7 +66,8 @@ public class LauncherModel {
         }
 
         // Create all game entries
-        Arrays.stream(Game.values()).forEach(game -> entries.computeIfAbsent(game, entry -> Utils.createGameEntry(entry, homePath)));
+        //Arrays.stream(Game.values()).forEach(game -> entries.computeIfAbsent(game, entry -> Utils.createGameEntry(entry, homePath)));
+        Arrays.stream(new Game[] {Game.BLOOD, Game.DUKE_NUKEM_3D}).forEach(game -> entries.computeIfAbsent(game, entry -> Utils.createGameEntry(entry, homePath)));
 
         // Check if the launcher was open in a game directory
         for (GameEntry entry : getEntries()) {
