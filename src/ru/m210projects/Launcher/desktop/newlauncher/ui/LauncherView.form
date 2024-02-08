@@ -41,7 +41,6 @@
               <grid row="2" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
-              <enabled value="false"/>
               <horizontalAlignment value="2"/>
               <icon value="Games/Nam/nam16.png"/>
               <text value="NAM"/>
@@ -63,7 +62,6 @@
               <grid row="4" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
-              <enabled value="false"/>
               <horizontalAlignment value="2"/>
               <icon value="Games/RR/rr16.png"/>
               <text value="Redneck Rampage"/>
@@ -74,7 +72,6 @@
               <grid row="5" column="0" row-span="1" col-span="1" vsize-policy="0" hsize-policy="3" anchor="0" fill="1" indent="0" use-parent-layout="false"/>
             </constraints>
             <properties>
-              <enabled value="false"/>
               <horizontalAlignment value="2"/>
               <icon value="Games/RRRA/rr16.png"/>
               <text value="RR Rides Again"/>
