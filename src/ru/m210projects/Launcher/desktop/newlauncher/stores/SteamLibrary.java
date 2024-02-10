@@ -27,6 +27,7 @@ public class SteamLibrary implements GameLibrary {
         switch (platform) {
             case Linux:
             case Windows:
+            case MacOSX:
                 return true;
         }
         return false;

@@ -87,6 +87,10 @@ public class GameStoreService {
                             File.separator);
                 }
                 break;
+            case MacOSX:
+                steamInstall = System.getProperty("user.home") + File.separator + "Library" + File.separator + "Application Support" + File.separator + "Steam";
+                steamInstall = (steamInstall + File.separator + "steamapps" + File.separator);
+                break;
             default:
                 return null;
         }

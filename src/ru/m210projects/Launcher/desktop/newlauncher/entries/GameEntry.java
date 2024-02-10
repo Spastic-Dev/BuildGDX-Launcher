@@ -5,6 +5,7 @@ import ru.m210projects.Build.Pattern.BuildGame;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Build.settings.GameConfig;
+import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 
 import java.io.IOException;
@@ -35,11 +36,16 @@ public interface GameEntry {
     default void registerStorePath(GameStoreService gameStoreService) {
     }
 
-    default void runApplication(String[] args, String version) throws IOException {
+    default void runApplication(String[] args, String version) {
         if (!canStart()) {
             return;
         }
-        LwjglLauncherUtil.launch(getApplication(args, version), getIcons());
+
+        try {
+            LwjglLauncherUtil.launch(getApplication(args, version), getIcons());
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     default List<String> checkAndGetMissingFiles(Path directoryPath) {

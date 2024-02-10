@@ -14,7 +14,6 @@ import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
 
-import java.io.IOException;
 import java.nio.file.AccessDeniedException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -117,14 +116,9 @@ public class LauncherModel {
 
     public void launchGame() {
         loadConfig(currentEntry);
+
         // Don't launch the application from Swing thread to avoid blocking it by game loop
-        new Thread(() -> {
-            try {
-                currentEntry.runApplication(args, Main.appversion);
-            } catch (IOException e) {
-                e.printStackTrace();
-            }
-        }).start();
+        new Thread(() -> currentEntry.runApplication(args, Main.appversion)).start();
     }
 
     public Set<GameEntry> getEntries() {
