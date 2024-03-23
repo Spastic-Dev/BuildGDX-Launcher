@@ -1,6 +1,6 @@
 package ru.m210projects.Launcher.desktop.newlauncher.stores;
 
-import ru.m210projects.Build.Architecture.Platform;
+import ru.m210projects.Launcher.desktop.newlauncher.Platform;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;

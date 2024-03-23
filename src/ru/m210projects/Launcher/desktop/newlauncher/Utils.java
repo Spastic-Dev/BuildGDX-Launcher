@@ -1,7 +1,6 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
 import org.jetbrains.annotations.NotNull;
-import ru.m210projects.Build.Architecture.Platform;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.*;

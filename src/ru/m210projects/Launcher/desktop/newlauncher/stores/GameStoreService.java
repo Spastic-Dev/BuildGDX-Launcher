@@ -16,7 +16,7 @@
 
 package ru.m210projects.Launcher.desktop.newlauncher.stores;
 
-import ru.m210projects.Build.Architecture.Platform;
+import ru.m210projects.Launcher.desktop.newlauncher.Platform;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 
 import java.io.File;

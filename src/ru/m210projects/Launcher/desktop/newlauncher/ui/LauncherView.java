@@ -2,7 +2,7 @@ package ru.m210projects.Launcher.desktop.newlauncher.ui;
 
 import ru.m210projects.Build.Architecture.DialogUtil;
 import ru.m210projects.Build.Architecture.MessageType;
-import ru.m210projects.Build.Architecture.Platform;
+import ru.m210projects.Launcher.desktop.newlauncher.Platform;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.Main;
