@@ -1,7 +1,7 @@
 package ru.m210projects.Launcher.desktop.newlauncher.ui;
 
+import org.lwjgl.system.Platform;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
-import ru.m210projects.Launcher.desktop.newlauncher.Utils;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.GameLabel;
@@ -9,7 +9,6 @@ import ru.m210projects.Launcher.desktop.newlauncher.stores.GameStoreService;
 import ru.m210projects.Launcher.desktop.newlauncher.stores.Store;
 
 import javax.swing.*;
-import java.awt.*;
 import java.awt.event.ItemEvent;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -32,7 +31,7 @@ public class GamePanel extends JPanel {
 
     public GamePanel() {
         add(gameForm);
-        this.gameStoreService = new GameStoreService(Utils.getPlatform());
+        this.gameStoreService = new GameStoreService(Platform.get());
         this.gameFoldersList.addPopupMenuListener(new BoundsPopupMenuListener(true, false));
         this.gameFoldersList.setPrototypeDisplayValue(new ComboItem(null, ""));
     }

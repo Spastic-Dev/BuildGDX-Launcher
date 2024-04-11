@@ -16,7 +16,7 @@
 
 package ru.m210projects.Launcher.desktop.newlauncher.stores;
 
-import ru.m210projects.Launcher.desktop.newlauncher.Platform;
+import org.lwjgl.system.Platform;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 
 import java.io.File;
@@ -76,18 +76,18 @@ public class GameStoreService {
     private String getSteamFolder(Platform platform) {
         String steamInstall;
         switch (platform) {
-            case Linux:
+            case LINUX:
                 steamInstall = System.getProperty("user.home") + File.separator + ".steam" + File.separator + "steam";
                 steamInstall = (steamInstall + File.separator + "steamapps" + File.separator);
                 break;
-            case Windows:
+            case WINDOWS:
                 steamInstall = WinReg.getRegValue("HKCU\\Software\\Valve\\Steam", "SteamPath");
                 if (steamInstall != null) {
                     steamInstall = (steamInstall + File.separator + "steamapps" + File.separator).replace("/",
                             File.separator);
                 }
                 break;
-            case MacOSX:
+            case MACOSX:
                 steamInstall = System.getProperty("user.home") + File.separator + "Library" + File.separator + "Application Support" + File.separator + "Steam";
                 steamInstall = (steamInstall + File.separator + "steamapps" + File.separator);
                 break;
@@ -157,9 +157,9 @@ public class GameStoreService {
     private List<GameLibrary> getGOGLibraries(Platform platform) {
         List<GameLibrary> gogLibraries = new ArrayList<>();
         switch (platform) {
-            case Linux:
+            case LINUX:
                 break;
-            case Windows:
+            case WINDOWS:
                 String[] gogpaths = {"HKLM\\Software\\WOW6432Node\\GOG.com", "HKLM\\Software\\GOG.com"};
                 for (String path : gogpaths) {
                     if (WinReg.getRegValue(path, "") != null) {

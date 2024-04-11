@@ -1,6 +1,6 @@
 package ru.m210projects.Launcher.desktop.newlauncher.stores;
 
-import ru.m210projects.Launcher.desktop.newlauncher.Platform;
+import org.lwjgl.system.Platform;
 
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -27,6 +27,6 @@ public class WinRegLibrary implements GameLibrary {
 
     @Override
     public boolean isPlatformSupported(Platform platform) {
-        return platform == Platform.Windows;
+        return platform == Platform.WINDOWS;
     }
 }

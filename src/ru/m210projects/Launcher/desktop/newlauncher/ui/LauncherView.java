@@ -1,13 +1,12 @@
 package ru.m210projects.Launcher.desktop.newlauncher.ui;
 
+import org.lwjgl.system.Platform;
 import ru.m210projects.Build.Architecture.DialogUtil;
 import ru.m210projects.Build.Architecture.MessageType;
-import ru.m210projects.Launcher.desktop.newlauncher.Platform;
 import ru.m210projects.Build.Architecture.common.audio.MidiDevice;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.Main;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
-import ru.m210projects.Launcher.desktop.newlauncher.Utils;
 import ru.m210projects.Launcher.desktop.newlauncher.View;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
@@ -167,7 +166,7 @@ public class LauncherView extends JFrame implements View, ModelEventListener {
     @Override
     public void openFolder(Path path) {
         try {
-            if (Utils.getPlatform() == Platform.Windows) {
+            if (Platform.get() == Platform.WINDOWS) {
                 Runtime.getRuntime().exec("explorer " + path);
             } else {
                 Desktop.getDesktop().open(path.toFile());

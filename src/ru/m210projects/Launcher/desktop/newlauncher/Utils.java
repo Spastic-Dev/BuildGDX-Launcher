@@ -1,6 +1,7 @@
 package ru.m210projects.Launcher.desktop.newlauncher;
 
 import org.jetbrains.annotations.NotNull;
+import org.lwjgl.system.Platform;
 import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.*;
@@ -14,7 +15,7 @@ import static ru.m210projects.Launcher.desktop.newlauncher.entries.DummyEntry.DU
 public class Utils {
 
     public static Path getHomePath() {
-        Path homePath = Paths.get(System.getProperty("user.home"), "M210Projects");
+        Path homePath = Paths.get(System.getProperty("user.home"), Platform.get() == Platform.LINUX ? ".m210projects" : "M210Projects");
         File f = homePath.toFile();
         if (!f.exists() && !f.mkdirs() && !f.isDirectory()) {
             Console.out.println("Can't create path \"" + homePath + '"', OsdColor.RED);
@@ -24,31 +25,14 @@ public class Utils {
     }
 
     public static Path getDirPath() {
-        Platform platform = getPlatform();
-        if (platform == Platform.Linux) {
+        Platform platform = Platform.get();
+        if (platform == Platform.LINUX) {
             String parent = System.getProperty("java.class.path");
             if (parent != null) {
                 return Paths.get(parent).toAbsolutePath();
             }
         }
         return Paths.get(System.getProperty("user.dir"));
-    }
-
-    public static Platform getPlatform() {
-        Platform platform;
-        final String osName = System.getProperty("os.name");
-        if (osName.startsWith("Windows")) {
-            platform = Platform.Windows;
-        } else if (osName.startsWith("Linux") || osName.startsWith("FreeBSD") || osName.startsWith("OpenBSD")
-                || osName.startsWith("SunOS") || osName.startsWith("Unix") || osName.indexOf("aix") > 0) {
-            platform = Platform.Linux;
-        } else if (osName.startsWith("Mac OS X") || osName.startsWith("Darwin")) {
-            platform = Platform.MacOSX;
-        } else {
-            platform = null;
-        }
-
-        return platform;
     }
 
     @NotNull
