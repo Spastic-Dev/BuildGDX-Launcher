@@ -37,7 +37,7 @@ public class Main {
 
     public static final String headerPath = "/Headers";
     public static final String iconPath = "Games";
-    public static String appversion = "v1.169e";
+    public static String appversion = "v1.17RC";
 
     public static void main(final String[] args) throws IOException {
         long start = System.nanoTime();
