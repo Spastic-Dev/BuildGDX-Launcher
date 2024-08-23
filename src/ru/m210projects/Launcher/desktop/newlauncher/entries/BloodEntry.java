@@ -62,6 +62,7 @@ public class BloodEntry implements GameEntry {
 
     @Override
     public List<String> checkAndGetMissingFiles(Path directoryPath) {
+        isDemo = false;
         List<String> missingFiles = GameEntry.super.checkAndGetMissingFiles(directoryPath);
         if (!missingFiles.isEmpty()) {
             System.out.println(appName + ": trying to find demo version");
@@ -76,8 +77,8 @@ public class BloodEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) throws IOException {
-        return new Main(entryConfig, appName, version, isDemo);
+    public BuildGame getApplication(List<String> args, String version) throws IOException {
+        return new Main(args, entryConfig, appName, version, isDemo);
     }
 
     @Override

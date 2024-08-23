@@ -33,7 +33,7 @@ public class DummyEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) {
+    public BuildGame getApplication(List<String> args, String version) {
         return null;
     }
 

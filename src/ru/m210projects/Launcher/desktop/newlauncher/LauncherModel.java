@@ -28,13 +28,13 @@ public class LauncherModel {
 
     private final Map<Game, GameEntry> entries = new HashMap<>(32);
     private final Map<Game, Boolean> configLoaded = new HashMap<>(32);
-    private final String[] args;
+    private final List<String> gameArgs;
     private GameEntry portableEntry;
     private GameEntry currentEntry = DUMMY_ENTRY;
 
-    public LauncherModel(final String[] args) throws AccessDeniedException {
-        this.args = args;
-        ArgumentsParser properties = new ArgumentsParser(args);
+    public LauncherModel(final String[] gameArgs) throws AccessDeniedException {
+        ArgumentsParser properties = new ArgumentsParser(gameArgs);
+        this.gameArgs = properties.getOtherArguments();
 
         Path homePath;
         if (!properties.showLauncher() && !properties.getPath().equals(DUMMY_PATH) && properties.getGame() != Game.NULL) {
@@ -117,7 +117,7 @@ public class LauncherModel {
         loadConfig(currentEntry);
 
         // Don't launch the application from Swing thread to avoid blocking it by game loop
-        new Thread(() -> currentEntry.runApplication(args, Main.appversion)).start();
+        new Thread(() -> currentEntry.runApplication(gameArgs, Main.appversion)).start();
     }
 
     public Set<GameEntry> getEntries() {

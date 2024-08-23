@@ -22,6 +22,7 @@ import ru.m210projects.Build.Architecture.MessageType;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.LauncherModel;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
+import ru.m210projects.Launcher.desktop.newlauncher.ui.HelpDialog;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.HelpException;
 import ru.m210projects.Launcher.desktop.newlauncher.ui.LauncherView;
 import ru.m210projects.Launcher.desktop.newlauncher.update.VersionChecker;
@@ -37,7 +38,7 @@ public class Main {
 
     public static final String headerPath = "/Headers";
     public static final String iconPath = "Games";
-    public static String appversion = "v1.17RC";
+    public static String appversion = "v1.17";
 
     public static void main(final String[] args) throws IOException {
         long start = System.nanoTime();
@@ -46,7 +47,7 @@ public class Main {
         try {
             model = new LauncherModel(args);
         } catch (HelpException helpException) {
-            showMessage("BuildGDX help", helpException.getMessage(), MessageType.Info);
+            new HelpDialog(helpException.getMessage());
             return;
         } catch (Exception e) {
             e.printStackTrace();

@@ -78,8 +78,8 @@ public class NamEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) throws IOException {
-        return new Main(entryConfig, appName, version, 1, true);
+    public BuildGame getApplication(List<String> args, String version) throws IOException {
+        return new Main(args, entryConfig, appName, version, 1, true);
     }
 
     @Override

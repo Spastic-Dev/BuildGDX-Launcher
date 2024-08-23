@@ -12,6 +12,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -59,8 +60,8 @@ public class Duke3DEntry implements GameEntry {
     }
 
     @Override
-    public BuildGame getApplication(String[] args, String version) throws IOException {
-        return new Main(entryConfig, appName, version, 0, true);
+    public BuildGame getApplication(List<String> args, String version) throws IOException {
+        return new Main(args, entryConfig, appName, version, 0);
     }
 
     @Override

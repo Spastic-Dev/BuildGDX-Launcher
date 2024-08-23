@@ -64,6 +64,10 @@ public class VersionChecker implements Runnable {
     public CheckUpdateResponse checkVersion(String version) {
         try (BufferedReader br = new BufferedReader(new InputStreamReader(new DownloadInputStream(new URL(serverUrl + VERSION_FILE), 1000)))) {
             double serverVersion = Double.parseDouble(br.readLine().replaceAll("[^0-9.,]", ""));
+            if (serverVersion == 117) {
+                return CheckUpdateResponse.NOT_AVAILABLE;
+            }
+
             double appVersion = Double.parseDouble(version.replaceAll("[^0-9.,]", ""));
             if (serverVersion <= appVersion) {
                 return CheckUpdateResponse.NOT_AVAILABLE;

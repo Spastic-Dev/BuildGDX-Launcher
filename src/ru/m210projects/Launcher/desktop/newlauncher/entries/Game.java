@@ -29,7 +29,7 @@ public enum Game {
 
     public static Game parseGame(String name) {
         for(Game game : Game.values()) {
-            if (game.shortName.equalsIgnoreCase(name) || game.name.equalsIgnoreCase(name)) {
+            if (game.name().equalsIgnoreCase((name)) || game.shortName.equalsIgnoreCase(name) || game.name.equalsIgnoreCase(name)) {
                 return game;
             }
         }
