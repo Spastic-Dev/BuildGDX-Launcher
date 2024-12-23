@@ -52,6 +52,7 @@ public class ArgumentsParser {
                 sb.append("<b>-path \"path\"</b> path to the game, that you want to start (relative paths is supporting)").append("<br>");
                 sb.append("<b>-settings</b> force to show launcher in case when you use <b>-game</b> and <b>-path</b> parameters").append("<br>");
                 sb.append("<b>-name \"name\"</b> sets player name").append("<br>");
+                sb.append("<b>-players \"player numbers\"</b> sets multiplayer number of players").append("<br>");
                 sb.append("<b>-ip \"ip_address\"</b> sets ip address for multiplayer game").append("<br>");
                 sb.append("<b>-port \"port\"</b> sets port for multiplayer game").append("<br>");
                 sb.append("<b>-netmode \"master\" or \"slave\"</b> starts multiplayer game as server or client (should be used with <b>-ip</b> and <b>-port</b> parameters").append("<br>");
