@@ -19,6 +19,7 @@ package ru.m210projects.Launcher.desktop;
 import com.badlogic.gdx.backends.awt.AWTDialog;
 import ru.m210projects.Build.Architecture.DialogUtil;
 import ru.m210projects.Build.Architecture.MessageType;
+import ru.m210projects.Launcher.desktop.newlauncher.ArgumentsParser;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.LauncherModel;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
@@ -38,14 +39,19 @@ public class Main {
 
     public static final String headerPath = "/Headers";
     public static final String iconPath = "Games";
-    public static String appversion = "v1.17";
+    public static String appversion = "v1.18";
 
     public static void main(final String[] args) throws IOException {
         long start = System.nanoTime();
 
         LauncherModel model;
+        ArgumentsParser argumentsParser;
         try {
-            model = new LauncherModel(args);
+            argumentsParser = new ArgumentsParser(args);
+            if (argumentsParser.isUpdateSuccess()) {
+                showMessage("BuildGDX updater", "BuildGDX is successfully updated to " + Main.appversion, MessageType.Info);
+            }
+            model = new LauncherModel(argumentsParser);
         } catch (HelpException helpException) {
             new HelpDialog(helpException.getMessage());
             return;
@@ -56,7 +62,9 @@ public class Main {
         }
 
         // If the launcher was launch in a game directory and showing launcher is disabled, start the portable game
-        if (model.getPortableEntry() != null) {
+        // #GDX 11.01.2025 Added force_update arg to test updating new version
+        boolean forceUpdate = argumentsParser.isForceUpdate();
+        if (model.getPortableEntry() != null || forceUpdate) {
             VersionChecker checker = new VersionChecker((response, resultText) -> {
                 switch (response) {
                     case UPDATE_AVAILABLE:
@@ -66,16 +74,27 @@ public class Main {
                             return true;
                         }
                         break;
+                    case UPDATE_CANCELED:
+                        showMessage("BuildGDX updater", resultText, MessageType.Info);
+                        break;
                     case UPDATE_ERROR:
                         showMessage("Update error", resultText, MessageType.Error);
                         break;
                 }
-                model.launchGame();
+
+                if (!forceUpdate) {
+                    model.launchGame();
+                }
                 return false;
             });
 
             // Start check. Will block thread while modal dialog shown
-            checker.run();
+            if (forceUpdate) {
+                checker.runUpdate();
+            } else {
+                checker.run();
+            }
+
             System.out.println((System.nanoTime() - start) / 1000000.);
             return;
         }
