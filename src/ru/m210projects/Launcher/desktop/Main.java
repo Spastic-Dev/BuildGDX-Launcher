@@ -48,6 +48,9 @@ public class Main {
         ArgumentsParser argumentsParser;
         try {
             argumentsParser = new ArgumentsParser(args);
+            if (argumentsParser.isUpdateSuccess()) {
+                showMessage("BuildGDX updater", "BuildGDX is successfully updated to " + Main.appversion, MessageType.Info);
+            }
             model = new LauncherModel(argumentsParser);
         } catch (HelpException helpException) {
             new HelpDialog(helpException.getMessage());

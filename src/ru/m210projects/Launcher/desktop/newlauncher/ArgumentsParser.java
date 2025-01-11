@@ -16,6 +16,7 @@ public class ArgumentsParser {
     private final Game game;
     private final boolean showSettings;
     private final boolean forceUpdate;
+    private final boolean updateSuccess;
     private final List<String> gameArgs = new ArrayList<>();
 
     public ArgumentsParser(String[] args) {
@@ -23,6 +24,7 @@ public class ArgumentsParser {
         Game game = Game.NULL;
         boolean showLauncher = false;
         boolean forceUpdate = false;
+        boolean updateSuccess = false;
         for (int i = 0; i < args.length; i++) {
             String s = args[i];
             if (s.equalsIgnoreCase("-path") && (i + 1) < args.length) {
@@ -70,6 +72,8 @@ public class ArgumentsParser {
                 }
             } else if (s.equalsIgnoreCase("-force_update")) {
                 forceUpdate = true;
+            } else if (s.equalsIgnoreCase("-updated")) {
+                updateSuccess = true;
             } else {
                 gameArgs.add(s);
             }
@@ -79,6 +83,11 @@ public class ArgumentsParser {
         this.game = game;
         this.showSettings = showLauncher;
         this.forceUpdate = forceUpdate;
+        this.updateSuccess = updateSuccess;
+    }
+
+    public boolean isUpdateSuccess() {
+        return updateSuccess;
     }
 
     public boolean isForceUpdate() {
