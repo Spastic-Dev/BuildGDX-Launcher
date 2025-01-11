@@ -15,12 +15,16 @@ public class ArgumentsParser {
     private final Path path;
     private final Game game;
     private final boolean showSettings;
+    private final boolean forceUpdate;
+    private final boolean updateSuccess;
     private final List<String> gameArgs = new ArrayList<>();
 
     public ArgumentsParser(String[] args) {
         Path path = DUMMY_PATH;
         Game game = Game.NULL;
         boolean showLauncher = false;
+        boolean forceUpdate = false;
+        boolean updateSuccess = false;
         for (int i = 0; i < args.length; i++) {
             String s = args[i];
             if (s.equalsIgnoreCase("-path") && (i + 1) < args.length) {
@@ -52,6 +56,7 @@ public class ArgumentsParser {
                 sb.append("<b>-path \"path\"</b> path to the game, that you want to start (relative paths is supporting)").append("<br>");
                 sb.append("<b>-settings</b> force to show launcher in case when you use <b>-game</b> and <b>-path</b> parameters").append("<br>");
                 sb.append("<b>-name \"name\"</b> sets player name").append("<br>");
+                sb.append("<b>-players \"player numbers\"</b> sets multiplayer number of players").append("<br>");
                 sb.append("<b>-ip \"ip_address\"</b> sets ip address for multiplayer game").append("<br>");
                 sb.append("<b>-port \"port\"</b> sets port for multiplayer game").append("<br>");
                 sb.append("<b>-netmode \"master\" or \"slave\"</b> starts multiplayer game as server or client (should be used with <b>-ip</b> and <b>-port</b> parameters").append("<br>");
@@ -65,6 +70,10 @@ public class ArgumentsParser {
                 if (game == Game.NULL) {
                     throw new RuntimeException(String.format("Game \"%s\" is not found!", gameName));
                 }
+            } else if (s.equalsIgnoreCase("-force_update")) {
+                forceUpdate = true;
+            } else if (s.equalsIgnoreCase("-updated")) {
+                updateSuccess = true;
             } else {
                 gameArgs.add(s);
             }
@@ -73,6 +82,16 @@ public class ArgumentsParser {
         this.path = path;
         this.game = game;
         this.showSettings = showLauncher;
+        this.forceUpdate = forceUpdate;
+        this.updateSuccess = updateSuccess;
+    }
+
+    public boolean isUpdateSuccess() {
+        return updateSuccess;
+    }
+
+    public boolean isForceUpdate() {
+        return forceUpdate;
     }
 
     public List<String> getOtherArguments() {

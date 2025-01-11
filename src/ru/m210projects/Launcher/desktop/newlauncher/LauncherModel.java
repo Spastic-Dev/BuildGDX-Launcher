@@ -32,8 +32,7 @@ public class LauncherModel {
     private GameEntry portableEntry;
     private GameEntry currentEntry = DUMMY_ENTRY;
 
-    public LauncherModel(final String[] gameArgs) throws AccessDeniedException {
-        ArgumentsParser properties = new ArgumentsParser(gameArgs);
+    public LauncherModel(ArgumentsParser properties) throws AccessDeniedException {
         this.gameArgs = properties.getOtherArguments();
 
         Path homePath;
