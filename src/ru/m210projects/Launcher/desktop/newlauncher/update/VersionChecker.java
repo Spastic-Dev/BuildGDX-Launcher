@@ -38,6 +38,9 @@ import static ru.m210projects.Build.filehandle.fs.FileEntry.DUMMY_PATH;
 
 public class VersionChecker implements Runnable {
 
+    /**
+     * Version of update application
+     */
     public static final String UPDATER_VERSION = "1.0";
     public static final String VERSION_FILE = "buildgdx.ver";
     public static final String UPDATE_FILE = "update.zip";
@@ -53,7 +56,7 @@ public class VersionChecker implements Runnable {
     public void run() {
         CheckUpdateResponse response = checkVersion(Main.appversion);
         if (Objects.requireNonNull(response) == CheckUpdateResponse.UPDATE_AVAILABLE) {
-            if (eventListener.onUpdateResult(response, serverVersion)) {
+            if (eventListener.onUpdateResult(CheckUpdateResponse.UPDATE_AVAILABLE, serverVersion)) {
                 runUpdate();
             }
             return;
@@ -81,14 +84,14 @@ public class VersionChecker implements Runnable {
         return CheckUpdateResponse.UPDATE_AVAILABLE;
     }
 
-    private void runUpdate() {
+    public void runUpdate() {
         DownloadDialog dialog = new DownloadDialog();
         dialog.setVisible(true);
 
         AtomicBoolean isDismissed = new AtomicBoolean(false);
         dialog.setCancelListener(e -> {
             isDismissed.set(true);
-            eventListener.onUpdateResult(CheckUpdateResponse.NOT_AVAILABLE, "");
+            eventListener.onUpdateResult(CheckUpdateResponse.UPDATE_CANCELED, "Update canceled");
         });
 
         new Thread(() -> {

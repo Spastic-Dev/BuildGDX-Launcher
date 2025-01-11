@@ -15,12 +15,14 @@ public class ArgumentsParser {
     private final Path path;
     private final Game game;
     private final boolean showSettings;
+    private final boolean forceUpdate;
     private final List<String> gameArgs = new ArrayList<>();
 
     public ArgumentsParser(String[] args) {
         Path path = DUMMY_PATH;
         Game game = Game.NULL;
         boolean showLauncher = false;
+        boolean forceUpdate = false;
         for (int i = 0; i < args.length; i++) {
             String s = args[i];
             if (s.equalsIgnoreCase("-path") && (i + 1) < args.length) {
@@ -66,6 +68,8 @@ public class ArgumentsParser {
                 if (game == Game.NULL) {
                     throw new RuntimeException(String.format("Game \"%s\" is not found!", gameName));
                 }
+            } else if (s.equalsIgnoreCase("-force_update")) {
+                forceUpdate = true;
             } else {
                 gameArgs.add(s);
             }
@@ -74,6 +78,11 @@ public class ArgumentsParser {
         this.path = path;
         this.game = game;
         this.showSettings = showLauncher;
+        this.forceUpdate = forceUpdate;
+    }
+
+    public boolean isForceUpdate() {
+        return forceUpdate;
     }
 
     public List<String> getOtherArguments() {
