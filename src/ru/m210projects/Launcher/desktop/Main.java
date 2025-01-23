@@ -19,7 +19,7 @@ package ru.m210projects.Launcher.desktop;
 import com.badlogic.gdx.backends.awt.AWTDialog;
 import ru.m210projects.Build.Architecture.DialogUtil;
 import ru.m210projects.Build.Architecture.MessageType;
-import ru.m210projects.Launcher.desktop.newlauncher.ArgumentsParser;
+import ru.m210projects.Launcher.desktop.newlauncher.argument_parser.ArgumentsParser;
 import ru.m210projects.Launcher.desktop.newlauncher.Controller;
 import ru.m210projects.Launcher.desktop.newlauncher.LauncherModel;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;

@@ -11,6 +11,7 @@ import ru.m210projects.Build.osd.Console;
 import ru.m210projects.Build.osd.OsdColor;
 import ru.m210projects.Build.settings.GameConfig;
 import ru.m210projects.Launcher.desktop.Main;
+import ru.m210projects.Launcher.desktop.newlauncher.argument_parser.ArgumentsParser;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.Game;
 import ru.m210projects.Launcher.desktop.newlauncher.entries.GameEntry;
 
